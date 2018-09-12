@@ -141,9 +141,7 @@ class Accordion extends React.Component {
 ```jsx
 class Accordion extends React.Component {
     toggle(event) {
-        const panel = event.target.closest('.accordion_panel');
-
-        panel.classList.toggle('accordion_panel-active');
+        ...
     }
 
     render() {
@@ -151,7 +149,9 @@ class Accordion extends React.Component {
             <Module name='accordion' {...this.props}>
                 {this.props.panels.map(({ title, content }, index) => (
                     <Component name='panel' key={index}>
-                        <Component name='title' onClick={this.toggle}>{title}</Component>
+                        <Component name='title' onClick={this.toggle}>
+                            {title}
+                        </Component>
                         <Component name='content'>{content}</Component>
                     </Component>
                 ))}
