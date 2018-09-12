@@ -181,7 +181,9 @@ class Accordion extends Synergize {
             <Module name={this.config.name} {...this.props}>
                 {this.props.panels.map(({ title, content }, index) => (
                     <Component name='panel' key={index}>
-                        <Component name='title' onClick={this.toggle}>{title}</Component>
+                        <Component name='title' onClick={this.toggle}>
+                            {title}
+                        </Component>
                         <Component name='content'>{content}</Component>
                     </Component>
                 ))}
