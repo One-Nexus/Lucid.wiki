@@ -1,5 +1,5 @@
 * [Overview](#overview)
-* [Adding an Interaction(#adding-an-interaction)
+* [Adding an Interaction](#adding-an-interaction)
 
 ## Overview 
 
