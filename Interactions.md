@@ -199,7 +199,7 @@ Accordion.defaultProps = {
 
 #### Using React State & Refs
 
-> The below example is just a proof-of-concept showing how to achieve the same functionality as a method by using native React tools, leaving Synergy to only handle the raw rendering the of HTML output.
+> The below example is just a proof-of-concept showing how to achieve the same functionality as a method by using native React tools, leaving Lucid to only handle the raw rendering the of HTML output.
 
 ```jsx
 class Accordion extends React.Component {
