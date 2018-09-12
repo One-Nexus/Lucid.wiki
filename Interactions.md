@@ -64,7 +64,6 @@ A module `interaction method` can be added in several ways:
 #### Import Existing Interaction Method
 
 ```jsx
-...
 import { toggle } from './accordion.js';
 
 const Accordion = ({name = 'accordion', panels, modifiers}) => (
@@ -125,7 +124,9 @@ class Accordion extends React.Component {
             <Module name='accordion' {...this.props}>
                 {this.props.panels.map(({ title, content }, index) => (
                     <Component name='panel' key={index}>
-                        <Component name='title' ref={node => toggle(node)}>{title}</Component>
+                        <Component name='title' ref={node => toggle(node)}>
+                            {title}
+                        </Component>
                         <Component name='content'>{content}</Component>
                     </Component>
                 ))}
