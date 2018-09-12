@@ -113,7 +113,7 @@ const toggle = event => {
 
 #### Using ES6 . Classes
 
-###### Importing Existing Interaction Method
+###### Import Existing Interaction Method
 
 ```jsx
 import { toggle } from 'accordion.js';
