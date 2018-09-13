@@ -13,7 +13,7 @@
 * Use for rendering [Synergy Modules](#TODO)
 * Encourages [Functional Components](https://javascriptplayground.com/functional-stateless-components-react/) over Class Components
 
-###### Example (Synergy naming convention)
+###### Example
 
 ```jsx
 import React from 'react';
@@ -55,66 +55,17 @@ export default App;
 </div>
 ```
 
-### Create a Synergy Module
-
-With Lucid imported, it's now possible to create a module using the Lucid JSX components:
-
-```jsx
-<Module name='accordion'>
-    <Component name="panel">
-        <Component name="title">foo</Component>
-        <Component name="content">bar</Component>
-    </Component>
-    <Component name="panel">
-        <Component name="title">fizz</Component>
-        <Component name="content">buzz</Component>
-    </Component>
-</Module>
-```
-
-### Make Reusable and Configurable
-
-> We've also added the ability to pass [`modifiers`](What-Is-a-Modifier)
-
-```jsx
-const Accordion = ({name = 'accordion', panels, modifiers}) => (
-    <Module name={name} modifiers={modifiers}>
-        {panels.map(({title, content}, index) => (
-            <Component name="panel" key={index}>
-                <Component name="title">{title}</Component>
-                <Component name="content">{content}</Component>
-            </Component>
-        ))}
-    </Module>
-);
-```
-
-###### Usage
-
-```html
-<div id="react"></div>
-```
-
-```jsx
-// Accordion content
-const panels = [
-    {title: 'foo', content: 'bar'},
-    {title: 'fizz', content: 'buzz'},
-];
-
-// Render Accordion
-ReactDOM.render(<Accordion panels={panels} />, document.getElementById('react'));
-```
-
 ### Adding Interactions
 
-> Head over to the [Module Interactions](Module-Interactions#adding-an-interaction-react) page to learn how to add interactions
+> See the [Interactions](Interactions) page to learn how to add interactions
 
 ## Installation/Setup
 
-> npm install lucid --save
+```
+npm install lucid --save
+```
 
-To use Lucid in your project, simply import/require the relevant parts from 'lucid':
+To use Lucid in your project, simply import/require the relevant higher-order components from 'lucid':
 
 ###### Basic
 
@@ -132,6 +83,36 @@ import {
     Group, 
     Wrapper 
 } from 'lucid';
+```
+
+> Tip: make `Module` and `Component` globally available so all your React components can easily utilise them
+
+### Setup For Working With BEM
+
+In BEM, what Synergy refers to as a `Module` is known as a `Block`, and what's referred to as a `Component` in Synergy is referred to as an `Element` in BEM. Thus, Lucid can be used for projects that use BEM.
+
+```js
+// Note that you must know what you are doing here, because `Element` 
+// is a keyword in JavaScript, so you probably won't want to overwrite it
+import { Module as Block, Component as Element } from 'lucid';
+
+// You can still generate DOM elements with BEM syntax using the standard
+// `Module` and `Component` components (this step is required regardless)
+window.Synergy.componentGlue = '__';
+window.Synergy.modifierGlue  = '--';
+
+const Accordion = ({name = 'accordion', panels, modifiers}) => (
+    <Block name={name} modifiers={modifiers}>
+        {panels.map(({title, content}, index) => (
+            // Whilst we can now use `Element` to be like BEM, this is bad
+            // because we have overwritten `Element` keyword
+            <Element name="panel" key={index}>
+                <Element name="title">{title}</Element>
+                <Element name="content">{content}</Element>
+            </Element>
+        ))}
+    </Block>
+);
 ```
 
 ## API
