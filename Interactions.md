@@ -136,8 +136,6 @@ const toggle = event => {
 
 #### Using ES6 . Classes
 
-###### Import Existing Interaction Method
-
 ```jsx
 class Accordion extends React.Component {
     toggle(event) {
