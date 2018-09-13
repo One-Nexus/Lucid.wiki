@@ -117,6 +117,21 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 );
 ```
 
+###### Sample Output
+
+```html
+<div class="accordion--foo--bar">
+    <div class="accordion__panel">
+        <div class="accordion___title">foo</div>
+        <div class="accordion___content">bar</div>
+    </div>
+    <div class="accordion_panel">
+        <div class="accordion__title">fizz</div>
+        <div class="accordion__content">buzz</div>
+    </div>
+</div>
+```
+
 ## API
 
 * [`<Module>`](Module)
