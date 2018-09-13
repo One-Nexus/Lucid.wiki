@@ -20,62 +20,62 @@
             <td>The name of the module</td>
         </tr>
         <tr>
-            <td>tag</td>
+            <td>[tag='div']</td>
             <td><code>String</code></td>
             <td>HTML tag to use when rendering the module</td>
         </tr>
         <tr>
-            <td>modifiers</td>
+            <td>[modifiers]</td>
             <td><code>Array</code></td>
             <td>Modifiers to add to the rendered module</td>
         </tr>
         <tr>
-            <td>className</td>
+            <td>[className]</td>
             <td><code>String</code></td>
             <td>CSS classes to add to the rendered module</td>
         </tr>
         <tr>
-            <td>before</td>
+            <td>[before]</td>
             <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React&nbsp;Element</code></td>
             <td>Content to render before the module</td>
         </tr>
         <tr>
-            <td>after</td>
+            <td>[after]</td>
             <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React&nbsp;Element</code></td>
             <td>Content to render after the module</td>
         </tr>
         <tr>
-            <td>id</td>
+            <td>[id]</td>
             <td><code>String</code></td>
             <td>The <code>id</code> HTML attribute to add to the rendered module</td>
         </tr>
         <tr>
-            <td>href</td>
+            <td>[href]</td>
             <td><code>String</code></td>
             <td>The <code>href</code> HTML attribute</td>
         </tr>
         <tr>
-            <td>data&#8209;{attribute}</td>
+            <td>[data&#8209;{attribute}]</td>
             <td><code>String</code></td>
             <td>Any data-attribute</td>
         </tr>
         <tr>
-            <td>on{event}</td>
+            <td>[on{event}]</td>
             <td><code>Function</code></td>
             <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a></td>
         </tr>
         <tr>
-            <td><a href="#styleparser">styleParser</a></td>
+            <td>[<a href="#styleparser">styleParser</a>]</td>
             <td><code>Function</code></td>
             <td>Function to parse and apply styles</td>
         </tr>
         <tr>
-            <td><a href="#styles">styles</a></td>
+            <td>[<a href="#styles">styles</a>]</td>
             <td><code>Array</code></td>
             <td>Array of parameters to pass to the function defined by <code>styleParser</code></td>
         </tr>
         <tr>
-            <td><a href="#init">init</a></td>
+            <td>[<a href="#init">init</a>]</td>
             <td><code>Function</code></td>
             <td>Function to call on rendered HTML element</td>
         </tr>
