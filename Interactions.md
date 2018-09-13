@@ -58,8 +58,8 @@ A module `interaction method` can be added in several ways:
 * [Import Existing Interaction Method](#import-existing-interaction-method)
 * [Import Existing `init`-Style Function](#import-existing-init-style-function)
 * [Define New Interaction Method](#define-new-interaction-method)
-* [Using Classes](#using-classes)
-* [Using Classes with Dynamic Methods](#dynamic-methods--configuration)
+* [Using ES6 Classes](#using-es6-classes--squery)
+* [Using ES6 Classes with Dynamic Methods](#dynamic-methods--configuration)
 * [No Method - Using React State & Refs](#using-react-state--refs)
 
 #### Import Existing Interaction Method
