@@ -167,10 +167,10 @@ class Accordion extends React.Component {
 ```jsx
 class Accordion extends Synergize {
     render() {
-        // Outputs anything found under `window.Synergy.modules.accordion.config`
+        // Outputs the result of `window.Synergy.modules.accordion.config`
         console.log(this.config);
 
-        // Outputs anything found under `window.Synergy.modules.accordion.methods`
+        // Outputs the result of `window.Synergy.modules.accordion.methods`
         console.log(this.methods);
 
         // References a method from `this.methods` ex: `this.toggle` 
