@@ -1,11 +1,9 @@
-The `<Module>` component is what ultimately renders the module HTML.
-
 * [Props](#props)
 * [More Than One Module](#more-than-one-module)
 * [Add CSS Class Via Props](#add-css-class-via-props)
 * [Dynamic `init` Method](#dynamic-init-method)
 
-#### Props
+## Props
 
 <table class="table">
     <thead>
@@ -18,22 +16,22 @@ The `<Module>` component is what ultimately renders the module HTML.
     <tbody>
         <tr>
             <td>name</td>
-            <td>String</td>
+            <td><code>String</code></td>
             <td>The name of the module</td>
         </tr>
         <tr>
             <td>tag</td>
-            <td>String</td>
+            <td><code>String</code></td>
             <td>HTML tag to use when rendering the module</td>
         </tr>
         <tr>
             <td>modifiers</td>
-            <td>Array</td>
+            <td><code>Array</code></td>
             <td>Modifiers to add to the rendered module</td>
         </tr>
         <tr>
             <td>className</td>
-            <td>String</td>
+            <td><code>String</code></td>
             <td>CSS classes to add to the rendered module</td>
         </tr>
         <tr>
@@ -48,40 +46,69 @@ The `<Module>` component is what ultimately renders the module HTML.
         </tr>
         <tr>
             <td>id</td>
-            <td>String</td>
+            <td><code>String</code></td>
             <td>The <code>id</code> HTML attribute to add to the rendered module</td>
         </tr>
         <tr>
             <td>href</td>
-            <td>String</td>
+            <td><code>String</code></td>
             <td>The <code>href</code> HTML attribute</td>
         </tr>
         <tr>
             <td>data&#8209;{attribute}</td>
-            <td>String</td>
+            <td><code>String</code></td>
             <td>Any data-attribute</td>
         </tr>
         <tr>
             <td>on{event}</td>
-            <td>Function</td>
+            <td><code>Function</code></td>
             <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a></td>
+        </tr>
+        <tr>
+            <td><a href="#styleParser">styleParser</a></td>
+            <td><code>Function</code></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="#styles">styles</a></td>
+            <td><code>Array</code></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="#init">init</a></td>
+            <td><code>Function</code></td>
+            <td></td>
         </tr>
     </tbody>
 </table>
 
-###### Example
+### `styleParser`
+
+This property is used to pass a function which would be used to style the component, based off the values passed from the [`styles` prop](#styles), and gets invoked like so:
 
 ```jsx
-<Module name='alert'>Alert</Module>
+styleParser(node, ...props.styles)
 ```
 
-###### Output
+...allowing your `styleParser` function to contain any number of parameters as long as the first parameter expects the HTML element of the rendered component.
 
-```jsx
-<div class="alert">Alert</div>
+> [`Polymorph`](https://github.com/One-Nexus/Polymorph) was built to be used as a `styleParser` function to be used with Lucid
+
+Instead of having to pass this prop every time, you can assign your `styleParser` function to `window.Synergy.styleParser` where it will automatically be picked up by the `<Module>` component.
+
+### `styles`
+
+> An array of values to be passed as parameters for the `styleParser` function
+
+### `init`
+
+> A function that will be called when the component renders, where the first and only parameter will be the HTML element of the rendered component
+
+```js
+init(node)
 ```
 
-#### More Than One Module
+## More Than One Module
 
 It's possible to render an element as multiple modules by passing additional module names as props. In order for the `<Module>` component to know what modules exist, you must add them to a global `window.Synergy.modules` object (this object is also [used elsewhere](#dynamic-init-method)):
 
@@ -127,7 +154,7 @@ Now in your React component you can do:
 <div class="blockquote alert-box-success">...</div>
 ```
 
-#### Add CSS Class Via Props
+## Add CSS Class Via Props
 
 It's possible to add CSS classes to an element by passing them as props. In order for the `<Module>` component to know what CSS classes are allowed, you must add them to a global `window.Synergy.CssClassProps` array:
 
@@ -151,7 +178,7 @@ Now in your React component you can do:
 <div class="button inline">...</div>
 ```
 
-#### Dynamic `init` Method
+## Dynamic `init` Method
 
 You can automatically call an `init` function in the module's [`componentDidMount`](https://reactjs.org/docs/react-component.html#componentdidmount) lifecycle method by attaching the function to the `init` property of the `method` object of your module in a global `window.Synergy.modules` object:
 
