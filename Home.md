@@ -89,7 +89,7 @@ import {
 
 ### Setup For Working With BEM
 
-In BEM, what Synergy refers to as a `Module` is known as a `Block`, and what's referred to as a `Component` in Synergy is referred to as an `Element` in BEM. Thus, Lucid can be used for projects that use BEM, and they both have `modifiers`.
+In BEM, what Synergy refers to as a `Module` is known as a `Block`, and what's referred to as a `Component` in Synergy is referred to as an `Element` in BEM, and they both have `modifiers`. Thus, Lucid can be used for projects that use BEM.
 
 ```js
 // Note that you must know what you are doing here, because `Element` 
