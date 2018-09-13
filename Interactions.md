@@ -56,6 +56,7 @@ function method(event) {
 A module `interaction method` can be added in several ways:
 
 * [Import Existing Interaction Method](#import-existing-interaction-method)
+* [Import Existing `init`-Style Function](#import-existing-init-style-function)
 * [Define New Interaction Method](#define-new-interaction-method)
 * [Using Classes](#using-classes)
 * [Using Classes with Dynamic Methods](#dynamic-methods--configuration)
@@ -126,20 +127,20 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 ```jsx
 const toggle = event => {
-    const panel = event.target.parent('panel');
-
-    panel.modifier('active', 'toggle');
+    event.target.parent('panel').modifier('active', 'toggle');
 };
 
 ...
 ```
 
-#### Using ES6 . Classes
+#### Using ES6 Classes + sQuery
+
+> [Learn more about sQuery](https://github.com/One-Nexus/sQuery)
 
 ```jsx
 class Accordion extends React.Component {
     toggle(event) {
-        ...
+        event.target.parent('panel').modifier('active', 'toggle');
     }
 
     render() {
