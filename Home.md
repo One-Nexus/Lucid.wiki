@@ -98,8 +98,7 @@ In BEM, what Synergy refers to as a `Module` is known as a `Block`, and what's r
 // `Module` and `Component` components
 import { Module as Block, Component as Element } from 'lucid';
 
-// If window.Synergy doesn't exist this will error, but you
-// can just create a new window.Synergy object in this case
+window.Synergy = Synergy || {};
 window.Synergy.componentGlue = '__';
 window.Synergy.modifierGlue  = '--';
 
