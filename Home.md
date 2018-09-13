@@ -65,8 +65,6 @@ export default App;
 npm install lucid --save
 ```
 
-To use Lucid in your project, simply import/require the relevant higher-order components from 'lucid':
-
 ###### Basic
 
 ```js
