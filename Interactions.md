@@ -101,6 +101,8 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 ###### Using sQuery
 
+> [Learn more about sQuery](https://github.com/One-Nexus/sQuery)
+
 ```jsx
 const toggle = event => {
     const panel = event.target.parent('panel');
