@@ -67,17 +67,17 @@
         <tr>
             <td><a href="#styleparser">styleParser</a></td>
             <td><code>Function</code></td>
-            <td></td>
+            <td>Function to parse and apply styles</td>
         </tr>
         <tr>
             <td><a href="#styles">styles</a></td>
             <td><code>Array</code></td>
-            <td></td>
+            <td>Array of parameters to pass to the function defined by <code>styleParser</code></td>
         </tr>
         <tr>
             <td><a href="#init">init</a></td>
             <td><code>Function</code></td>
-            <td></td>
+            <td>Function to call on rendered HTML element</td>
         </tr>
     </tbody>
 </table>
