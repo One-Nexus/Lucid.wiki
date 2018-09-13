@@ -95,7 +95,7 @@ In BEM, what Synergy refers to as a `Module` is known as a `Block`, and what's r
 // Note that you must know what you are doing here, because `Element` 
 // already exists in web APIs, so you probably won't want to overwrite it.
 // You can still generate DOM elements with BEM syntax using the standard
-// `Module` and `Component` components (this step is required regardless)
+// `Module` and `Component` components
 import { Module as Block, Component as Element } from 'lucid';
 
 window.Synergy.componentGlue = '__';
