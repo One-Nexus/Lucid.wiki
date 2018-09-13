@@ -65,7 +65,7 @@
             <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a></td>
         </tr>
         <tr>
-            <td><a href="#styleParser">styleParser</a></td>
+            <td><a href="#styleparser">styleParser</a></td>
             <td><code>Function</code></td>
             <td></td>
         </tr>
@@ -98,7 +98,7 @@ Instead of having to pass this prop every time, you can assign your `styleParser
 
 ### `styles`
 
-> An array of values to be passed as parameters for the `styleParser` function
+> An array of values to be passed as parameters for the [`styleParser` function](#styleparser)
 
 ### `init`
 
