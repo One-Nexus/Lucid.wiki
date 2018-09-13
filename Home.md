@@ -93,7 +93,7 @@ In BEM, what Synergy refers to as a `Module` is known as a `Block`, and what's r
 
 ```js
 // Note that you must know what you are doing here, because `Element` 
-// is a keyword in JavaScript, so you probably won't want to overwrite it
+// already exists in web APIs, so you probably won't want to overwrite it
 import { Module as Block, Component as Element } from 'lucid';
 
 // You can still generate DOM elements with BEM syntax using the standard
