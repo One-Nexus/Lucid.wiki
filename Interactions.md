@@ -173,7 +173,7 @@ class Accordion extends Synergize {
         // Outputs the result of `window.Synergy.modules.accordion.methods`
         console.log(this.methods);
 
-        // References a method from `this.methods` ex: `this.toggle` 
+        // References a method from `this.methods` e.g: `this.toggle` 
         console.log(this[method]);
 
         return (
