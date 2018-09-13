@@ -78,6 +78,27 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 );
 ```
 
+#### Import Existing `init`-Style Function
+
+Traditional JavaScript plugins have you target one or more DOM elements and call an `init` function (or equivalent thereof) upon them to initialise their functionality.
+
+This can be done using Lucid using the [`init` prop](#TODO) of the [`<Module>` higher-order component](Module) (assuming the first parameter of your plugin is the DOM node to provide functionality to):
+
+```jsx
+import accordion from './accordion.js';
+
+const Accordion = ({name = 'accordion', panels, modifiers}) => (
+    <Module name={name} modifiers={modifiers} init={accordion}>
+        {panels.map(({title, content}, index) => (
+            <Component name="panel" key={index}>
+                <Component name="title">{title}</Component>
+                <Component name="content">{content}</Component>
+            </Component>
+        ))}
+    </Module>
+);
+```
+
 #### Define New Interaction Method
 
 ```jsx
@@ -116,29 +137,6 @@ const toggle = event => {
 #### Using ES6 . Classes
 
 ###### Import Existing Interaction Method
-
-```jsx
-import { toggle } from 'accordion.js';
-
-class Accordion extends React.Component {
-    render() {
-        return (
-            <Module name='accordion' {...this.props}>
-                {this.props.panels.map(({ title, content }, index) => (
-                    <Component name='panel' key={index}>
-                        <Component name='title' ref={node => toggle(node)}>
-                            {title}
-                        </Component>
-                        <Component name='content'>{content}</Component>
-                    </Component>
-                ))}
-            </Module>
-        )
-    }
-}
-```
-
-###### Moving Into The React Component
 
 ```jsx
 class Accordion extends React.Component {
