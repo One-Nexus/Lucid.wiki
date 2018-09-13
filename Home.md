@@ -99,8 +99,8 @@ In BEM, what Synergy refers to as a `Module` is known as a `Block`, and what's r
 import { Module as Block, Component as Element } from 'lucid';
 
 window.Synergy = Synergy || {};
-window.Synergy.componentGlue = '__';
-window.Synergy.modifierGlue  = '--';
+Synergy.componentGlue = '__';
+Synergy.modifierGlue  = '--';
 
 const Accordion = ({name = 'accordion', panels, modifiers}) => (
     <Block name={name} modifiers={modifiers}>
