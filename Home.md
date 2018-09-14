@@ -12,6 +12,7 @@
 * Use for rendering [BEM DOM elements](#TODO)
 * Use for rendering [Synergy Modules](#TODO)
 * Encourages [Functional Components](https://javascriptplayground.com/functional-stateless-components-react/) over Class Components
+* Naturally enforces a better architecture
 
 ###### Example
 
