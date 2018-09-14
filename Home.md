@@ -77,9 +77,10 @@ import { Module, Component } from 'lucid';
 import { 
     Synergize, 
     Module, 
-    Component, 
     Group, 
-    Wrapper 
+    Wrapper, 
+    Component,
+    SubComponent
 } from 'lucid';
 ```
 
