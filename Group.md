@@ -1,4 +1,4 @@
-> This is an extension of the `<Module>` higher-order component
+> This is an extension of the [`<Module>`](Module) higher-order component
 
 ```jsx
 <Group>
