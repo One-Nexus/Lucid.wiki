@@ -132,7 +132,8 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 ## API
 
 * [`<Module>`](Module)
-* [`<Component>`](Component)
-* [`<Group>`](Group)
 * [`<Wrapper>`](Wrapper)
+* [`<Group>`](Group)
+* [`<Component>`](Component)
+* [`<SubComponent>`](SubComponent)
 * [`Synergize`](Synergize)
