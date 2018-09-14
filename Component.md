@@ -19,17 +19,17 @@ A component (in the Synergy context, not to be confused with React components) f
         <tr>
             <td><code>[tag='div']</code></td>
             <td><code>String</code></td>
-            <td>HTML tag to use when rendering the module</td>
+            <td>HTML tag to use when rendering the component</td>
         </tr>
         <tr>
             <td><code>[modifiers]</code></td>
             <td><code>Array</code></td>
-            <td>Modifiers to add to the rendered module</td>
+            <td>Modifiers to add to the rendered component</td>
         </tr>
         <tr>
             <td><code>[className]</code></td>
             <td><code>String</code></td>
-            <td>CSS classes to add to the rendered module</td>
+            <td>CSS classes to add to the rendered component</td>
         </tr>
         <tr>
             <td><code>[on{event}]</code></td>
