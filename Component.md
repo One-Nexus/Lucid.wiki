@@ -37,7 +37,7 @@ A component (in the Synergy context, not to be confused with React components) f
             <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a> (you must use camelCase <a href="https://reactjs.org/docs/handling-events.html">to be compatible with React</a>)</td>
         </tr>
         <tr>
-            <td><code>[{HTML Attribute}]</code></td>
+            <td><code>[{HTML&nbsp;Attribute}]</code></td>
             <td><code>String</code></td>
             <td>Any valid HTML attribute</td>
         </tr>
