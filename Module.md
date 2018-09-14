@@ -15,67 +15,67 @@
     </thead>
     <tbody>
         <tr>
-            <td>name</td>
+            <td><code>name</code></td>
             <td><code>String</code></td>
             <td>The name of the module</td>
         </tr>
         <tr>
-            <td>[tag='div']</td>
+            <td><code>[tag='div']</code></td>
             <td><code>String</code></td>
             <td>HTML tag to use when rendering the module</td>
         </tr>
         <tr>
-            <td>[modifiers]</td>
+            <td><code>[modifiers]</code></td>
             <td><code>Array</code></td>
             <td>Modifiers to add to the rendered module</td>
         </tr>
         <tr>
-            <td>[className]</td>
+            <td><code>[className]</code></td>
             <td><code>String</code></td>
             <td>CSS classes to add to the rendered module</td>
         </tr>
         <tr>
-            <td>[before]</td>
+            <td><code>[before]</code></td>
             <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React&nbsp;Element</code></td>
             <td>Content to render before the module</td>
         </tr>
         <tr>
-            <td>[after]</td>
+            <td><code>[after]</code></td>
             <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React&nbsp;Element</code></td>
             <td>Content to render after the module</td>
         </tr>
         <tr>
-            <td>[id]</td>
+            <td><code>[id]</code></td>
             <td><code>String</code></td>
             <td>The <code>id</code> HTML attribute to add to the rendered module</td>
         </tr>
         <tr>
-            <td>[href]</td>
+            <td><code>[href]</code></td>
             <td><code>String</code></td>
             <td>The <code>href</code> HTML attribute</td>
         </tr>
         <tr>
-            <td>[data&#8209;{attribute}]</td>
+            <td><code>[data&#8209;{attribute}]</code></td>
             <td><code>String</code></td>
             <td>Any data-attribute</td>
         </tr>
         <tr>
-            <td>[on{event}]</td>
+            <td><code>[on{event}]</code></td>
             <td><code>Function</code></td>
-            <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a></td>
+            <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a> (you must use camelCase <a href="https://reactjs.org/docs/handling-events.html">to be compatible with React</a>)</td>
         </tr>
         <tr>
-            <td>[<a href="#styleparser">styleParser</a>]</td>
+            <td><code><a href="#styleparser">[styleParser]</a></code></td>
             <td><code>Function</code></td>
             <td>Function to parse and apply styles</td>
         </tr>
         <tr>
-            <td>[<a href="#styles">styles</a>]</td>
+            <td><code><a href="#styles">[styles]</a></code></td>
             <td><code>Array</code></td>
             <td>Array of parameters to pass to the function defined by <code>styleParser</code></td>
         </tr>
         <tr>
-            <td>[<a href="#init">init</a>]</td>
+            <td><code><a href="#init">[init]</a></code></td>
             <td><code>Function</code></td>
             <td>Function to call on rendered HTML element</td>
         </tr>
@@ -110,18 +110,10 @@ init(node)
 
 ## More Than One Module
 
-It's possible to render an element as multiple modules by passing additional module names as props. In order for the `<Module>` component to know what modules exist, you must add them to a global `window.Synergy.modules` object (this object is also [used elsewhere](#dynamic-init-method)):
-
-```js
-window.Synergy.modules = {
-    alert: {...}
-}
-```
-
-Now in your React component you can do:
+It's possible to render an element as multiple modules by passing additional module names as props, ensuring that the first letter is capitalised.
 
 ```jsx
-<Module name='blockquote' alert>...</Module>
+<Module name='blockquote' Alert>...</Module>
 ```
 
 ###### Output
@@ -133,7 +125,7 @@ Now in your React component you can do:
 ##### Pass Single Modifier
 
 ```jsx
-<Module name='blockquote' alert='success'>...</Module>
+<Module name='blockquote' Alert='success'>...</Module>
 ```
 
 ###### Output
@@ -145,7 +137,7 @@ Now in your React component you can do:
 ##### Pass Multiple Modifiers
 
 ```jsx
-<Module name='blockquote' alert={['box', 'success']}>...</Module>
+<Module name='blockquote' Alert={['box', 'success']}>...</Module>
 ```
 
 ###### Output
@@ -178,7 +170,17 @@ Now in your React component you can do:
 <div class="button inline">...</div>
 ```
 
+If `window.Synergy.CssClassProps` wasn't defined (or it didn't contain the relevant values), `object` and `inline` would instead be treated as modifiers, and the output would be:
+
+```html
+<div class="accordion-object">...</div>
+
+<div class="button-inline">...</div>
+```
+
 ## Dynamic `init` Method
+
+> This feature is experimental
 
 You can automatically call an `init` function in the module's [`componentDidMount`](https://reactjs.org/docs/react-component.html#componentdidmount) lifecycle method by attaching the function to the `init` property of the `method` object of your module in a global `window.Synergy.modules` object:
 
