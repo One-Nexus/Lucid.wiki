@@ -2,10 +2,6 @@
 The `Synergize` class is used for retrieving exposed module methods and configuration.
 
 ```jsx
-Accordion.defaultProps = {
-    name: 'accordion'
-};
-
 class Accordion extends Synergize {
     constructor(props) {
         super(props);
@@ -26,4 +22,9 @@ class Accordion extends Synergize {
         )
     }
 }
+
+Accordion.defaultProps = {
+    name: 'accordion'
+};
+
 ```
