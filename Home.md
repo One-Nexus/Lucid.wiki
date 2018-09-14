@@ -18,7 +18,7 @@
 
 ```jsx
 import React from 'react';
-import { Module, Component } from 'lucid';
+import { Module, Component } from '@onenexus/lucid';
 
 const Accordion = ({name = 'accordion', panels, modifiers}) => (
     <Module name={name} modifiers={modifiers}>
@@ -69,7 +69,7 @@ npm install --save @onenexus/lucid
 ###### Basic
 
 ```js
-import { Module, Component } from 'lucid';
+import { Module, Component } from '@onenexus/lucid';
 ```
 
 ###### Complete
@@ -82,7 +82,7 @@ import {
     Wrapper, 
     Component,
     SubComponent
-} from 'lucid';
+} from '@onenexus/lucid';
 ```
 
 > Tip: make `Module` and `Component` globally available so all your React components can easily utilise them
