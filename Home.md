@@ -63,7 +63,7 @@ export default App;
 ## Installation/Setup
 
 ```
-npm install lucid --save
+npm install --save @onenexus/lucid
 ```
 
 ###### Basic
