@@ -1,5 +1,5 @@
 
-> This is an extension of the `<Component>` component
+> This is an extension of the `<Module>` higher-order component
 
 ```jsx
 <Wrapper>
@@ -9,8 +9,10 @@
 
 ###### Output
 
+> Wraps modules within a `wrapper` module that has a modifier matching the name of the modules contained within the group
+
 ```html
-<div class="header_wrapper">
+<div class="wrapper-header">
     <header class="header">...</header>
 </div>
 ```
