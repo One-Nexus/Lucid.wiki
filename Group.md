@@ -10,10 +10,10 @@
 
 ###### Output
 
-> Tip: if the `name` property of a Module is a valid HTML tag, then it will render as that tag
+> Wraps modules within a `group` module that has a modifier matching the name of the modules contained within the group
 
 ```html
-<div class="button_group">
+<div class="group-button">
     <button class="button">Button</button>
     <button class="button">Button</button>
     <button class="button">Button</button>
