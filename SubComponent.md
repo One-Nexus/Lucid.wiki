@@ -1,4 +1,4 @@
-> This is an extension of the `<Component>` higher-order component
+> This is an extension of the [`<Component>`](Component) higher-order component
 
 SubComponents differ from Components in the way they are rendered. Normally when you nest a component inside another component, it will still be treated as a component of the parent module. If you want the nested component to be treated as a component of the parent component, you should us `<SubComponent>`:
 
