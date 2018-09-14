@@ -41,7 +41,7 @@ const App = () => (
 export default App;
 ```
 
-###### Render output
+###### App Render output
 
 ```html
 <div class="accordion-foo-bar">
