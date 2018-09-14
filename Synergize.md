@@ -1,3 +1,4 @@
+> This is an experimental feature
 
 The `Synergize` class is used for retrieving Window-exposed module methods and configuration.
 
