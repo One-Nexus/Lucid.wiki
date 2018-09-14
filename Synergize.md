@@ -1,5 +1,5 @@
 
-The `Synergize` class is used for retrieving exposed module methods and configuration.
+The `Synergize` class is used for retrieving Window-exposed module methods and configuration.
 
 ```jsx
 class Accordion extends Synergize {
