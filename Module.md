@@ -82,7 +82,7 @@
     </tbody>
 </table>
 
-### `styleParser`
+### `Props.styleParser`
 
 This property is used to pass a function which would be used to style the component, based off the values passed from the [`styles` prop](#styles), and gets invoked like so:
 
@@ -96,11 +96,11 @@ styleParser(node, ...props.styles)
 
 Instead of having to pass this prop every time, you can assign your `styleParser` function to `window.Synergy.styleParser` where it will automatically be picked up by the `<Module>` component.
 
-### `styles`
+### `Props.styles`
 
 > An array of values to be passed as parameters for the [`styleParser` function](#styleparser)
 
-### `init`
+### `Props.init`
 
 > A function that will be called when the component renders, where the first and only parameter will be the HTML element of the rendered component
 
@@ -122,7 +122,7 @@ It's possible to render an element as multiple modules by passing additional mod
 <div class="blockquote alert">...</div>
 ```
 
-##### Pass Single Modifier
+#### Pass Single Modifier
 
 ```jsx
 <Module name='blockquote' Alert='success'>...</Module>
@@ -134,7 +134,7 @@ It's possible to render an element as multiple modules by passing additional mod
 <div class="blockquote alert-success">...</div>
 ```
 
-##### Pass Multiple Modifiers
+#### Pass Multiple Modifiers
 
 ```jsx
 <Module name='blockquote' Alert={['box', 'success']}>...</Module>
@@ -145,6 +145,41 @@ It's possible to render an element as multiple modules by passing additional mod
 ```html
 <div class="blockquote alert-box-success">...</div>
 ```
+
+#### Additional Modules & `styleParser`
+
+If you utilise the [`styleParser`](#TODO) property, or use [Polymorph](#TODO), then when you pass additional modules you will likely also want them to be styled as that module.
+
+Lucid handles this use-case and requires only a bit of setup to work. Here's the relevant code from Lucid to handle this behaviour:
+
+```js
+Object.keys(props).forEach(prop => {
+    const fistLetter = prop[0];
+
+    if (fistLetter === fistLetter.toUpperCase()) {
+        if (window[prop] && window[prop].layout && window[prop].defaults) {
+            const _config = Module.config(window[prop].defaults(theme), theme[prop]);
+
+            node.namespace = node.namespace || prop;
+
+            styleParser(node, window[prop].layout, _config, theme);
+        }
+    }
+});
+```
+
+<sup>Reference: [/lucid/src/utilities/refHandler.js](#TODO)</sup>
+
+From the above code, it can be identified that the following needs to exist for `styleParser` to work on the additionally applied module:
+
+* [Layout object/function](#TODO) for the additionally applied module, attached to `window.MODULE_NAME.layout`
+  - this will be passed as the second parameter to `styleParser`
+* [Configuration function](#TODO) for the additionally applied module, attached to `window.MODULE_NAME.defaults`
+  - this will be merged with anything found under `theme.MODULE_NAME` <a href="#footnote-theme"><sup>[1]</sup></a> and passed as the third parameter to `styleParser`
+
+<a name="footnote-theme"><sup>[1]</sup></a> You'll also notice a `theme` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be [Props.ui](#TODO), `window.ui`, or `undefined` - with the result being passed as the fourth parameter to the `styleParser` function.
+
+For an example of where this feature is used consider looking at the [Synergy framework](#TODO), which is a toolkit consisting of Lucid, [Polymorph](#TODO) and [sQuery](#TODO).
 
 ## Add CSS Class Via Props
 
