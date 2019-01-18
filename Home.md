@@ -111,13 +111,13 @@ When using BEM, it is typical to use separate classes for each modifier:
 
 Lucid can be told to generate separate classes to accommodate this typical BEM convention.
 
-###### Manually Set For Each Use
+##### Manually Set For Each Use
 
 ```jsx
 <Module separateClasses={true} name='btn' large primary / >
 ```
 
-###### Set Via `Window.Synergy` Object
+##### Set Via `Window.Synergy` Object
 
 By assigning the value `separateClasses` to a global `window.Synergy` object, it will be picked up automatically by Lucid.
 
