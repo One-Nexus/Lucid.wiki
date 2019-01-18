@@ -245,18 +245,15 @@ If `window.Synergy.CssClassProps` wasn't defined (or it didn't contain the relev
 
 ## Dynamic `init` Method
 
-> This feature is experimental
-
-You can automatically call an `init` function in the module's [`componentDidMount`](https://reactjs.org/docs/react-component.html#componentdidmount) lifecycle method by attaching the function to the `init` property of the `method` object of your module in a global `window.Synergy.modules` object:
+You can automatically call an `init` function on the rendered DOM element in the module's [`componentDidMount`](https://reactjs.org/docs/react-component.html#componentdidmount) lifecycle method by attaching the function to the `init` property of your module's global object. This object needs to be created manually:
 
 ```js
-window.Synergy.modules.accordion = {
-    methods: {
-        init: element => {
-            ...
-        }
+window.Accordion = {
+    init: node => {
+        // do something with `node`
+        ...
     }
 }
 ```
 
-Now whenever an accordion component is mounted, the above `init` method will be called upon it.
+Now whenever an `<Accordion>` component is mounted, the above `init` method will be called upon the rendered DOM element. This is equivalent to passing the same function to the `<Module>`'s `init` prop.
