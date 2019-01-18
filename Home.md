@@ -113,7 +113,7 @@ Lucid can be told to generate separate classes to accommodate this typical BEM c
 
 ###### Manually Set For Each Use
 
-```js
+```jsx
 <Module separateClasses={true} name='btn' large primary / >
 ```
 
