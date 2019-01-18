@@ -89,6 +89,8 @@ import {
 
 ### Setup For Working With BEM
 
+> If your project doesn't already use BEM, you don't need to read this section
+
 In BEM, what Synergy refers to as a `Module` is known as a `Block`, and what's referred to as a `Component` in Synergy is referred to as an `Element` in BEM, and they both have `modifiers`. Thus, Lucid can be used for projects that use BEM, and can be used to generate BEM HTML.
 
 #### 1. Generate Separate Class For Each Modifier
