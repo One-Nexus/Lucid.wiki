@@ -65,6 +65,26 @@
             <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a> (you must use camelCase <a href="https://reactjs.org/docs/handling-events.html">to be compatible with React</a>)</td>
         </tr>
         <tr>
+            <td><code><a href="#TODO">[modifierGlue]</a></code></td>
+            <td><code>String</code></td>
+            <td>The glue to use when attaching modifiers to modules/components</td>
+        </tr>
+        <tr>
+            <td><code><a href="#TODO">[componentGlue]</a></code></td>
+            <td><code>String</code></td>
+            <td>The glue to use when attaching modifiers to modules/components</td>
+        </tr>
+        <tr>
+            <td><code><a href="#TODO">[config]</a></code></td>
+            <td><code>Object</code></td>
+            <td>Configuration to use for module</td>
+        </tr>
+        <tr>
+            <td><code><a href="#init">[init]</a></code></td>
+            <td><code>Function</code></td>
+            <td>Function to call on rendered DOM element</td>
+        </tr>
+        <tr>
             <td><code><a href="#styleparser">[styleParser]</a></code></td>
             <td><code>Function</code></td>
             <td>Function to parse and apply styles</td>
@@ -75,12 +95,28 @@
             <td>Array of parameters to pass to the function defined by <code>styleParser</code></td>
         </tr>
         <tr>
-            <td><code><a href="#init">[init]</a></code></td>
-            <td><code>Function</code></td>
-            <td>Function to call on rendered HTML element</td>
+            <td><code><a href="#TODO">[ui]</a></code></td>
+            <td><code>*</code></td>
+            <td>Placeholder property for <a href="#TODO">Synergy framework</a></td>
         </tr>
     </tbody>
 </table>
+
+### `Props.modifierGlue`
+
+
+
+### `Props.config`
+
+@TODO
+
+### `Props.init`
+
+> A function that will be called when the component renders, where the first and only parameter will be the HTML element of the rendered component
+
+```js
+init(node)
+```
 
 ### `Props.styleParser`
 
@@ -99,14 +135,6 @@ Instead of having to pass this prop every time, you can assign your `styleParser
 ### `Props.styles`
 
 > An array of values to be passed as parameters for the [`styleParser` function](#styleparser)
-
-### `Props.init`
-
-> A function that will be called when the component renders, where the first and only parameter will be the HTML element of the rendered component
-
-```js
-init(node)
-```
 
 ## More Than One Module
 
@@ -148,6 +176,8 @@ It's possible to render an element as multiple modules by passing additional mod
 
 #### Additional Modules & `styleParser`
 
+> This feature was introduced for the [Synergy framework](#TODO) but can be utilised agnostically
+
 If you utilise the [`styleParser`](#TODO) property, or use [Polymorph](#TODO), then when you pass additional modules you will likely also want them to be styled as that module.
 
 Lucid handles this use-case and requires only a bit of setup to work. Here's the relevant code from Lucid to handle this behaviour:
@@ -177,7 +207,7 @@ From the above code, it can be identified that the following needs to exist for 
 * [Configuration function](#TODO) for the additionally applied module, attached to `window.MODULE_NAME.defaults`
   - this will be merged with anything found under `theme.MODULE_NAME` <a href="#footnote-theme"><sup>[1]</sup></a> and passed as the third parameter to `styleParser`
 
-<a name="footnote-theme"><sup>[1]</sup></a> You'll also notice a `theme` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be [Props.ui](#TODO), `window.ui`, or `undefined` - with the result being passed as the fourth parameter to the `styleParser` function.
+<a name="footnote-theme"><sup>[1]</sup></a> You'll also notice a `theme` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#TODO), `window.ui`, or `undefined` - with the result being passed as the fourth parameter to the `styleParser` function.
 
 For an example of where this feature is used consider looking at the [Synergy framework](#TODO), which is a toolkit consisting of Lucid, [Polymorph](#TODO) and [sQuery](#TODO).
 
