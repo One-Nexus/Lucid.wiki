@@ -176,7 +176,7 @@ It's possible to render an element as multiple modules by passing additional mod
 
 #### Additional Modules & `styleParser`
 
-> This feature was introduced for the [Synergy framework](#TODO) but can be utilised agnostically
+> This feature was introduced for the [Synergy framework](#TODO) but can be utilised independently
 
 If you utilise the [`styleParser`](#TODO) property, or use [Polymorph](#TODO), then when you pass additional modules you will likely also want them to be styled as that module.
 
