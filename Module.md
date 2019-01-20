@@ -60,7 +60,7 @@
             <td>Any data-attribute</td>
         </tr>
         <tr>
-            <td><code>[on{event}]</code></td>
+            <td><code>[on{Event}]</code></td>
             <td><code>Function</code></td>
             <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a> (you must use camelCase <a href="https://reactjs.org/docs/handling-events.html">to be compatible with React</a>)</td>
         </tr>
