@@ -104,11 +104,17 @@
 
 ### `Props.modifierGlue`
 
+@TODO
 
+### `Props.componentGlue`
+
+@TODO
 
 ### `Props.config`
 
-@TODO
+#### `Props.config.name`
+
+> Overwrite the value of `props.name` when rendering the module (the name you use to reference the Module internally can be different to the name used when rendering the Module)
 
 ### `Props.init`
 
