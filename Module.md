@@ -65,12 +65,12 @@
             <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a> (you must use camelCase <a href="https://reactjs.org/docs/handling-events.html">to be compatible with React</a>)</td>
         </tr>
         <tr>
-            <td><code><a href="#TODO">[modifierGlue]</a></code></td>
+            <td><code><a href="#TODO">[modifierGlue='-']</a></code></td>
             <td><code>String</code></td>
             <td>The glue to use when attaching modifiers to modules/components</td>
         </tr>
         <tr>
-            <td><code><a href="#TODO">[componentGlue]</a></code></td>
+            <td><code><a href="#TODO">[componentGlue='_']</a></code></td>
             <td><code>String</code></td>
             <td>The glue to use when attaching modifiers to modules/components</td>
         </tr>
@@ -104,17 +104,43 @@
 
 ### `Props.modifierGlue`
 
-@TODO
+> [This value can be changed globally](https://github.com/One-Nexus/Lucid/wiki#set-via-windowsynergy-object-1)
+
+```jsx
+<Module name='foo' modifierGlue='--' bar>My Module</Module>
+```
+
+###### Output
+
+```html
+<div class="foo--bar">My Module</div>
+```
 
 ### `Props.componentGlue`
 
-@TODO
+> This must be set on `<Module>` and not `<Component>`
+
+> [This value can be changed globally](https://github.com/One-Nexus/Lucid/wiki#set-via-windowsynergy-object-1)
+
+```jsx
+<Module name='foo' componentGlue='__'>
+    <Component name='bar'>My Component</Component>
+</Module>
+```
+
+###### Output
+
+```html
+<div class="foo">
+    <div class="foo__bar">My Component</div>
+</div>
+```
 
 ### `Props.config`
 
 #### `Props.config.name`
 
-> Overwrite the value of `props.name` when rendering the module (the name you use to reference the Module internally can be different to the name used when rendering the Module)
+> Overwrite the value of `props.name` when rendering the module (this allows the name used to reference the Module internally to be different from the name used when rendering the Module to the DOM)
 
 ### `Props.init`
 
