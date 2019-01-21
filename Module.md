@@ -146,6 +146,7 @@
 
 ```jsx
 // some default pre-existing config attached to `Window`
+// * `foo` must match whatever value you pass to `Props.name` on `<Module>`
 window.foo.config = {
     fizz: 'buzz',
     someData: [1, 6, 35, 9]
@@ -160,6 +161,7 @@ const config = {
 ```
 
 ```jsx
+// As the `name` value is `foo`, it will fetch data from `window.foo.config`
 <Module name='foo' config={config} id='myModule'>My Module</Module>
 ```
 
