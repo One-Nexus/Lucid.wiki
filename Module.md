@@ -154,7 +154,7 @@ window.foo.config = {
 // some custom config
 const config = {
     fizz: 'bang',
-    someData: window.foo.config.someData.push(11),
+    someData: window.foo.config.someData.concat([11]),
     someMethod: () => { ... }
 }
 ```
