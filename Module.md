@@ -177,6 +177,18 @@ element.config.someMethod(); // executes `someMethod()`
 
 > Overwrite the value of `props.name` when rendering the module (this allows the name used to reference the Module internally to be different from the name used when rendering the Module to the DOM)
 
+###### Example
+
+```jsx
+<Module name='foo' config={{ name: 'namespaced-foo' }}>My Module</Module>
+```
+
+###### Output
+
+```html
+<div class="namespaced-foo">My Module</div>
+```
+
 ### `Props.init`
 
 > A function that will be called when the component renders, where the first and only parameter will be the HTML element of the rendered component
