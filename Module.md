@@ -140,7 +140,7 @@
 
 * Automatically merged with config found under Window object
 * Config is attached to the rendered DOM node
-* Config is passed to [`styleParser](#TODO)` function as the third parameter
+* Config is passed to [`styleParser`](#TODO) function as the third parameter
 
 ###### Example
 
