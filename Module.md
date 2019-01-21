@@ -154,6 +154,7 @@ window.foo.config = {
 // some custom config
 const config = {
     fizz: 'bang',
+    someData: window.foo.config.someData.push(11),
     someMethod: () => { ... }
 }
 ```
@@ -168,7 +169,7 @@ After rendering the module on the page you can now do:
 var element = document.getElementById('myModule');
 
 element.config.fizz; // returns 'bang'
-element.config.someData; // returns [1, 6, 35, 9]
+element.config.someData; // returns [1, 6, 35, 9, 11]
 element.config.someMethod(); // executes `someMethod()`
 ```
 
