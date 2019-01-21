@@ -138,6 +138,40 @@
 
 ### `Props.config`
 
+* Automatically merged with config found under Window object
+* Config is attached to the rendered DOM node
+* Config is passed to [`styleParser](#TODO)` function as the third parameter
+
+###### Example
+
+```jsx
+// some default pre-existing config attached to `Window`
+window.foo.config = {
+    fizz: 'buzz',
+    someData: [1, 6, 35, 9]
+}
+
+// some custom config
+const config = {
+    fizz: 'bang',
+    someMethod: () => { ... }
+}
+```
+
+```jsx
+<Module name='foo' config={config} id='myModule'>My Module</Module>
+```
+
+After rendering the module on the page you can now do:
+
+```js
+var element = document.getElementById('myModule');
+
+element.config.fizz; // returns 'bang'
+element.config.someData; // returns [1, 6, 35, 9]
+element.config.someMethod(); // executes `someMethod()`
+```
+
 #### `Props.config.name`
 
 > Overwrite the value of `props.name` when rendering the module (this allows the name used to reference the Module internally to be different from the name used when rendering the Module to the DOM)
