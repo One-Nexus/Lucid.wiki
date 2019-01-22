@@ -1,4 +1,5 @@
 * [Props](#props)
+* [Configuration](#TODO)
 * [More Than One Module](#more-than-one-module)
 * [Add CSS Class Via Props](#add-css-class-via-props)
 * [Dynamic `init` Method](#dynamic-init-method)
@@ -213,9 +214,24 @@ styleParser(node, ...props.styles)
 
 Instead of having to pass this prop every time, you can assign your `styleParser` function to `window.Synergy.styleParser` where it will automatically be picked up by the `<Module>` component.
 
+#### Dynamic `styleParser` Parameters
+
+Rather than passing the parameters for the `styleParser` function via [`Props.styles`](#TODO), Lucid can fetch values from the `Window` object and pass them in a pre-defined manner:
+
+```js
+styleParser(node, window.MODULE_NAME.layout, config, ui);
+```
+
+* `config` will be the [module's configuration](#TODO)
+* `ui` will be the result of either `Props.ui` or `window.ui`
+
 ### `Props.styles`
 
 > An array of values to be passed as parameters for the [`styleParser` function](#styleparser)
+
+## Configuration
+
+@TODO 
 
 ## More Than One Module
 
