@@ -313,7 +313,7 @@ window.Alert = {
 <Module name='blockquote' Alert>...</Module>
 ```
 
-Now when the above component is rendered, the [styleParser](#TODO) function will be executed like so:
+Now when the above `<Module>` component is rendered, the [styleParser](#TODO) function will be executed like so:
 
 ```js
 // `node` is the rendered DOM element of `<Module>`
