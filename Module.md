@@ -268,12 +268,10 @@ Object.keys(props).forEach(prop => {
     const fistLetter = prop[0];
 
     if (fistLetter === fistLetter.toUpperCase()) {
-        if (window[prop] && window[prop].layout && window[prop].defaults) {
-            const _config = Module.config(window[prop].defaults(theme), theme[prop]);
-
+        if (window[prop] && window[prop].layout && window[prop].config) {
             node.namespace = node.namespace || prop;
 
-            styleParser(node, window[prop].layout, _config, theme);
+            styleParser(node, window[prop].layout, window[prop].config, ui);
         }
     }
 });
@@ -285,10 +283,44 @@ From the above code, it can be identified that the following needs to exist for 
 
 * [Layout object/function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.layout` (this needs to be done manually)
   - this will be passed as the second parameter to `styleParser`
-* [Configuration function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.defaults` (this needs to be done manually)
-  - this will be merged with anything found under `theme.MODULE_NAME` <a href="#footnote-theme"><sup>[1]</sup></a> and passed as the third parameter to `styleParser`
+* [Configuration object](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.config` (this needs to be done manually)
+  - this will passed as the third parameter to `styleParser`
+* `MODULE_NAME` must have a capitalised first letter
 
-<a name="footnote-theme"><sup>[1]</sup></a> You'll also notice a `theme` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#TODO), `window.ui`, or `undefined` - with the value being passed as the fourth parameter to the `styleParser` function.
+<a name="footnote-ui"><sup>[1]</sup></a> You'll also notice a `ui` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#TODO), `window.ui`, or `undefined` - with the value being passed as the fourth parameter to the `styleParser`.
+
+##### Example
+
+```js
+window.ui = {
+    colors: {
+        primary: 'red',
+        secondary: 'blue'
+    }
+}
+
+window.Alert = {
+    layout: {
+        display: 'block'
+    },
+    config: {
+        color: 'red'
+    }
+}
+```
+
+```jsx
+<Module name='blockquote' Alert>...</Module>
+```
+
+Now when the above component is rendered, the [styleParser](#TODO) function will be executed like so:
+
+```js
+// `node` is the rendered DOM element of `<Module>`
+styleParser(node, window.Alert.layout, window.Alert.config, window.ui);
+```
+
+Naturally without knowing what `styleParser` does there is no result to show here, however for more context you can check out[Polymorph](#TODO), which was built as a `styleParser` function for `Lucid`.
 
 For an example of where this feature is used consider looking at the [Synergy framework](#TODO), which is a toolkit consisting of Lucid, [Polymorph](#TODO) and [sQuery](#TODO).
 
