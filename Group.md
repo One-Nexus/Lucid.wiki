@@ -1,5 +1,7 @@
 > This is an extension of the [`<Module>`](Module) higher-order component
 
+The `<Group>` component is used for wrapping a group of the same module (e.g. a group of buttons).
+
 ```jsx
 <Group>
     <Module name='button'>Button</Module>
