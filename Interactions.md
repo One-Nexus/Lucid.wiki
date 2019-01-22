@@ -55,7 +55,7 @@ function method(event) {
 
 When rendering a DOM element with Lucid, it attaches some new properties and methods to the Prototype of the rendered DOM element.
 
-> This makes interacting with the elements using [sQuery](https://github.com/One-Nexus/sQuery) and/or [Polymorph](https://github.com/One-Nexus/Polymorph) more user-friendly
+> This makes [adding interactions to Modules/Components](#adding-an-interaction) more user-friendly
 
 ### Properties
 
