@@ -54,6 +54,11 @@ A component (in the Synergy context, not to be confused with React components) f
             <td><code>Object</code></td>
             <td>Props to pass to the component that is rendered by <code>&lt;Module></code> (i.e <code>Props.tag</code>)</td>
         </tr>
+        <tr>
+            <td><code><a href="#propssubcomponent">[subComponent]</code></a></td>
+            <td><code>Boolean</code></td>
+            <td>Determine whether the rendered element should be treated as a <a href="https://github.com/One-Nexus/Lucid/wiki/SubComponent">SubComponent</a></td>
+        </tr>
     </tbody>
 </table>
 
@@ -77,6 +82,29 @@ If this value is not passed, the module name will be retrieved from the parent `
 // this will also work as we are explicitly passing a `module` value
 <Component name='foo' module='fizz'>Foo</Component>
 ```
+
+### `Props.subComponent`
+
+> [Learn more](https://github.com/One-Nexus/Lucid/wiki/SubComponent)
+
+```jsx
+<Module name='header'>
+    <Component name='navigation'>
+        <Component subComponent={true} name='item'>Nav Item</Component>
+    </Component>
+</Module>
+```
+
+###### Output
+
+```html
+<header class="header">
+    <div class="header_navigation">
+        <div class="header_navigation_item">Nav Item</div>
+    </div>
+</header>
+```
+
 ### `Props.componentProps`
 
 For performance reasons, `<Component>` only accepts the Props defined above. If you need to pass additional props to the component rendered by `<Component>` (e.g. if you pass another React component for `Props.tag` and need to pass some props to that component), you can pass them via this property.
