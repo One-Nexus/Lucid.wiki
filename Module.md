@@ -180,7 +180,7 @@ Above, the keys in `somePropsObject` will be used as props for `SomeComponent`.
 init(node)
 ```
 
-> [See an example](https://github.com/One-Nexus/Lucid/wiki/Interactions/_edit#import-existing-init-function)
+> [See an example](https://github.com/One-Nexus/Lucid/wiki/Interactions#import-existing-init-function)
 
 > [You can also call `init` functions on modules dynamically](#dynamic-init-method)
 
