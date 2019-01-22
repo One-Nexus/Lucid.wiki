@@ -1,6 +1,9 @@
 A component (in the Synergy context, not to be confused with React components) forms up with other components (typically) to form a Module.
 
-#### Props
+* [Props](#props)
+* [Example](#example)
+
+## Props
 
 <table class="table">
     <thead>
@@ -18,8 +21,8 @@ A component (in the Synergy context, not to be confused with React components) f
         </tr>
         <tr>
             <td><code>[tag='div']</code></td>
-            <td><code>String</code></td>
-            <td>HTML tag to use when rendering the component</td>
+            <td><code>(String|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element)</code></td>
+            <td>HTML tag or React Component to use when rendering the module</td>
         </tr>
         <tr>
             <td><code>[modifiers]</code></td>
@@ -41,10 +44,36 @@ A component (in the Synergy context, not to be confused with React components) f
             <td><code>String</code></td>
             <td>Any valid HTML attribute</td>
         </tr>
+        <tr>
+            <td><code><a href="#propsmodule">[module]</code></a></td>
+            <td><code>String</code></td>
+            <td>The name of the module to use when rendering the component</td>
+        </tr>
     </tbody>
 </table>
 
-###### Example
+### `Props.module`
+
+If this value is not passed, the module name will be retrieved from the parent `<Module>`'s context (if it exists). This allows you to either overwrite the context's module name, or use the `<Component>` component without a parent `<Module>`.
+
+```jsx
+// this won't work as there is no known module name
+<Component name='foo'>Foo</Component>
+```
+
+```jsx
+<Module name='fizz'>
+    // this will work as it will retrieve `fizz` from the context
+    <Component name='foo'>Foo</Component>
+</Module>
+```
+
+```jsx
+// this will also work as we are explicitly passing a `module` value
+<Component name='foo' module='fizz'>Foo</Component>
+```
+
+## Example
 
 ```jsx
 <Module name='accordion'>
