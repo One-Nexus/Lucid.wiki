@@ -1,5 +1,5 @@
 * [Props](#props)
-* [Configuration](#TODO)
+* [Configuration](#configuration)
 * [More Than One Module](#more-than-one-module)
 * [Add CSS Class Via Props](#add-css-class-via-props)
 * [Dynamic `init` Method](#dynamic-init-method)
@@ -66,37 +66,37 @@
             <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a> (you must use camelCase <a href="https://reactjs.org/docs/handling-events.html">to be compatible with React</a>)</td>
         </tr>
         <tr>
-            <td><code><a href="#TODO">[modifierGlue='-']</a></code></td>
+            <td><code><a href="#propsmodifierglue">[modifierGlue='-']</a></code></td>
             <td><code>String</code></td>
             <td>The glue to use when attaching modifiers to modules/components</td>
         </tr>
         <tr>
-            <td><code><a href="#TODO">[componentGlue='_']</a></code></td>
+            <td><code><a href="#propscomponentglue">[componentGlue='_']</a></code></td>
             <td><code>String</code></td>
             <td>The glue to use when attaching modifiers to modules/components</td>
         </tr>
         <tr>
-            <td><code><a href="#TODO">[config]</a></code></td>
+            <td><code><a href="#propsconfig">[config]</a></code></td>
             <td><code>Object</code></td>
             <td>Configuration to use for module</td>
         </tr>
         <tr>
-            <td><code><a href="#init">[init]</a></code></td>
+            <td><code><a href="#propsinit">[init]</a></code></td>
             <td><code>Function</code></td>
             <td>Function to call on rendered DOM element</td>
         </tr>
         <tr>
-            <td><code><a href="#styleparser">[styleParser]</a></code></td>
+            <td><code><a href="#propsstyleparser">[styleParser]</a></code></td>
             <td><code>Function</code></td>
             <td>Function to parse and apply styles</td>
         </tr>
         <tr>
-            <td><code><a href="#styles">[styles]</a></code></td>
+            <td><code><a href="#propsstyles">[styles]</a></code></td>
             <td><code>Array</code></td>
             <td>Array of parameters to pass to the function defined by <code>styleParser</code></td>
         </tr>
         <tr>
-            <td><code><a href="#TODO">[ui]</a></code></td>
+            <td><code><a href="#propsui">[ui]</a></code></td>
             <td><code>*</code></td>
             <td>Placeholder property for <a href="#TODO">Synergy framework</a></td>
         </tr>
@@ -181,13 +181,13 @@ Instead of having to pass this prop every time, you can assign your `styleParser
 
 #### Dynamic `styleParser` Parameters
 
-Rather than passing the parameters for the `styleParser` function via [`Props.styles`](#TODO), Lucid can fetch values from the `Window` object and pass them in a pre-defined manner. If `Props.styles` is not set, the `styleParser` function will be executed like so:
+Rather than passing the parameters for the `styleParser` function via [`Props.styles`](#propsstyles), Lucid can fetch values from the `Window` object and pass them in a pre-defined manner. If `Props.styles` is not set, the `styleParser` function will be executed like so:
 
 ```js
 styleParser(node, window.MODULE_NAME.layout, config, ui);
 ```
 
-* `config` will be the [module's configuration](#TODO)
+* `config` will be the [module's configuration](#configuration)
 * `ui` will be the result of either `Props.ui` or `window.ui`
 
 ### `Props.styles`
@@ -196,14 +196,14 @@ styleParser(node, window.MODULE_NAME.layout, config, ui);
 
 ### `Props.ui`
 
-@TODO
+The only current usage this property has is to pass data to `styleParser` function calls as the fourth parameter. See the [`Props.styleParser`](#propsstyleparser) section for more information.
 
 ## Configuration
 
-Each Synergy module can have its own configuration that can be utilised in various ways. Configuration can be retrieved from the Window object automatically and/or passed via the [config property](#TODO). If both are found, they will be merged (with `Props.config` taking precedence).
+Each Synergy module can have its own configuration that can be utilised in various ways. Configuration can be retrieved from the Window object automatically and/or passed via the [config property](#propsconfig). If both are found, they will be merged (with `Props.config` taking precedence).
 
 * Config is attached to the rendered DOM node
-* Config is passed to [`styleParser`](#TODO) function as the third parameter
+* Config is passed to [`styleParser`](#propsstyleparser) function as the third parameter
 
 ###### Example
 
@@ -280,7 +280,7 @@ It's possible to render an element as multiple modules by passing additional mod
 
 > This feature was introduced for the [Synergy framework](#TODO) but can be utilised independently
 
-If you utilise the [`styleParser`](#TODO) property, or use [Polymorph](#TODO), then when you pass additional modules you will likely also want them to be styled as that module.
+If you utilise the [`styleParser`](#propsstyleparser) property, or use [Polymorph](https://github.com/One-Nexus/Polymorph), then when you pass additional modules you will likely also want them to be styled as that module.
 
 Lucid handles this use-case and requires only a bit of setup to work. Here's the relevant code from Lucid to handle this behaviour:
 
@@ -298,17 +298,17 @@ Object.keys(props).forEach(prop => {
 });
 ```
 
-<sup>Reference: [/lucid/src/utilities/refHandler.js](#TODO)</sup>
+<sup>Reference: [/lucid/src/utilities/refHandler.js](https://git.io/fh2zP)</sup>
 
 From the above code, it can be identified that the following needs to exist for `styleParser` to work on the additionally applied module:
 
-* [Layout object/function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.layout` (this needs to be done manually)
+* Layout object/function for the additionally applied module, which should be attached to `window.MODULE_NAME.layout` (this needs to be done manually)
   - this will be passed as the second parameter to `styleParser`
-* [Configuration object](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.config` (this needs to be done manually)
+* Configuration object) for the additionally applied module, which should be attached to `window.MODULE_NAME.config` (this needs to be done manually)
   - this will passed as the third parameter to `styleParser`
 * `MODULE_NAME` must have a capitalised first letter
 
-You'll also notice a `ui` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#TODO), `window.ui`, or `undefined` - with the value being passed as the fourth parameter to the `styleParser`.
+You'll also notice a `ui` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#propsui), `window.ui`, or `undefined` - with the value being passed as the fourth parameter to the `styleParser`.
 
 ##### Example
 
@@ -334,16 +334,16 @@ window.Alert = {
 <Module name='blockquote' Alert>...</Module>
 ```
 
-Now when the above `<Module>` component is rendered, the [styleParser](#TODO) function will be executed like so:
+Now when the above `<Module>` component is rendered, the [styleParser](#propsstyleparser) function will be executed like so:
 
 ```js
 // `node` is the rendered DOM element of `<Module>`
 styleParser(node, window.Alert.layout, window.Alert.config, window.ui);
 ```
 
-Naturally without knowing what `styleParser` does there is no result to show here, however for more context you can check out [Polymorph](#TODO), which was built as a `styleParser` function for `Lucid`.
+Naturally without knowing what `styleParser` does there is no result to show here, however for more context you can check out [Polymorph](https://github.com/One-Nexus/Polymorph), which was built as a `styleParser` function for `Lucid`.
 
-For an example of where this feature is used consider looking at the [Synergy framework](#TODO), which is a toolkit consisting of Lucid, [Polymorph](#TODO) and [sQuery](#TODO).
+For an example of where this feature is used consider looking at the [Synergy framework](#TODO), which is a toolkit consisting of Lucid, [Polymorph](https://github.com/One-Nexus/Polymorph) and [sQuery](https://github.com/One-Nexus/sQuery).
 
 ## Add CSS Class Via Props
 
@@ -381,7 +381,7 @@ If `window.Synergy.CssClassProps` wasn't defined (or it didn't contain the relev
 
 You can automatically call an `init` function on the rendered DOM element in the module's [`componentDidMount`](https://reactjs.org/docs/react-component.html#componentdidmount) lifecycle method by attaching the function to the `init` property of your module's global object. This object needs to be created manually:
 
-> This will only take effect if [Props.init](#TODO) is not defined
+> This will only take effect if [Props.init](#propsinit) is not defined
 
 ```js
 window.accordion = {
