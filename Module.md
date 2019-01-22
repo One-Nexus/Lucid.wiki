@@ -145,8 +145,8 @@
 ###### Example
 
 ```jsx
-// some default pre-existing config attached to `Window`
-// * `foo` must match whatever value you pass to `Props.name` on `<Module>`
+// Some default pre-existing config attached to `Window`
+// - `foo` must match whatever value you pass to `Props.name` on `<Module>`
 window.foo.config = {
     fizz: 'buzz',
     someData: [1, 6, 35, 9]
@@ -283,9 +283,9 @@ Object.keys(props).forEach(prop => {
 
 From the above code, it can be identified that the following needs to exist for `styleParser` to work on the additionally applied module:
 
-* [Layout object/function](#TODO) for the additionally applied module, attached to `window.MODULE_NAME.layout`
+* [Layout object/function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.layout`
   - this will be passed as the second parameter to `styleParser`
-* [Configuration function](#TODO) for the additionally applied module, attached to `window.MODULE_NAME.defaults`
+* [Configuration function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.defaults`
   - this will be merged with anything found under `theme.MODULE_NAME` <a href="#footnote-theme"><sup>[1]</sup></a> and passed as the third parameter to `styleParser`
 
 <a name="footnote-theme"><sup>[1]</sup></a> You'll also notice a `theme` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#TODO), `window.ui`, or `undefined` - with the result being passed as the fourth parameter to the `styleParser` function.
