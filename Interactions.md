@@ -56,7 +56,7 @@ function method(event) {
 A module `interaction method` can be added in several ways:
 
 * [Import Existing Interaction Method](#import-existing-interaction-method)
-* [Import Existing `init`-Style Function](#import-existing-init-style-function)
+* [Import Existing `init` Function](#import-existing-init-function)
 * [Define New Interaction Method](#define-new-interaction-method)
 * [Using ES6 Classes](#using-es6-classes--squery)
 * [Using ES6 Classes with Dynamic Methods](#dynamic-methods--configuration)
@@ -79,7 +79,7 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 );
 ```
 
-#### Import Existing `init`-Style Function
+#### Import Existing `init` Function
 
 Traditional JavaScript plugins have you target one or more DOM elements and call an `init` function (or equivalent thereof) upon them to initialise their functionality.
 
