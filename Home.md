@@ -1,4 +1,4 @@
-> A set of higher-order components for rendering Synergy modules
+> A set of higher-order React components for rendering Synergy modules
 
 <img height="66px" src="http://www.onenexus.io/lucid/images/lucid-logo.png" /><br>
 
