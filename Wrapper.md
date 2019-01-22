@@ -11,7 +11,7 @@ The `<Wrapper>` component is used for wrapping a module where you need a relatio
 
 ###### Output
 
-> Wraps modules within a `wrapper` module that has a modifier matching the name of the module contained within the group
+> Wraps module within a `wrapper` module that has a modifier matching the name of the module contained within the group
 
 ```html
 <div class="wrapper-header">
