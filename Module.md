@@ -283,12 +283,12 @@ Object.keys(props).forEach(prop => {
 
 From the above code, it can be identified that the following needs to exist for `styleParser` to work on the additionally applied module:
 
-* [Layout object/function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.layout` (this needs to be done manually i.e Lucid does not do this for you)
+* [Layout object/function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.layout` (this needs to be done manually)
   - this will be passed as the second parameter to `styleParser`
-* [Configuration function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.defaults`
+* [Configuration function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.defaults` (this needs to be done manually)
   - this will be merged with anything found under `theme.MODULE_NAME` <a href="#footnote-theme"><sup>[1]</sup></a> and passed as the third parameter to `styleParser`
 
-<a name="footnote-theme"><sup>[1]</sup></a> You'll also notice a `theme` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#TODO), `window.ui`, or `undefined` - with the result being passed as the fourth parameter to the `styleParser` function.
+<a name="footnote-theme"><sup>[1]</sup></a> You'll also notice a `theme` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#TODO), `window.ui`, or `undefined` - with the value being passed as the fourth parameter to the `styleParser` function.
 
 For an example of where this feature is used consider looking at the [Synergy framework](#TODO), which is a toolkit consisting of Lucid, [Polymorph](#TODO) and [sQuery](#TODO).
 
@@ -328,8 +328,10 @@ If `window.Synergy.CssClassProps` wasn't defined (or it didn't contain the relev
 
 You can automatically call an `init` function on the rendered DOM element in the module's [`componentDidMount`](https://reactjs.org/docs/react-component.html#componentdidmount) lifecycle method by attaching the function to the `init` property of your module's global object. This object needs to be created manually:
 
+> This will only take effect if [Props.init](#TODO) is not defined
+
 ```js
-window.Accordion = {
+window.accordion = {
     init: node => {
         // do something with `node`
         ...
@@ -337,4 +339,8 @@ window.Accordion = {
 }
 ```
 
-Now whenever an `<Accordion>` component is mounted, the above `init` method will be called upon the rendered DOM element. This is equivalent to passing the same function to the `<Module>`'s `init` prop.
+```jsx
+<Module name='accordion'>...</Module>
+```
+
+Now whenever a `<Module>` component with a `name` value of `accordion` is mounted, the `window.accordion.init` method will be called upon the rendered DOM element. This is equivalent to passing the same function to the `<Module>`'s `init` prop.
