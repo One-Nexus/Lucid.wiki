@@ -41,3 +41,25 @@ SubComponents differ from Components in the way they are rendered. Normally when
     </div>
 </header>
 ```
+
+----
+
+It should be noted that:
+
+```jsx
+<Module name='header'>
+    <Component name='navigation'>
+        <SubComponent name='item'>Nav Item</SubComponent>
+    </Component>
+</Module>
+```
+
+Is equivalent to:
+
+```jsx
+<Module name='header'>
+    <Component name='navigation'>
+        <Component subComponent={true} name='item'>Nav Item</Component>
+    </Component>
+</Module>
+```
