@@ -287,7 +287,7 @@ From the above code, it can be identified that the following needs to exist for 
   - this will passed as the third parameter to `styleParser`
 * `MODULE_NAME` must have a capitalised first letter
 
-<a name="footnote-ui"><sup>[1]</sup></a> You'll also notice a `ui` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#TODO), `window.ui`, or `undefined` - with the value being passed as the fourth parameter to the `styleParser`.
+You'll also notice a `ui` reference in the above code; this is passed in `<Module>`'s `constructor` method, and will either be the result returned from [Props.ui](#TODO), `window.ui`, or `undefined` - with the value being passed as the fourth parameter to the `styleParser`.
 
 ##### Example
 
