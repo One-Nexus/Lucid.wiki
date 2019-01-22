@@ -22,7 +22,7 @@
         </tr>
         <tr>
             <td><code>[tag='div']</code></td>
-            <td><code>String</code></td>
+            <td><code>(String|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element)</code></td>
             <td>HTML tag or React Component to use when rendering the module</td>
         </tr>
         <tr>
@@ -66,6 +66,11 @@
             <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a> (you must use camelCase <a href="https://reactjs.org/docs/handling-events.html">to be compatible with React</a>)</td>
         </tr>
         <tr>
+            <td><code><a href="#propscomponentprops">[componentProps]</a></code></td>
+            <td><code>Object</code></td>
+            <td>Props to pass to the component that is rendered by <code>&lt;Module></code> (i.e <code>Props.tag</code>)</td>
+        </tr>
+        <tr>
             <td><code><a href="#propsmodifierglue">[modifierGlue='-']</a></code></td>
             <td><code>String</code></td>
             <td>The glue to use when attaching modifiers to modules/components</td>
@@ -102,6 +107,16 @@
         </tr>
     </tbody>
 </table>
+
+### `Props.componentProps`
+
+For performance reasons, `<Module>` only accepts the Props defined above. If you need to pass additional props to the component rendered by `<Module>` (e.g. if you pass another React component for `Props.tag` and need to pass some props to that component), you can pass them via this property.
+
+```jsx
+<Module name='foo' tag={SomeComponent} componentProps={somePropsObject}>...</Module>
+```
+
+Above, the keys in `somePropsObject` will be used as props for `SomeComponent`.
 
 ### `Props.modifierGlue`
 
