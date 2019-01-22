@@ -216,7 +216,7 @@ Instead of having to pass this prop every time, you can assign your `styleParser
 
 #### Dynamic `styleParser` Parameters
 
-Rather than passing the parameters for the `styleParser` function via [`Props.styles`](#TODO), Lucid can fetch values from the `Window` object and pass them in a pre-defined manner:
+Rather than passing the parameters for the `styleParser` function via [`Props.styles`](#TODO), Lucid can fetch values from the `Window` object and pass them in a pre-defined manner. If `Props.styles` is not set, the `styleParser` function will be executed like so:
 
 ```js
 styleParser(node, window.MODULE_NAME.layout, config, ui);
