@@ -320,7 +320,7 @@ Now when the above `<Module>` component is rendered, the [styleParser](#TODO) fu
 styleParser(node, window.Alert.layout, window.Alert.config, window.ui);
 ```
 
-Naturally without knowing what `styleParser` does there is no result to show here, however for more context you can check out[Polymorph](#TODO), which was built as a `styleParser` function for `Lucid`.
+Naturally without knowing what `styleParser` does there is no result to show here, however for more context you can check out [Polymorph](#TODO), which was built as a `styleParser` function for `Lucid`.
 
 For an example of where this feature is used consider looking at the [Synergy framework](#TODO), which is a toolkit consisting of Lucid, [Polymorph](#TODO) and [sQuery](#TODO).
 
