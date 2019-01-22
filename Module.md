@@ -23,7 +23,7 @@
         <tr>
             <td><code>[tag='div']</code></td>
             <td><code>String</code></td>
-            <td>HTML tag to use when rendering the module</td>
+            <td>HTML tag or React Component to use when rendering the module</td>
         </tr>
         <tr>
             <td><code>[modifiers]</code></td>
