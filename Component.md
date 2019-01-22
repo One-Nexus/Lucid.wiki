@@ -62,8 +62,8 @@ If this value is not passed, the module name will be retrieved from the parent `
 ```
 
 ```jsx
+// this will work as it will retrieve `fizz` from the context
 <Module name='fizz'>
-    // this will work as it will retrieve `fizz` from the context
     <Component name='foo'>Foo</Component>
 </Module>
 ```
