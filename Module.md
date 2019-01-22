@@ -283,7 +283,7 @@ Object.keys(props).forEach(prop => {
 
 From the above code, it can be identified that the following needs to exist for `styleParser` to work on the additionally applied module:
 
-* [Layout object/function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.layout`
+* [Layout object/function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.layout` (this needs to be done manually i.e Lucid does not do this for you)
   - this will be passed as the second parameter to `styleParser`
 * [Configuration function](#TODO) for the additionally applied module, which should be attached to `window.MODULE_NAME.defaults`
   - this will be merged with anything found under `theme.MODULE_NAME` <a href="#footnote-theme"><sup>[1]</sup></a> and passed as the third parameter to `styleParser`
