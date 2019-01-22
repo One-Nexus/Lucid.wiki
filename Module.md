@@ -165,6 +165,8 @@
 init(node)
 ```
 
+> [You can also call `init` function's on modules dynamically](#dynamic-init-method)
+
 ### `Props.styleParser`
 
 This property is used to pass a function which would be used to style the component, based off the values passed from the [`styles` prop](#propsstyles), and gets invoked like so:
