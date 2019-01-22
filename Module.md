@@ -139,42 +139,7 @@
 
 ### `Props.config`
 
-* Automatically merged with config found under Window object
-* Config is attached to the rendered DOM node
-* Config is passed to [`styleParser`](#TODO) function as the third parameter
-
-###### Example
-
-```jsx
-// Some default pre-existing config attached to `Window`
-// - `foo` must match whatever value you pass to `Props.name` on `<Module>`
-window.foo.config = {
-    fizz: 'buzz',
-    someData: [1, 6, 35, 9]
-}
-
-// some custom config
-const config = {
-    fizz: 'bang',
-    someData: window.foo.config.someData.concat([11]),
-    someMethod: () => { ... }
-}
-```
-
-```jsx
-// As the `name` value is `foo`, it will fetch data from `window.foo.config`
-<Module name='foo' config={config} id='myModule'>My Module</Module>
-```
-
-After rendering the module on the page you can now do:
-
-```js
-var element = document.getElementById('myModule');
-
-element.config.fizz; // returns 'bang'
-element.config.someData; // returns [1, 6, 35, 9, 11]
-element.config.someMethod(); // executes `someMethod()`
-```
+> For more information, see the [Configuration](#configuration) section
 
 #### `Props.config.name`
 
@@ -235,7 +200,42 @@ styleParser(node, window.MODULE_NAME.layout, config, ui);
 
 ## Configuration
 
-@TODO 
+* Automatically merged with config found under Window object
+* Config is attached to the rendered DOM node
+* Config is passed to [`styleParser`](#TODO) function as the third parameter
+
+###### Example
+
+```jsx
+// Some default pre-existing config attached to `Window`
+// - `foo` must match whatever value you pass to `Props.name` on `<Module>`
+window.foo.config = {
+    fizz: 'buzz',
+    someData: [1, 6, 35, 9]
+}
+
+// some custom config
+const config = {
+    fizz: 'bang',
+    someData: window.foo.config.someData.concat([11]),
+    someMethod: () => { ... }
+}
+```
+
+```jsx
+// As the `name` value is `foo`, it will fetch data from `window.foo.config`
+<Module name='foo' config={config} id='myModule'>My Module</Module>
+```
+
+After rendering the module on the page you can now do:
+
+```js
+var element = document.getElementById('myModule');
+
+element.config.fizz; // returns 'bang'
+element.config.someData; // returns [1, 6, 35, 9, 11]
+element.config.someMethod(); // executes `someMethod()`
+```
 
 ## More Than One Module
 
