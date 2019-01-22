@@ -13,7 +13,7 @@ Example interactions/methods:
 * `open`
 * `close`
 
-Typically, an interaction will either add or remove a [`modifier`](#TODO) on the target module/component.
+Typically, an interaction will either add or remove a modifier on the target module/component to toggle a different UI state (open, visible etc...).
 
 ###### Basic Example Using a Standard Function
 
@@ -59,7 +59,6 @@ A module `interaction method` can be added in several ways:
 * [Import Existing `init` Function](#import-existing-init-function)
 * [Define New Interaction Method](#define-new-interaction-method)
 * [Using ES6 Classes](#using-es6-classes--squery)
-* [Using ES6 Classes with Dynamic Methods](#dynamic-methods--configuration)
 * [No Method - Using React State & Refs](#using-react-state--refs)
 
 #### Import Existing Interaction Method
@@ -83,7 +82,7 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 Traditional JavaScript plugins have you target one or more DOM elements and call an `init` function (or equivalent thereof) upon them to initialise their functionality.
 
-This can be done using Lucid using the [`init` prop](#TODO) of the [`<Module>` higher-order component](Module) (assuming the first parameter of your plugin is the DOM node to provide functionality to):
+This can be done using Lucid using the [`init` prop](https://github.com/One-Nexus/Lucid/wiki/Module#propsinit) of the [`<Module>` higher-order component](Module) (assuming the first parameter of your plugin is the DOM node to provide functionality to):
 
 ```jsx
 import accordion from './accordion.js';
@@ -158,42 +157,6 @@ class Accordion extends React.Component {
         )
     }
 }
-```
-
-#### Dynamic Methods & Configuration
-
-> This is an experimental feature
-
-```jsx
-class Accordion extends Synergize {
-    render() {
-        // Outputs the result of `window.Synergy.modules.accordion.config`
-        console.log(this.config);
-
-        // Outputs the result of `window.Synergy.modules.accordion.methods`
-        console.log(this.methods);
-
-        // References a method from `this.methods` e.g: `this.toggle` 
-        console.log(this[method]);
-
-        return (
-            <Module name={this.config.name} {...this.props}>
-                {this.props.panels.map(({ title, content }, index) => (
-                    <Component name='panel' key={index}>
-                        <Component name='title' onClick={this.toggle}>
-                            {title}
-                        </Component>
-                        <Component name='content'>{content}</Component>
-                    </Component>
-                ))}
-            </Module>
-        )
-    }
-}
-
-Accordion.defaultProps = {
-    name: 'accordion'
-};
 ```
 
 #### Using React State & Refs
