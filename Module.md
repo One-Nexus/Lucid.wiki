@@ -200,7 +200,8 @@ styleParser(node, window.MODULE_NAME.layout, config, ui);
 
 ## Configuration
 
-* Automatically merged with config found under Window object
+Each Synergy module can have its own configuration that can be utilised in various ways. Configuration can be retrieved from the Window object automatically and/or passed via the [config property](#TODO). If both are found, they will be merged (with `Props.config` taking precedence).
+
 * Config is attached to the rendered DOM node
 * Config is passed to [`styleParser`](#TODO) function as the third parameter
 
