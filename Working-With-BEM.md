@@ -18,13 +18,13 @@ When using BEM, it is typical to use separate classes for each modifier:
 
 Lucid can be told to generate separate classes to accommodate this typical BEM convention.
 
-### Manually Set For Each Use
+#### Manually Set For Each Use
 
 ```jsx
 <Module separateClasses={true} name='btn' large primary / >
 ```
 
-### Set Via `Window.Synergy` Object
+#### Set Via `Window.Synergy` Object
 
 By assigning the value `separateClasses` to a global `window.Synergy` object, it will be picked up automatically by Lucid.
 
@@ -40,7 +40,7 @@ Synergy.separateClasses = true;
 
 In BEM, the glue to chain components (elements in BEM) to modules (blocks in BEM) is `__`, and the glue to chain modifiers to modules/components (blocks/modifiers) is `--`, which differ from the default Synergy glue values. Lucid can be told to render your modules using different glue.
 
-### Manually Set For Each Use
+#### Manually Set For Each Use
 
 ```jsx
 <Module modifierGlue='--' componentGlue='__' name='card' primary>
@@ -48,7 +48,7 @@ In BEM, the glue to chain components (elements in BEM) to modules (blocks in BEM
 </Module>
 ```
 
-### Set Via `Window.Synergy` Object
+#### Set Via `Window.Synergy` Object
 
 By assigning the values to a global `window.Synergy` object, they will be picked up automatically by Lucid.
 
