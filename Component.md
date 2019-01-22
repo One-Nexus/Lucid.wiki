@@ -50,14 +50,14 @@ A component (in the Synergy context, not to be confused with React components) f
             <td>The name of the module to use when rendering the component</td>
         </tr>
         <tr>
-            <td><code><a href="#propscomponentprops">[componentProps]</a></code></td>
-            <td><code>Object</code></td>
-            <td>Props to pass to the component that is rendered by <code>&lt;Module></code> (i.e <code>Props.tag</code>)</td>
-        </tr>
-        <tr>
             <td><code><a href="#propssubcomponent">[subComponent]</code></a></td>
             <td><code>Boolean</code></td>
             <td>Determine whether the rendered element should be treated as a <a href="https://github.com/One-Nexus/Lucid/wiki/SubComponent">SubComponent</a></td>
+        </tr>
+        <tr>
+            <td><code><a href="#propscomponentprops">[componentProps]</a></code></td>
+            <td><code>Object</code></td>
+            <td>Props to pass to the component that is rendered by <code>&lt;Module></code> (i.e <code>Props.tag</code>)</td>
         </tr>
     </tbody>
 </table>
