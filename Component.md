@@ -110,7 +110,9 @@ If this value is not passed, the module name will be retrieved from the parent `
 For performance reasons, `<Component>` only accepts the Props defined above. If you need to pass additional props to the component rendered by `<Component>` (e.g. if you pass another React component for `Props.tag` and need to pass some props to that component), you can pass them via this property.
 
 ```jsx
-<Component name='foo' tag={SomeComponent} componentProps={somePropsObject}>...</Component>
+<Component name='foo' tag={SomeComponent} componentProps={somePropsObject}>
+    ...
+</Component>
 ```
 
 Above, the keys in `somePropsObject` will be used as props for `SomeComponent`.
