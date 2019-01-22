@@ -165,7 +165,7 @@
 init(node)
 ```
 
-> [You can also call `init` function's on modules dynamically](#dynamic-init-method)
+> [You can also call `init` functions on modules dynamically](#dynamic-init-method)
 
 ### `Props.styleParser`
 
