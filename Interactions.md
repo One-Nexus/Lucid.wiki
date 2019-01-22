@@ -1,4 +1,5 @@
 * [Overview](#overview)
+* [New Element Prototype Properties/Methods](#new-element-prototype-propertiesmethods)
 * [Adding an Interaction](#adding-an-interaction)
 
 ## Overview 
@@ -50,6 +51,68 @@ function method(event) {
     event.target.addModifier('foo');
 }
 ```
+## New Element Prototype Properties/Methods
+
+When rendering a DOM element with Lucid, it attaches some new properties and methods to the Prototype of the rendered DOM element.
+
+> This makes interacting with the elements using [sQuery](https://github.com/One-Nexus/sQuery) and/or [Polymorph](https://github.com/One-Nexus/Polymorph) more user-friendly
+
+### Properties
+
+* [Element.Prototype.isFirstChild](#isFirstChild)
+* [Element.Prototype.isLastChild](#isLastChild)
+
+#### isFirstChild
+
+> Returns whether the element is the first child of its parent
+
+```
+@returns Boolean
+```
+
+###### Example
+
+```jsx
+<Module name='foo' init={init}>
+    <Component name='bar' id="first">...</Component>
+    <Component name='bar' id="last">...</Component>
+</Module>
+```
+
+After the components have been mounted you can now do:
+
+```js
+console.log(document.getElementById('first').isFirstChild); // returns true
+console.log(document.getElementById('last').isFirstChild); // returns false
+```
+
+#### isLastChild
+
+> Returns whether the element is the last child of its parent
+
+```
+@returns Boolean
+```
+
+###### Example
+
+```jsx
+<Module name='foo' init={init}>
+    <Component name='bar' id="first">...</Component>
+    <Component name='bar' id="last">...</Component>
+</Module>
+```
+
+After the components have been mounted you can now do:
+
+```js
+console.log(document.getElementById('first').isLastChild); // returns false
+console.log(document.getElementById('last').isLastChild); // returns true
+```
+
+### Methods
+
+Check back soon
 
 ## Adding an Interaction
 
