@@ -229,6 +229,10 @@ styleParser(node, window.MODULE_NAME.layout, config, ui);
 
 > An array of values to be passed as parameters for the [`styleParser` function](#styleparser)
 
+### `Props.ui`
+
+@TODO
+
 ## Configuration
 
 @TODO 
