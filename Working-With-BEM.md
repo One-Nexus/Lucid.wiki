@@ -83,3 +83,25 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
     </Block>
 );
 ```
+
+#### A Better Approach...
+
+```js
+import { Module, Component } from 'lucid';
+
+const BEM = {
+    Block: Module,
+    Element: Component
+};
+
+const Accordion = ({name = 'accordion', panels, modifiers}) => (
+    <BEM.Block name={name} modifiers={modifiers}>
+        {panels.map(({title, content}, index) => (
+            <BEM.Element name="panel" key={index}>
+                <BEM.Element name="title">{title}</BEM.Element>
+                <BEM.Element name="content">{content}</BEM.Element>
+            </BEM.Element>
+        ))}
+    </BEM.Block>
+);
+```
