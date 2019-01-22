@@ -113,7 +113,9 @@
 For performance reasons, `<Module>` only accepts the Props defined above. If you need to pass additional props to the component rendered by `<Module>` (e.g. if you pass another React component for `Props.tag` and need to pass some props to that component), you can pass them via this property.
 
 ```jsx
-<Module name='foo' tag={SomeComponent} componentProps={somePropsObject}>...</Module>
+<Module name='foo' tag={SomeComponent} componentProps={somePropsObject}>
+    ...
+</Module>
 ```
 
 Above, the keys in `somePropsObject` will be used as props for `SomeComponent`.
