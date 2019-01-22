@@ -12,6 +12,7 @@
 * Use for rendering [Synergy Modules](#TODO)
 * Use for rendering [BEM DOM elements](https://github.com/One-Nexus/Lucid/wiki/Working-With-BEM)
 * Encourages [Functional Components](https://javascriptplayground.com/functional-stateless-components-react/) over Class Components
+* Adds new [properties and methods](https://github.com/One-Nexus/Lucid/wiki/Interactions#new-element-prototype-propertiesmethods) to Prototype of rendered DOM element
 * Naturally enforces a better architecture
 
 ###### Example
