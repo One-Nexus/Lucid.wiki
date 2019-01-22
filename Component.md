@@ -49,6 +49,11 @@ A component (in the Synergy context, not to be confused with React components) f
             <td><code>String</code></td>
             <td>The name of the module to use when rendering the component</td>
         </tr>
+        <tr>
+            <td><code><a href="#propscomponentprops">[componentProps]</a></code></td>
+            <td><code>Object</code></td>
+            <td>Props to pass to the component that is rendered by <code>&lt;Module></code> (i.e <code>Props.tag</code>)</td>
+        </tr>
     </tbody>
 </table>
 
@@ -72,6 +77,15 @@ If this value is not passed, the module name will be retrieved from the parent `
 // this will also work as we are explicitly passing a `module` value
 <Component name='foo' module='fizz'>Foo</Component>
 ```
+### `Props.componentProps`
+
+For performance reasons, `<Component>` only accepts the Props defined above. If you need to pass additional props to the component rendered by `<Component>` (e.g. if you pass another React component for `Props.tag` and need to pass some props to that component), you can pass them via this property.
+
+```jsx
+<Component name='foo' tag={SomeComponent} componentProps={somePropsObject}>...</Component>
+```
+
+Above, the keys in `somePropsObject` will be used as props for `SomeComponent`.
 
 ## Example
 
