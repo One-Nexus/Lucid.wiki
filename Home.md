@@ -76,7 +76,6 @@ import { Module, Component } from '@onenexus/lucid';
 
 ```js
 import { 
-    Synergize, 
     Module, 
     Group, 
     Wrapper, 
@@ -94,4 +93,3 @@ import {
 * [`<Group>`](Group)
 * [`<Component>`](Component)
 * [`<SubComponent>`](SubComponent)
-* [`Synergize`](Synergize)
