@@ -32,7 +32,7 @@ const Accordion = ({ name = 'accordion', panels, modifiers }) => {
         const isActive = (activePanel === index);
 
         return (
-          <Component name='panel' modifiers={[isActive ? 'active' : '']} key={index}>
+          <Component name='panel' modifiers={[isActive ? 'active' : '']}>
             <Component name='title' onClick={() => setActivePanel(index)}>
               {title}
             </Component>
