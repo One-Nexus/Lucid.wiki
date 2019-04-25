@@ -9,7 +9,7 @@
 ## Overview
 
 * Use for [presentational components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0)
-* Use for rendering [Synergy Modules](#TODO)
+* Use for rendering [Synergy Modules](https://github.com/One-Nexus/Synergy/wiki/About-Synergy)
 * Use for rendering [BEM DOM elements](https://github.com/One-Nexus/Lucid/wiki/Working-With-BEM)
 * Encourages [Functional Components](https://javascriptplayground.com/functional-stateless-components-react/) over Class Components
 * Adds new [properties and methods](https://github.com/One-Nexus/Lucid/wiki/Interactions#new-element-prototype-propertiesmethods) to Prototype of rendered DOM element
@@ -17,25 +17,40 @@
 
 ###### Example
 
+> This example uses [React hooks](https://reactjs.org/docs/hooks-overview.html#state-hook) for functionality
+
 ```jsx
-import React from 'react';
+import React, { useState }  from 'react';
 import { Module, Component } from '@onenexus/lucid';
 
-const Accordion = ({name = 'accordion', panels, modifiers}) => (
-    <Module name={name} modifiers={modifiers}>
-        {panels.map(({title, content}, index) => (
-            <Component name="panel" key={index}>
-                <Component name="title">{title}</Component>
-                <Component name="content">{content}</Component>
-            </Component>
-        ))}
-    </Module>
-);
+const Accordion = ({ name = 'accordion', panels, modifiers }) => {
+    const [activePanel, setActivePanel] = useState(0);
+
+    return (
+        <Module name={name} modifiers={modifiers}>
+            {panels.map(({ title, content }, index) => {
+                const isActive = (activePanel === index);
+
+                return (
+                    <Component name='panel' modifiers={[isActive ? 'active' : '']} key={index}>
+                        <Component name='title' onClick={() => setActivePanel(index)}>
+                            {title}
+                        </Component>
+
+                        <Component name='content'>
+                            {content}
+                        </Component>
+                    </Component>
+                )
+            })}
+        </Module>
+    )
+};
 
 const App = () => (
     <Accordion modifiers={['foo', 'bar']} panels={[
-        {title: 'foo', content: 'bar'},
-        {title: 'fizz', content: 'buzz'},
+        { title: 'foo', content: 'bar' },
+        { title: 'fizz', content: 'buzz' },
     ]} />, 
 );
 
@@ -46,7 +61,7 @@ export default App;
 
 ```html
 <div class="accordion-foo-bar">
-    <div class="accordion_panel">
+    <div class="accordion_panel-active">
         <div class="accordion_title">foo</div>
         <div class="accordion_content">bar</div>
     </div>

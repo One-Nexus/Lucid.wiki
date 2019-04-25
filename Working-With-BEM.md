@@ -21,19 +21,19 @@ Lucid can be told to generate separate classes to accommodate this typical BEM c
 #### Manually Set For Each Use
 
 ```jsx
-<Module separateClasses={true} name='btn' large primary / >
+<Module multipleClasses={true} name='btn' large primary / >
 ```
 
 #### Set Via `Window.Synergy` Object
 
-By assigning the value `separateClasses` to a global `window.Synergy` object, it will be picked up automatically by Lucid.
+By assigning the value `multipleClasses` to a global `window.Synergy` object, it will be picked up automatically by Lucid.
 
-> [Learn more](#TODO) about this convention
+> [Learn more](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#7-synergy-contract) about this convention
 
 ```js
-window.Synergy = Synergy || {};
+window.Synergy = window.Synergy || {};
 
-Synergy.separateClasses = true;
+Synergy.multipleClasses = true;
 ```
 
 ## 2. Update Component/Modifier Glue
@@ -52,10 +52,10 @@ In BEM, the glue to chain components (elements in BEM) to modules (blocks in BEM
 
 By assigning the values to a global `window.Synergy` object, they will be picked up automatically by Lucid.
 
-> [Learn more](#TODO) about this convention
+> [Learn more](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#7-synergy-contract) about this convention
 
 ```js
-window.Synergy = Synergy || {};
+window.Synergy = window.Synergy || {};
 
 Object.assign(Synergy, {
     componentGlue: '__'
@@ -65,14 +65,14 @@ Object.assign(Synergy, {
 
 ## 3. Update API
 
-> Note that you must know what you are doing here, because `Element` already exists in web APIs, so you probably won't want to overwrite it - consider importing it as something other than `Element`
+> Note that you must know what you are doing here, because `Element` already exists in web APIs
 
-```js
+```jsx
 import { Module as Block, Component as Element } from 'lucid';
 
-const Accordion = ({name = 'accordion', panels, modifiers}) => (
+const Accordion = ({ name = 'accordion', panels, modifiers }) => (
     <Block name={name} modifiers={modifiers}>
-        {panels.map(({title, content}, index) => (
+        {panels.map(({ title, content }, index) => (
             // Whilst we can now use `Element` to be like BEM, this is bad
             // because we have overwritten the `Element` keyword
             <Element name="panel" key={index}>
@@ -86,17 +86,14 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 #### A Better Approach...
 
-```js
-import { Module, Component } from 'lucid';
+Lucid exports a `BEM` object that allows you to safely use an API that resembles BEM.
 
-const BEM = {
-    Block: Module,
-    Element: Component
-};
+```jsx
+import { BEM } from 'lucid';
 
-const Accordion = ({name = 'accordion', panels, modifiers}) => (
+const Accordion = ({ name = 'accordion', panels, modifiers }) => (
     <BEM.Block name={name} modifiers={modifiers}>
-        {panels.map(({title, content}, index) => (
+        {panels.map(({ title, content }, index) => (
             <BEM.Element name="panel" key={index}>
                 <BEM.Element name="title">{title}</BEM.Element>
                 <BEM.Element name="content">{content}</BEM.Element>

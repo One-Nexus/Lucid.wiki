@@ -103,7 +103,7 @@
         <tr>
             <td><code><a href="#propsui">[ui]</a></code></td>
             <td><code>*</code></td>
-            <td>Placeholder property for <a href="#TODO">Synergy framework</a></td>
+            <td>Placeholder property for <a href="https://github.com/One-Nexus/Synergy">Synergy framework</a></td>
         </tr>
     </tbody>
 </table>
@@ -299,7 +299,7 @@ It's possible to render an element as multiple modules by passing additional mod
 
 #### Additional Modules & `styleParser`
 
-> This feature was introduced for the [Synergy framework](#TODO) but can be utilised independently
+> This feature was introduced for the [Synergy framework](https://github.com/One-Nexus/Synergy) but can be utilised independently
 
 If you utilise the [`styleParser`](#propsstyleparser) property, or use [Polymorph](https://github.com/One-Nexus/Polymorph), then when you pass additional modules you will likely also want them to be styled as that module.
 
@@ -364,7 +364,7 @@ styleParser(node, window.Alert.layout, window.Alert.config, window.ui);
 
 Naturally without knowing what `styleParser` does there is no result to show here, however for more context you can check out [Polymorph](https://github.com/One-Nexus/Polymorph), which was built as a `styleParser` function for `Lucid`.
 
-For an example of where this feature is used consider looking at the [Synergy framework](#TODO), which is a toolkit consisting of Lucid, [Polymorph](https://github.com/One-Nexus/Polymorph) and [sQuery](https://github.com/One-Nexus/sQuery).
+For an example of where this feature is used consider looking at the [Synergy framework](https://github.com/One-Nexus/Synergy), which is a toolkit consisting of Lucid, [Polymorph](https://github.com/One-Nexus/Polymorph) and [sQuery](https://github.com/One-Nexus/sQuery).
 
 ## Add CSS Class Via Props
 
