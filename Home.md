@@ -24,34 +24,34 @@ import React, { useState }  from 'react';
 import { Module, Component } from '@onenexus/lucid';
 
 const Accordion = ({ name = 'accordion', panels, modifiers }) => {
-    const [activePanel, setActivePanel] = useState(0);
+  const [activePanel, setActivePanel] = useState(0);
 
-    return (
-        <Module name={name} modifiers={modifiers}>
-            {panels.map(({ title, content }, index) => {
-                const isActive = (activePanel === index);
+  return (
+    <Module name={name} modifiers={modifiers}>
+      {panels.map(({ title, content }, index) => {
+        const isActive = (activePanel === index);
 
-                return (
-                    <Component name='panel' modifiers={[isActive ? 'active' : '']} key={index}>
-                        <Component name='title' onClick={() => setActivePanel(index)}>
-                            {title}
-                        </Component>
+        return (
+          <Component name='panel' modifiers={[isActive ? 'active' : '']} key={index}>
+            <Component name='title' onClick={() => setActivePanel(index)}>
+              {title}
+            </Component>
 
-                        <Component name='content'>
-                            {content}
-                        </Component>
-                    </Component>
-                )
-            })}
-        </Module>
-    )
+            <Component name='content'>
+              {content}
+            </Component>
+          </Component>
+        )
+      })}
+    </Module>
+  )
 };
 
 const App = () => (
-    <Accordion modifiers={['foo', 'bar']} panels={[
-        { title: 'foo', content: 'bar' },
-        { title: 'fizz', content: 'buzz' },
-    ]} />, 
+  <Accordion modifiers={['foo', 'bar']} panels={[
+    { title: 'foo', content: 'bar' },
+    { title: 'fizz', content: 'buzz' }
+  ]} />
 );
 
 export default App;
@@ -61,14 +61,14 @@ export default App;
 
 ```html
 <div class="accordion-foo-bar">
-    <div class="accordion_panel-active">
-        <div class="accordion_title">foo</div>
-        <div class="accordion_content">bar</div>
-    </div>
-    <div class="accordion_panel">
-        <div class="accordion_title">fizz</div>
-        <div class="accordion_content">buzz</div>
-    </div>
+  <div class="accordion_panel-active">
+    <div class="accordion_title">foo</div>
+    <div class="accordion_content">bar</div>
+  </div>
+  <div class="accordion_panel">
+    <div class="accordion_title">fizz</div>
+    <div class="accordion_content">buzz</div>
+  </div>
 </div>
 ```
 
@@ -92,11 +92,11 @@ import { Module, Component } from '@onenexus/lucid';
 
 ```js
 import { 
-    Module, 
-    Group, 
-    Wrapper, 
-    Component,
-    SubComponent
+  Module, 
+  Group, 
+  Wrapper, 
+  Component,
+  SubComponent
 } from '@onenexus/lucid';
 ```
 
