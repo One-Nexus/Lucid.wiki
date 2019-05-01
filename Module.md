@@ -81,6 +81,11 @@
             <td>The glue to use when attaching modifiers to modules/components</td>
         </tr>
         <tr>
+            <td><code><a href="#propsmultipleclasses">[multipleClasses]</a></code></td>
+            <td><code>Boolean</code></td>
+            <td>Used to generate separate classes for each modifier instead of chaining them to a single class</td>
+        </tr>
+        <tr>
             <td><code><a href="#propsconfig">[config]</a></code></td>
             <td><code>Object</code></td>
             <td>Configuration to use for module</td>
@@ -151,6 +156,26 @@ Above, the keys in `somePropsObject` will be used as props for `SomeComponent`.
 ```html
 <div class="foo">
     <div class="foo__bar">My Component</div>
+</div>
+```
+
+### `Props.multipleClasses`
+
+> This must be set on `<Module>` and not `<Component>`
+
+> [This value can be changed globally](https://github.com/One-Nexus/Lucid/wiki/Working-With-BEM#set-via-windowsynergy-object)
+
+```jsx
+<Module name='foo' fizz buzz multipleClasses={true}>
+    My Module
+</Module>
+```
+
+###### Output
+
+```html
+<div class="foo foo-fizz foo-buzz">
+    My Module
 </div>
 ```
 

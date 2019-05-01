@@ -1,4 +1,4 @@
-> A set of higher-order React components for rendering Synergy modules
+> A set of higher-order React components for rendering Synergy modules/BEM DOM elements
 
 <img height="66px" src="http://www.onenexus.io/lucid/images/lucid-logo.png" /><br>
 
@@ -11,9 +11,8 @@
 * Use for [presentational components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0)
 * Use for rendering [Synergy Modules](https://github.com/One-Nexus/Synergy/wiki/About-Synergy)
 * Use for rendering [BEM DOM elements](https://github.com/One-Nexus/Lucid/wiki/Working-With-BEM)
-* Encourages [Functional Components](https://javascriptplayground.com/functional-stateless-components-react/) over Class Components
 * Adds new [properties and methods](https://github.com/One-Nexus/Lucid/wiki/Interactions#new-element-prototype-propertiesmethods) to Prototype of rendered DOM element
-* Naturally enforces a better architecture
+* Naturally enforces a better UI architecture
 
 ###### Example
 
@@ -74,9 +73,11 @@ export default App;
 
 ### Adding Interactions
 
-> See the [Interactions](Interactions) page to learn how to add interactions
+The above example uses React hoooks for interactive functionality. For a more comprehensive look into adding functioanality, see the [Interactions](Interactions) page.
 
 ## Installation/Setup
+
+> Using BEM? Checkout the [Working With BEM](https://github.com/One-Nexus/Lucid/wiki/Working-With-BEM) page
 
 ```
 npm install --save @onenexus/lucid
@@ -101,6 +102,8 @@ import {
 ```
 
 > Tip: make `Module` and `Component` globally available so all your React components can easily utilise them
+
+> Using BEM? Checkout the [Working With BEM page](https://github.com/One-Nexus/Lucid/wiki/Working-With-BEM)
 
 ## API
 
