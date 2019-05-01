@@ -1,3 +1,5 @@
+[![Build Status](https://travis-ci.com/One-Nexus/sQuery.svg?branch=master)](https://travis-ci.com/One-Nexus/sQuery)
+
 > A set of higher-order React components for rendering Synergy modules/BEM DOM elements
 
 <img height="66px" src="http://www.onenexus.io/lucid/images/lucid-logo.png" /><br>
