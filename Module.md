@@ -230,11 +230,13 @@ Instead of having to pass this prop every time, you can assign your `styleParser
 Rather than passing the parameters for the `styleParser` function via [`Props.styles`](#propsstyles), Lucid can fetch values from the `Window` object and pass them in a pre-defined manner (to correspond with [Polymorph](https://github.com/One-Nexus/Polymorph)'s signature). If `Props.styles` is not set, the `styleParser` function will be executed like so:
 
 ```js
-styleParser(node, window.MODULE_NAME.layout, config, ui);
+styleParser(node, window[MODULE_NAME].layout, config, ui);
 ```
 
 * `config` will be the [module's configuration](#configuration)
 * `ui` will be the result of either `Props.ui` or `window.ui`
+
+...`window[MODULE_NAME].layout` will be manually set by you prior to invoking the module - see the [`styles` parameter of the `Polymorph()`](https://github.com/One-Nexus/Polymorph/wiki/Polymorph()) function for more information
 
 ### `Props.styles`
 
@@ -393,10 +395,10 @@ For an example of where this feature is used consider looking at the [Synergy fr
 
 ## Add CSS Class Via Props
 
-It's possible to add CSS classes to an element by passing them as props. In order for the `<Module>` component to know what CSS classes are allowed, you must add them to a global `window.Synergy.CssClassProps` array:
+It's possible to add CSS classes to an element by passing them as props. In order for the `<Module>` component to know what CSS classes are allowed, you must add them to a global `window.Synergy.CSSClassProps` array:
 
 ```js
-window.Synergy.CssClassProps = ['object', 'inline'];
+window.Synergy.CSSClassProps = ['object', 'inline'];
 ```
 
 Now in your React component you can do:
@@ -415,7 +417,7 @@ Now in your React component you can do:
 <div class="button inline">...</div>
 ```
 
-If `window.Synergy.CssClassProps` wasn't defined (or it didn't contain the relevant values), `object` and `inline` would instead be treated as modifiers, and the output would be:
+If `window.Synergy.CSSClassProps` wasn't defined (or it didn't contain the relevant values), `object` and `inline` would instead be treated as modifiers, and the output would be:
 
 ```html
 <div class="accordion-object">...</div>
