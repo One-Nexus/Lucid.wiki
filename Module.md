@@ -338,7 +338,7 @@ Object.keys(props).forEach(prop => {
 
     if (fistLetter === fistLetter.toUpperCase()) {
         if (window[prop] && window[prop].layout && window[prop].config) {
-            node.namespace = node.namespace || prop;
+            node.namespace = node.namespace || window[prop].config.name || prop;
 
             styleParser(node, window[prop].layout, window[prop].config, ui);
         }
