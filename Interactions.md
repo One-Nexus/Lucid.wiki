@@ -1,6 +1,6 @@
 * [Overview](#overview)
-* [New Element Prototype Properties/Methods](#new-element-prototype-propertiesmethods)
 * [Adding an Interaction](#adding-an-interaction)
+* [New Element Prototype Properties/Methods](#new-element-prototype-propertiesmethods)
 
 ## Overview 
 
@@ -52,69 +52,6 @@ function method(event) {
 }
 ```
 
-## New Element Prototype Properties/Methods
-
-When rendering a DOM element with Lucid, it attaches some new properties and methods to the Prototype of the rendered DOM element.
-
-> This makes [interacting with Modules/Components](#adding-an-interaction) more user-friendly
-
-### Properties
-
-* [Element.Prototype.isFirstChild](#isFirstChild)
-* [Element.Prototype.isLastChild](#isLastChild)
-
-#### isFirstChild
-
-> Returns whether the element is the first child of its parent
-
-```
-@returns Boolean
-```
-
-###### Example
-
-```jsx
-<Module name='foo' init={init}>
-    <Component name='bar' id="first">...</Component>
-    <Component name='bar' id="last">...</Component>
-</Module>
-```
-
-After the components have been mounted you can now do:
-
-```js
-console.log(document.getElementById('first').isFirstChild); // returns true
-console.log(document.getElementById('last').isFirstChild); // returns false
-```
-
-#### isLastChild
-
-> Returns whether the element is the last child of its parent
-
-```
-@returns Boolean
-```
-
-###### Example
-
-```jsx
-<Module name='foo' init={init}>
-    <Component name='bar' id="first">...</Component>
-    <Component name='bar' id="last">...</Component>
-</Module>
-```
-
-After the components have been mounted you can now do:
-
-```js
-console.log(document.getElementById('first').isLastChild); // returns false
-console.log(document.getElementById('last').isLastChild); // returns true
-```
-
-### Methods
-
-Check back soon
-
 ## Adding an Interaction
 
 An interaction can be handled using native DOM methods, or by using [React Hooks](https://reactjs.org/docs/hooks-intro.html). It's recommended to use React Hooks to follow React's best practices.
@@ -145,7 +82,7 @@ const Accordion = ({ panels }) => (
 
 #### Native DOM Methods
 
-> This is not recommended because it manipulates the DOM directly; if React ever re-renders your component, its virtual DOM will be out of sync with the real DOM which can manifest in undesired ways
+> This is not recommended because it manipulates the DOM directly; if React ever re-renders your component, its virtual DOM will be out-of-sync with the real DOM which can manifest in undesired ways
 
 ```jsx
 const toggle = event => {
@@ -177,3 +114,66 @@ const toggle = event => {
 
 ...
 ```
+
+## New Element Prototype Properties/Methods
+
+When rendering a DOM element with Lucid, it attaches some new properties and methods to the Prototype of the rendered DOM element.
+
+> This makes [interacting with Modules/Components](#adding-an-interaction) more user-friendly
+
+### Properties
+
+* [Element.Prototype.isFirstChild](#isFirstChild)
+* [Element.Prototype.isLastChild](#isLastChild)
+
+#### isFirstChild
+
+> Returns whether the element is the first child of its parent
+
+```
+@returns Boolean
+```
+
+###### Example
+
+```jsx
+<Module name='foo'>
+    <Component name='bar' id="first">...</Component>
+    <Component name='bar' id="last">...</Component>
+</Module>
+```
+
+After the components have been mounted you can now do:
+
+```js
+console.log(document.getElementById('first').isFirstChild); // returns true
+console.log(document.getElementById('last').isFirstChild); // returns false
+```
+
+#### isLastChild
+
+> Returns whether the element is the last child of its parent
+
+```
+@returns Boolean
+```
+
+###### Example
+
+```jsx
+<Module name='foo'>
+    <Component name='bar' id="first">...</Component>
+    <Component name='bar' id="last">...</Component>
+</Module>
+```
+
+After the components have been mounted you can now do:
+
+```js
+console.log(document.getElementById('first').isLastChild); // returns false
+console.log(document.getElementById('last').isLastChild); // returns true
+```
+
+### Methods
+
+Check back soon
