@@ -4,7 +4,7 @@
 
 ## Overview 
 
-An `interaction` is a method that is called when a defined user interaction occurs on a module or component.
+An `interaction` is a function that is called when a defined user interaction occurs on a module or component.
 
 Example interactions/methods:
 
@@ -14,11 +14,11 @@ Example interactions/methods:
 * `open`
 * `close`
 
-Typically, an interaction will either add or remove a modifier on the target module/component to toggle a different UI state (open, visible etc...).
+Typically, an interaction will either add or remove a [modifier](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) on the target module/component to toggle a different UI state (open, visible etc...).
 
 ###### Basic Example Using a Standard Function
 
-Given the following markup:
+Given the following HTML:
 
 ```html
 <div class="module1">
@@ -26,7 +26,7 @@ Given the following markup:
 </div>
 ```
 
-And the following interaction/method:
+And the following interaction:
 
 ```js
 function method(event) {
@@ -34,7 +34,7 @@ function method(event) {
 }
 ```
 
-Calling the above method `onClick` of `module1_component` would yield the following HTML:
+Calling the above interaction `onClick` of `module1_component` would yield the following HTML:
 
 ```html
 <div class="module1">
@@ -51,11 +51,12 @@ function method(event) {
     event.target.addModifier('foo');
 }
 ```
+
 ## New Element Prototype Properties/Methods
 
 When rendering a DOM element with Lucid, it attaches some new properties and methods to the Prototype of the rendered DOM element.
 
-> This makes [adding interactions to Modules/Components](#adding-an-interaction) more user-friendly
+> This makes [interacting with Modules/Components](#adding-an-interaction) more user-friendly
 
 ### Properties
 
@@ -116,67 +117,49 @@ Check back soon
 
 ## Adding an Interaction
 
-A module `interaction method` can be added in several ways:
+An interaction can be handled using native DOM methods, or by using [React Hooks](https://reactjs.org/docs/hooks-intro.html). It's recommended to use React Hooks to follow React's best practices.
 
-* [Import Existing Interaction Method](#import-existing-interaction-method)
-* [Import Existing `init` Function](#import-existing-init-function)
-* [Define New Interaction Method](#define-new-interaction-method)
-* [Using ES6 Classes](#using-es6-classes--squery)
-* [No Method - Using React State & Refs](#using-react-state--refs)
+#### Using React Hooks
 
-#### Import Existing Interaction Method
+* Requires the [`useState` Hook](https://reactjs.org/docs/hooks-state.html)
+* State (`isOpen`) is passed to `open` parameter
+    * This parameter acts as a [`modifier`](https://github.com/One-Nexus/Lucid/Adding-Modifiers)
+* The `setState` function (`toggle`) is called on the user-driven event (`onClick`), updating the state to the opposite of what it previously was (`!isOpen`), effectivelly "toggling" the accordion panel
 
 ```jsx
-import { toggle } from './accordion.js';
+const Accordion = ({ panels }) => (
+  <Module name='accordion' styles={styles}>
+    {panels.map(({ heading, content }) => {
+      const [isOpen, toggle] = useState(false);
 
-const Accordion = ({name = 'accordion', panels, modifiers}) => (
-    <Module name={name} modifiers={modifiers}>
-        {panels.map(({title, content}, index) => (
-            <Component name="panel" key={index}>
-                <Component name="title" onClick={toggle}>{title}</Component>
-                <Component name="content">{content}</Component>
-            </Component>
-        ))}
-    </Module>
+      return (
+        <Component name='panel' open={isOpen}>
+          <Component name='heading' onClick={() => toggle(!isOpen)}>{heading}</Component>
+          <Component name='content'>{content}</Component>
+        </Component>
+      );
+    })}
+  </Module>
 );
 ```
 
-#### Import Existing `init` Function
+#### Native DOM Methods
 
-Traditional JavaScript plugins have you target one or more DOM elements and call an `init` function (or equivalent thereof) upon them to initialise their functionality.
-
-This can be done using Lucid using the [`init` prop](https://github.com/One-Nexus/Lucid/wiki/Module#propsinit) of the [`<Module>` higher-order component](Module) (assuming the first parameter of your plugin is the DOM node to provide functionality to):
-
-```jsx
-import accordion from './accordion.js';
-
-const Accordion = ({name = 'accordion', panels, modifiers}) => (
-    <Module name={name} modifiers={modifiers} init={accordion}>
-        {panels.map(({title, content}, index) => (
-            <Component name="panel" key={index}>
-                <Component name="title">{title}</Component>
-                <Component name="content">{content}</Component>
-            </Component>
-        ))}
-    </Module>
-);
-```
-
-#### Define New Interaction Method
+> This is not recommended because it manipulates the DOM directly; if React ever re-renders your component, its virtual DOM will be out of sync with the real DOM which can manifest in undesired ways
 
 ```jsx
 const toggle = event => {
     const panel = event.target.closest('.accordion_panel');
 
-    panel.classList.toggle('accordion_panel-active');
+    panel.classList.toggle('accordion_panel-open');
 };
 
 const Accordion = ({name = 'accordion', panels, modifiers}) => (
     <Module name={name} modifiers={modifiers}>
-        {panels.map(({title, content}, index) => (
-            <Component name="panel" key={index}>
-                <Component name="title" onClick={toggle}>{title}</Component>
-                <Component name="content">{content}</Component>
+        {panels.map(({title, content}) => (
+            <Component name='panel'>
+                <Component name='title' onClick={toggle}>{title}</Component>
+                <Component name='content'>{content}</Component>
             </Component>
         ))}
     </Module>
@@ -189,86 +172,8 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 ```jsx
 const toggle = event => {
-    event.target.parent('panel').modifier('active', 'toggle');
+    event.target.parent('panel').toggleModifier('open');
 };
 
 ...
-```
-
-#### Using ES6 Classes + sQuery
-
-> [Learn more about sQuery](https://github.com/One-Nexus/sQuery)
-
-```jsx
-class Accordion extends React.Component {
-    toggle(event) {
-        event.target.parent('panel').modifier('active', 'toggle');
-    }
-
-    render() {
-        return (
-            <Module name='accordion' {...this.props}>
-                {this.props.panels.map(({ title, content }, index) => (
-                    <Component name='panel' key={index}>
-                        <Component name='title' onClick={this.toggle}>
-                            {title}
-                        </Component>
-                        <Component name='content'>{content}</Component>
-                    </Component>
-                ))}
-            </Module>
-        )
-    }
-}
-```
-
-#### Using React State & Refs
-
-> The below example is just a proof-of-concept showing how to achieve the same functionality as a method by using native React tools, leaving Lucid to only handle the raw rendering the of HTML output - this is shown to highlight to superfluousness of using React's state to manage trivial UI interactions. 
-
-```jsx
-class Accordion extends React.Component {
-    constructor(props) {
-        super(props);
-
-        // Setup panels array
-        this.panels = [];
-
-        // Set default state
-        this.state = { activePanel: null };
-    }
-
-    toggle(index) {
-        this.setState({ 
-            activePanel: (this.panels[index] === this.state.activePanel) ? null : this.panels[index]
-        });
-    }
-
-    isActive(index) {
-        return (this.panels[index] === this.state.activePanel) ? true : false;
-    }
-
-    render() {
-        return (
-            <Module {...this.props}>
-                {this.props.panels.map(({ title, content }, index) => (
-                    <Component name='panel' 
-                        key={index} 
-                        ref={ref => this.panels[index] = ref}
-                        modifiers={this.isActive(index) ? 'active' : false}
-                    >
-                        <Component name='title' onClick={this.toggle.bind(this, index)}>
-                            {title}
-                        </Component>
-                        <Component name='content'>{content}</Component>
-                    </Component>
-                ))}
-            </Module>
-        )
-    }
-}
-
-Accordion.defaultProps = {
-    name: 'accordion'
-};
 ```
