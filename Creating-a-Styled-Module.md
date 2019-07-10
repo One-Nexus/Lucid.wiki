@@ -1,6 +1,6 @@
 ## Overview
 
-Lucid works off the idea of your project having a collection of UI modules, which in today's age is pretty much a given anyway. If you're familiar with BEM, you can consider a module a BEM `Block`, but really, a module is any abstract reusable UI component with a specific purpose. Subsequently, modules are composed of child `components` (and sometimes `sub-components` if required).
+Lucid works off the idea of your project having a collection of UI modules, which in today's age is pretty much a given anyway. If you're familiar with BEM, you can consider a module a BEM `Block`, but really, a module is any abstract reusable UI component with a specific purpose. Subsequently, modules are composed of child `components` (and sometimes [`sub-components`](#TODO) if required).
 
 A styled module with Lucid is a `<Module>` with a passed `styles` props:
 
@@ -63,7 +63,21 @@ Whilst this isn't the best DX (you'd ideally be able to pass attribute directly)
 
 ## Styles Prop
 
-###### As an Object
+* [Overview](#TODO)
+* [Passing Styles](#TODO)
+* [Passing Styles to Components](#TODO)
+* [Pass Styles to Reference DOM Node](#TODO)
+* [State](#TODO)
+* [Context](#TODO)
+* [Previous Value](#TODO)
+* [Pseudo States/Elements](#TODO)
+* [Other Cool Stuff](#TODO)
+
+### Overview
+
+The styles prop of `<Module>` is what accepts the styles object/function. 
+
+###### Styles as an Object
 
 If you don't need to apply styles to any element based off the parent's state/props or context, your styles can exist as an object.
 
@@ -73,7 +87,7 @@ const styles = {
 }
 ```
 
-###### As a Function
+###### Styles as a Function
 
 If you need to apply styles to any element based off the parent's state/props or context, your styles should exist as a function ethat returns an object.
 
@@ -206,6 +220,21 @@ const styles = {
 }
 ```
 
+### Pass Styles to Reference DOM Node
+
+It's possible to pass styles to a reference DOM node; this is mostly useful for simulating certain pseudo selectors, amongst other things. To do this, choose a key name and assign an array, where the first value is a function that returns the DOM node, and the second value is a styles object:
+
+```js
+const styles = ({ element }) => ({
+  parentNode: [() => element.parentNode, {
+    color: 'red'
+  }],
+  body: [() => document.body, {
+    overflow: 'hidden'
+  }]
+})
+```
+
 ### State
 
 The `state` parameter is used to provide both the `state` and `props` of the desired component. To access a component's state, you should pass the state as a prop to the component.
@@ -305,10 +334,10 @@ const styles = {
 
   buzz: ({ context }) => ({
     // ...if you want to be more specific:
-    ...(context.parent.foo && {
+    ...(context.myParent.foo && {
       // ...some styles
     }),
-    ...(context.parent.bar && {
+    ...(context.myParent.bar && {
       // ...some styles
     })
   })
@@ -316,7 +345,7 @@ const styles = {
 
 const MyModule = (props) => (
   <Module styles={styles}>
-    <Component name='parent' foo={props.alpha} bar={props.beta}>
+    <Component name='myParent' foo={props.alpha} bar={props.beta}>
       <Component name='fizz'>Fizz</Component>
       <Component name='buzz'>Buzz</Component>
     </Component>
@@ -349,11 +378,11 @@ This concept is very similar to using the ampersand (&) in Sass, the difference 
 ```scss
 .buzz {
   // ...if you want to be more specific:
-  .parent.foo & {
+  .myParent.foo & {
     // ...some styles
   }
 
-  .parent.bar & {
+  .myParent.bar & {
     // ...some styles
   }
 }
@@ -361,7 +390,7 @@ This concept is very similar to using the ampersand (&) in Sass, the difference 
 
 ```html
 <div>
-  <div class="parent foo bar">
+  <div class="myParent foo bar">
     <div class="fizz">Fizz</div>
     <div class="buzz">Buzz</div>
   </div>
@@ -370,7 +399,7 @@ This concept is very similar to using the ampersand (&) in Sass, the difference 
 
 #### Accessing Parent State
 
-To access a parent's state, you should pass the state as a prop to the component:
+To access a parent's state, you should pass the state as a prop to the component and access it through `context`:
 
 ```jsx
 const styles = {
@@ -382,7 +411,7 @@ const styles = {
 
   buzz: ({ context }) => ({
     // ...if you want to be more specific:
-    ...(context.parent.isActive && {
+    ...(context.myParent.isActive && {
       // ...some styles
     })
   })
@@ -393,7 +422,7 @@ const MyModule = (props) => {
 
   return (
     <Module styles={styles} onClick={() => setActive(!isActive)}>
-      <Component name='parent' isActive={isActive}>
+      <Component name='myParent' isActive={isActive}>
         <Component name='fizz'>Fizz</Component>
         <Component name='buzz'>Buzz</Component>
       </Component>
@@ -404,6 +433,220 @@ const MyModule = (props) => {
 
 > You can also pass state as props to `<Module>` and access them via `context`
 
+### Previous Value
+
+You can access the previous value of a property by passing the value as a function and passing a `prev` parameter:
+
+```js
+const styles = {
+  display: (prev) => prev === 'none' ? 'block' : 'none'
+}
+```
+
 ### Pseudo States/Elements
 
-@TODO
+Lucid provides several APIs to simulate pseudo states/selectors, all other ones not provided can still be "hacked".
+
+* [Hover](#TODO)
+* [First/Last Child](#TODO)
+* [Next/Previous Sibling](#TODO)
+* [Before/After](#TODO)
+* ["Hack" all others](#TODO)
+
+#### Hover
+
+Hover styles can be applied using either the `:hover` keyword as a key, or by accessing the `isHovered` property of `state`:
+
+```js
+const styles = ({ state }) => ({
+  color: state.isHovered ? 'red' : 'blue',
+
+  ...(state.isHovered && {
+    // ...some styles
+  }),
+
+  myComponent: {
+    ':hover': {
+      // ...some styles
+    }
+  }
+});
+```
+
+##### Apply Styles Based on Parent Hover
+
+In the below example we will apply styles to the `target` component when the `wrapper` component is hovered.
+
+```jsx
+<Module styles={styles}>
+  <Component name='wrapper'>
+    <Component name='target'>...</Component>
+  </Component>
+</Module>
+```
+
+###### Using Context
+
+```js
+const styles = {
+  target: ({ context }) => ({
+    ...(context.wrapper.isHovered && {
+      // some styles
+    })
+  })
+}
+```
+
+###### Using Cascading
+
+```js
+const styles = {
+  wrapper: {
+    ':hover': {
+      target: {
+        // some styles
+      }
+    }
+  }
+}
+```
+
+###### Using Cascading with State
+
+
+```js
+const styles = {
+  wrapper: ({ state }) => ({
+    ...(state.isHovered && {
+      target: {
+        // some styles
+      }
+    })
+  })
+}
+```
+
+#### First/Last Child
+
+You can determine if an element is either the first or last child of its parent by accessing the `isFirstChild` and `isLastChild` properties of `state`.
+
+```js
+const styles = {
+  target: ({ state }) => ({
+    ...(state.isFirstChild && {
+      // some styles
+    }),
+    ...(state.isLastChild && {
+      // some styles
+    })
+  })
+}
+```
+
+#### Next/Previous Sibling
+
+You can apply styles to either the next or previous sibling element by using the `:nextSibling` and `:prevSibling` keywords:
+
+```js
+const styles = {
+  target: {
+    ':nextSibling': {
+      // ... some styles
+    },
+    ':prevSibling': {
+      // ... some styles
+    }
+  }
+}
+```
+
+You can also access the elements themselves (the DOM nodes) through `state`, and pass them as [reference elements](#TODO):
+
+```js
+const styles = {
+  target: ({ state }) => ({
+    'nextSibling': [() => state.nextSibling, {
+      // ... some styles
+    },
+    'prevSibling': [() => state.previousSibling, {
+      // ... some styles
+    }
+  })
+}
+```
+
+#### Before/After
+
+You can simulate the before/after pseudo elements by passing the `:before` and `:after` keywords. Note that this will create an actual DOM node, unlike the real thing. You can nest before/after elements to generate more DOM nodes, but it's not recommended (just add the components to your module).
+
+> Note that you do __not__ need to pass a `content` property for this to work, unlike the real thing
+
+```js
+const styles = {
+  target: ({ state }) => ({
+    ':before': {
+      // ... some styles
+    },
+    ':after': {
+      // ... some styles
+    },
+  })
+}
+```
+
+###### Nested
+
+```js
+const styles = {
+  target: {
+    ':before': {
+      content: <div>You can pass any valid React element as content</div>,
+
+      ':after': {
+        content: 'Or you can just pass a string',
+        ...
+      }
+    },
+  }
+}
+```
+
+#### "Hack" all Others
+
+You can access the underlying DOM node of modules/components which means you can do things like:
+
+```js
+const styles = {
+  target: ({ element }) => ({
+    ...(element.matches(':focus') && {
+      // ...some styles
+    })
+  })
+}
+```
+
+### Other Cool Stuff
+
+Being able to access the underlying DOM node also allows you to do some other cool things as well, such as applying styles based on form input validation:
+
+```js
+const styles = {
+  input: ({ element }) => ({
+    color: someValidator(element) ? 'green' : 'red'
+  })
+}
+```
+
+You can also make elements accessible by adding aria-attributes:
+
+```js
+const styles = {
+  input: ({ element }) => {
+    element.setAttribute('aria-invalid', someValidator(element) ? 'false' : 'true');
+
+    return {
+      color: someValidator(element) ? 'green' : 'red'
+    }
+  }
+}
+```
