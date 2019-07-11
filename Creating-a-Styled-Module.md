@@ -1,3 +1,11 @@
+* [Overview](#TODO)
+* [Changing Rendered HTML Tag](#TODO)
+* [Supplying Own React Component](#TODO)
+* [Allowed Module/Component Props that Affect the DOM](#TODO)
+* [Styles Prop](#TODO)
+* [Config](#TODO)
+* [Themes](#TODO)
+
 ## Overview
 
 Lucid works off the idea of your project having a collection of UI modules, which in today's age is pretty much a given anyway. If you're familiar with BEM, you can consider a module a BEM `Block`, but really, a module is any abstract reusable UI component with a specific purpose. Subsequently, modules are composed of child `components` (and sometimes [`sub-components`](#TODO) if required).
@@ -29,6 +37,10 @@ Instead of using `<div>`s with `className` props for child elements of your modu
 
 This keeps your JSX more semantic from a human perspective (what's more intuitive to the average human: 'div' and 'class', or 'component' and 'name'?). You are stil welcome to use `div`s and any other tags instead of `Component` within your module, you will just not be able to  style them with Lucid.
 
+### Useful Guides/Articles
+
+* [Beautiful `state` & `context` based styling with React](#TODO)
+
 ## Changing Rendered HTML Tag
 
 > A component with no `name` prop will use the value of an existing `tag` prop instead
@@ -42,6 +54,27 @@ This keeps your JSX more semantic from a human perspective (what's more intuitiv
   ...
 </Module>
 ```
+
+## Supplying Own React Component
+
+You can supply a React component to render instead a div/HTML tag (as long as the component you supply ultimatly renders *something* to the DOM):
+
+```jsx
+<Module styles={styles} component={MyReactComponent}>
+  ...
+</Module>
+```
+
+If you need to supply some props to this component, you can pass the value as an array; the first item being your component, and the second item being your props (as an object):
+
+
+```jsx
+<Module styles={styles} component={[MyReactComponent, { myProp: 'myValue' }]}>
+  ...
+</Module>
+```
+
+This is useful for wrapping UI modules you may take from third parties (e.g. [react-table](https://www.npmjs.com/package/react-table)).
 
 ## Allowed Module/Component Props that Affect the DOM
 
@@ -143,6 +176,28 @@ const styles = ({ state }) => ({
     color: 'white'
   })
 })
+```
+
+#### Pass Array of Styles
+
+You can pass an array of styles, nested infinitely, which will be executed in order of sequence.
+
+```js
+const styles = [
+  {...}, 
+  ({ state}) => ({...}), 
+  [...]
+];
+```
+
+This is useful for retreiving [cosmetic stylistic properties](#TODO) from things like [`config`](#TODO) and [`state`](#TODO):
+
+```js
+const styles = ({ config, state }) => {
+  return [{
+    // some styles
+  }, config, state];
+}
 ```
 
 ### Passing Styles To Components
@@ -650,3 +705,120 @@ const styles = {
   }
 }
 ```
+
+> These things are very much a case of just because you *can*, doesn't mean you *should* - ensure you are confident you know what you're doing before considering somethinglike this
+
+## Config
+
+Lucid provides an API for easily providing configuration to your module's styles (which is useful if your styles and config exist in separate files):
+
+###### config.js
+
+```js
+export default {
+  someProperty: true
+}
+```
+
+###### styles.js
+
+```js
+export default ({ config }) => ({
+  color: config.someProperty ? 'red' : 'blue'
+});
+```
+
+###### index.js
+
+```jsx
+import styles from './styles.js';
+import config from './config.js';
+
+const MyModule = () => (
+  <Module styles={styles} config={config}>
+    ...
+  </Module>
+);
+```
+
+Note that as props can be accessed through `state`, the above is equivalent to:
+
+###### styles.js
+
+```js
+export default ({ state }) => ({
+  color: state.config.someProperty ? 'red' : 'blue'
+});
+```
+
+###### index.js
+
+```jsx
+import styles from './styles.js';
+import config from './config.js';
+
+const MyModule = () => (
+  <Module styles={styles} config={config}>
+    ...
+  </Module>
+);
+```
+
+### Retreiving Cosmetic Styles From Config
+
+As configuration can often map directly to CSS properties (e.g `color`, `fontSize`, `fontFamily` etc...), it's possible for you to pass your module's configuration object (if it has one) to a [styles array](#TODO):
+
+> [Learn more about this convention](#TODO)
+
+```jsx
+const config = {
+  fontSize: '12px',
+  someNoneCSSProp: true,
+  color: 'purple',
+  myComponent: {
+    color: 'green',
+    anotherGeneralProp: false
+  }
+}
+
+const styles = ({ config }) => {
+  const layout = {
+    // some non-cosmetic style properties
+    position: 'relative',
+
+    myComponent: {
+      display: 'flex'
+    }
+  }
+  
+  // return an array passing the config as one of the values
+  return [config, layout];
+}
+
+const MyModule = () => (
+  <Module styles={styles} config={config}>
+    <Component name='myComponent'>
+      ...
+    </Component>
+    <Component name='myComponent'>
+      ...
+    </Component>
+  </Module>
+);
+```
+
+## Themes
+
+There are several ways to utilise themes when using Lucid, depending on your setup and/or preference.
+
+### Passing Manually
+
+@TODO
+
+### Using Theme Provider Component
+
+@TODO
+
+### Using Window
+
+@TODO

@@ -1,0 +1,97 @@
+## Props
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Prop</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>[name]</code></td>
+      <td><code>String</code></td>
+      <td>The name of the module to be used when rendering to the DOM (if not passed a unique name in the format <code>module-1</code> will be used)</td>
+    </tr>
+    <tr>
+      <td><code>[styles]</code></td>
+      <td><code>(Object|Function|Array)</code></td>
+      <td>Your module's styles (<a href="#TODO">lean more</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[config]</code></td>
+      <td><code>(Object|Function)</code></td>
+      <td>Your module's configuration (<a href="#TODO">lean more</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[theme]</code></td>
+      <td><code>(Object|Function)</code></td>
+      <td>Your project's/UI's theme (<a href="#TODO">lean more</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[tag='div']</code></td>
+      <td><code>(String|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>)</code></td>
+      <td>HTML tag or React Component to use when rendering the module (<a href="#TODO">lean more</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[component]</code></td>
+      <td><code>(<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>|Array)</code></td>
+      <td>You can supply a React component to render instead a div/HTML tag (<a href="#TODO">lean more</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[id]</code></td>
+      <td><code>String</code></td>
+      <td>Standard <code>id</code> HTML attribute (<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id">learn more</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[className]</code></td>
+      <td><code>String</code></td>
+      <td>CSS classes to add to the rendered component</td>
+    </tr>
+    <tr>
+      <td><code>[href]</code></td>
+      <td><code>String</code></td>
+      <td>Standard <code>href</code> attribute for <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a">anchor tags</a> - adding this prop will automatically set <code>tag</code> to <code>a</code></td>
+    </tr>
+    <tr>
+      <td><code>[data-attribute]</code></td>
+      <td><code>String</code></td>
+      <td>Any <a href="https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes">data-attribute</a></td>
+    </tr>
+    <tr>
+      <td><code>[on{Event}]</code></td>
+      <td><code>Function</code></td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a> (you must use camelCase <a href="https://reactjs.org/docs/handling-events.html">to be compatible with React</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[attributes]</code></td>
+      <td><code>Object</code></td>
+      <td>If you need to send any other attributes to the rendered DOM node, you can pass them here</td>
+    </tr>
+    <tr>
+      <td><code>[disableClassNames=false]</code></td>
+      <td><code>Boolean</code></td>
+      <td>If you wish for Lucid to not output any CSS class names to the DOM, enable this option (<a href="#TODO">can be set globally</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[separateClasses=false]</code></td>
+      <td><code>Boolean</code></td>
+      <td>If you wish for Lucid to generate separate classes for each <a href="#TODO">modifier</a>, enable this option (<a href="#TODO">can be set globally</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[componentGlue='__']</code></td>
+      <td><code>String</code></td>
+      <td>The glue to connect component names to other components/the parent module in the generated CSS class names (<a href="#TODO">can be set globally</a>)</td>
+    </tr>
+    <tr>
+      <td><code>[modifierGlue='--']</code></td>
+      <td><code>String</code></td>
+      <td>The glue to connect <a href="#TODO">modifiers</a> to modules/components in the generated CSS class names (<a href="#TODO">can be set globally</a>)</td>
+    </tr>
+  </tbody>
+</table>
+
+### Global Props
+
+Certain props can be set globally (as specified in the above table).
