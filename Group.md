@@ -1,4 +1,4 @@
-Often, you may find yourself grouping (or [wrapping](#TODO)) certain modules. Lucid provides a `<Group>` component to be used in such scenarios. Consider several grouped `<Button>` modules:
+Often, you may find yourself grouping (or [wrapping](https://github.com/One-Nexus/Lucid/wiki/Wrapper)) certain modules. Lucid provides a `<Group>` component to be used in such scenarios. Consider several grouped `<Button>` modules:
 
 ```jsx
 <Group>

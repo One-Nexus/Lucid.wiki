@@ -1,4 +1,4 @@
-Sometimes, you may find yourself requiring a wrapper (or [a way to group](#TODO)) certain modules. Lucid provides a `<Wrapper>` component to be used in such scenarios. Consider a wrapped `<Header>` module:
+Sometimes, you may find yourself requiring a wrapper (or [a way to group](https://github.com/One-Nexus/Lucid/wiki/Group)) certain modules. Lucid provides a `<Wrapper>` component to be used in such scenarios. Consider a wrapped `<Header>` module:
 
 ```jsx
 <Wrapper>

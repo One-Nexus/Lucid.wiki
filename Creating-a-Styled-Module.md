@@ -143,6 +143,145 @@ If you need to pass any other props/attributes to be rendered to the DOM, you sh
 
 Whilst this isn't the best DX (you'd ideally be able to pass attribute directly), it keeps the bundle size down as it avoids having to keep a list of valid HTML attributes in the source.
 
+### Generate CSS Classes
+
+Lucid by default doesn't output any class names to the DOM, but it can be told to do so. By default, when Lucid is told to generate class names it will use the BEM naming convention; the convention used can be loosley configured.
+
+> Pass the `generateClasses` property to your [module's configuration](#config)
+
+```js
+const config = {
+  generateClasses: true,
+  ...
+}
+
+const MyModule = () => (
+  <Module name='my-module' styles={...} config={config}>
+    <Component name='my-component'>My Component</Component>
+  </Module>
+);
+```
+
+###### Output
+
+```html
+<div class="my-module">
+  <div class="my-module__my-component">My Component</div>
+</div>
+```
+
+#### Modifiers
+
+```jsx
+const MyModule = () => (
+  <Module name='my-module' styles={...} config={config} alpha>
+    <Component name='my-component' fizz buzz>My Component</Component>
+  </Module>
+);
+```
+
+###### Output
+
+```html
+<div class="my-module--alpha">
+  <div class="my-module__my-component my-module__my-component--fizz my-module__my-component--buzz">
+    My Component
+  </div>
+</div>
+```
+
+##### Single Class
+
+Instead of generating separate classes for each modifier, you can instead generate a single class.
+
+> Pass the `singleClass` property to your [module's configuration](#config)
+
+```js
+const config = {
+  generateClasses: true,
+  singleClass: true,
+  ...
+}
+
+...
+```
+
+###### Output
+
+```html
+<div class="my-module--alpha">
+  <div class="my-module__my-component--fizz--buzz">
+    My Component
+  </div>
+</div>
+```
+
+#### Customize Naming Convention
+
+You can customize both the component glue (default: `__`) and modifer glue (default: `--`):
+
+```js
+const config = {
+  generateClasses: true,
+  componentGlue: '_',
+  modifierGlue: ' '
+  ...
+}
+
+const MyModule = () => (
+  <Module name='my-module' styles={...} config={config}>
+    <Component name='my-component' foo>My Component</Component>
+  </Module>
+);
+```
+
+###### Output
+
+```html
+<div class="my-module">
+  <div class="my-module_my-component foo">My Component</div>
+</div>
+```
+
+### Generated Data-Attributes
+
+By default, Lucid will output a `data-module` attribute for `<Modules>`, and a `data-component` attribute for `<Components>`:
+
+```jsx
+const MyModule = () => (
+  <Module name='my-module'>
+    <Component name='my-component'>
+      <SubComponent name='my-subComponent'>
+        ...
+      </SubComponent>
+    </Component>
+  </Module>
+)
+```
+
+###### Output
+
+> `<SubComponents>` will output a boolean `data-sub-component` attribute
+
+```html
+<div data-module="my-module">
+  <div data-component="my-component">
+    <div data-component="my-subComponent" data-sub-component>
+      ...
+    </div>
+  </div>
+</div>
+```
+
+To disable this feature, pass a `disableDataAttributes` property to your [module's configuration](#TODO):
+
+```js
+const config = {
+  disableDataAttributes: true,
+  ...
+}
+```
+
 ## Styles Prop
 
 * [Overview](#TODO)

@@ -1,12 +1,12 @@
-> Components are an extension of [Modules](#TODO)
+> Components are an extension of [Modules](https://github.com/One-Nexus/Lucid/wiki/Module)
 
-A component forms up with other components (typically) to form a [Module](#TODO).
+A component forms up with other components (typically) to form a [Module](https://github.com/One-Nexus/Lucid/wiki/Module).
 
 * [Props](#props)
 
 ## Props
 
-> Please see the [`<Module>` page](#TODO) for available inherited props
+> Please see the [`<Module>` page](https://github.com/One-Nexus/Lucid/wiki/Module) for available inherited props
 
 <table class="table">
   <thead>

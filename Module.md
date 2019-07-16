@@ -15,29 +15,29 @@
       <td>The name of the module to be used when rendering to the DOM (if not passed a unique name in the format <code>module-1</code> will be used)</td>
     </tr>
     <tr>
-      <td><code>[styles]</code></td>
+      <td><a href="https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#styles-prop"><code>[styles]</code></a></td>
       <td><code>(Object|Function|Array)</code></td>
-      <td>Your module's styles (<a href="#TODO">lean more</a>)</td>
+      <td>Your module's styles</td>
     </tr>
     <tr>
-      <td><code>[config]</code></td>
+      <td><a href="https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#config"><code>[config]</code></a></td>
       <td><code>(Object|Function)</code></td>
-      <td>Your module's configuration (<a href="#TODO">lean more</a>)</td>
+      <td>Your module's configuration</td>
     </tr>
     <tr>
-      <td><code>[theme]</code></td>
+      <td><a href="https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#themes"><code>[theme]</code></a></td>
       <td><code>(Object|Function)</code></td>
-      <td>Your project's/UI's theme (<a href="#TODO">lean more</a>)</td>
+      <td>Your project's/UI's theme</td>
     </tr>
     <tr>
-      <td><code>[tag='div']</code></td>
+      <td><a href="https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#changing-rendered-html-tag"><code>[tag='div']</code></a></td>
       <td><code>(String|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>)</code></td>
-      <td>HTML tag or React Component to use when rendering the module (<a href="#TODO">lean more</a>)</td>
+      <td>HTML tag or React Component to use when rendering the module</td>
     </tr>
     <tr>
-      <td><code>[component]</code></td>
+      <td><a href="https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#supplying-own-react-component"><code>[component]</code></a></td>
       <td><code>(<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>|Array)</code></td>
-      <td>You can supply a React component to render instead a div/HTML tag (<a href="#TODO">lean more</a>)</td>
+      <td>You can supply a React component to render instead a div/HTML tag</td>
     </tr>
     <tr>
       <td><code>[id]</code></td>
@@ -72,26 +72,26 @@
     <tr>
       <td><code>[disableClassNames=false]</code></td>
       <td><code>Boolean</code></td>
-      <td>If you wish for Lucid to not output any CSS class names to the DOM, enable this option (<a href="#TODO">can be set globally</a>)</td>
+      <td>If you wish for Lucid to not output any CSS class names to the DOM, enable this option (<a href="#global-props">can be set globally</a>)</td>
     </tr>
     <tr>
       <td><code>[separateClasses=false]</code></td>
       <td><code>Boolean</code></td>
-      <td>If you wish for Lucid to generate separate classes for each <a href="#TODO">modifier</a>, enable this option (<a href="#TODO">can be set globally</a>)</td>
+      <td>If you wish for Lucid to generate separate classes for each <a href="#TODO">modifier</a>, enable this option (<a href="#global-props">can be set globally</a>)</td>
     </tr>
     <tr>
       <td><code>[componentGlue='__']</code></td>
       <td><code>String</code></td>
-      <td>The glue to connect component names to other components/the parent module in the generated CSS class names (<a href="#TODO">can be set globally</a>)</td>
+      <td>The glue to connect component names to other components/the parent module in the generated CSS class names (<a href="#global-props">can be set globally</a>)</td>
     </tr>
     <tr>
       <td><code>[modifierGlue='--']</code></td>
       <td><code>String</code></td>
-      <td>The glue to connect <a href="#TODO">modifiers</a> to modules/components in the generated CSS class names (<a href="#TODO">can be set globally</a>)</td>
+      <td>The glue to connect <a href="#TODO">modifiers</a> to modules/components in the generated CSS class names (<a href="#global-props">can be set globally</a>)</td>
     </tr>
   </tbody>
 </table>
 
 ### Global Props
 
-Certain props can be set globally (as specified in the above table).
+Certain props can be set globally (as specified in the above table). @TODO
