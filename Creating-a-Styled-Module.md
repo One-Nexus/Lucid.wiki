@@ -8,7 +8,7 @@
 
 ## Overview
 
-Lucid works off the idea of your project having a collection of UI modules, which in today's age is pretty much a given anyway. If you're familiar with BEM, you can consider a module a BEM `Block`, but really, a module is any abstract reusable UI component with a specific purpose. Subsequently, modules are composed of child `components` (and sometimes [`sub-components`](#TODO) if required).
+Lucid works off the idea of your project having a collection of UI modules, which in today's age isn't a new concept. If you're familiar with BEM, you can consider a module a BEM `Block`, but really, a module is any abstract reusable UI component with a specific purpose. Subsequently, modules are composed of child `components` (and sometimes [`sub-components`](#TODO) if required).
 
 A styled module with Lucid is a `<Module>` with a passed `styles` props:
 
@@ -18,7 +18,7 @@ A styled module with Lucid is a `<Module>` with a passed `styles` props:
 </Module>
 ```
 
-`<Module>` outputs a `div` to the DOM ([you can specify which HTML tag to use](#TODO)), so unlike other solutions that require a dedicated `<Provider>` component, the `provider` of styles here is simultaneously the parent div of your UI module, keeping your JSX cleaner.
+`<Module>` outputs a `div` to the DOM ([you can specify which HTML tag to use](#TODO)), so unlike other solutions that require a dedicated `<Provider>` component, the `provider` of styles here is simultaneously the parent div of your UI module, keeping your JSX cleaner (as it would exist anyway).
 
 Instead of using `<div>`s with `className` props for child elements of your module, you should use `<Component>`s with `name` props. This way, Lucid can apply styles based off internal properties rather than rely on DOM class names (in which case you would need a dedicated CSS naming convention, cluttering up your JSX).
 
@@ -706,7 +706,7 @@ const styles = {
 }
 ```
 
-> These things are very much a case of just because you *can*, doesn't mean you *should* - ensure you are confident you know what you're doing before considering somethinglike this
+> These things are very much a case of just because you *can*, doesn't mean you *should* - ensure you are confident you know what you're doing before considering somethinglike the above
 
 ## Config
 
@@ -809,16 +809,144 @@ const MyModule = () => (
 
 ## Themes
 
-There are several ways to utilise themes when using Lucid, depending on your setup and/or preference.
+A theme is JavaScript object that should contain things like:
 
-### Passing Manually
+* Reusable colors
+* Reusable font-sizes, font-styles etc.
+* Style patterns (vertical-rhythm, positioning etc.)
+* Stylistic utility functions
 
-@TODO
+### Theme as Object
 
-### Using Theme Provider Component
+If you don't need to access the theme's own propeties within the theme, then your theme can exist as a plain object:
 
-@TODO
+```js
+const theme = {
+  colors {
+    primary: 'red',
+    secondary: 'blue'
+  },
+  sizes: {
+    small: '9px',
+    large: '18px'
+  }
+}
 
-### Using Window
+const styles = ({ state, context, theme }) => ({
+  color: theme.colors.primary,
+  ...
+});
+```
 
-@TODO
+### Theme as Function
+
+If you need to access the theme's own properties within the theme, then your theme can exist as a function, taking a `theme` parameter:
+
+```js
+const theme = (theme) => ({
+  colors {
+    primary: 'red',
+    secondary: 'blue'
+  },
+  sizes: {
+    small: '9px',
+    large: '18px'
+  },
+  someProperty: () => theme.colors.primary
+});
+
+const styles = ({ state, context, theme }) => ({
+  color: theme.someProperty,
+  ...
+});
+```
+
+### Passing Themes
+
+There are several ways to utilise themes when using Lucid, depending on your setup and/or preference. You can utiliste all available methods simultaneously and the theme values will be merged together (in the priority of [Mannual](#TODO) > [Provider](#TODO) > [Window](#TODO)).
+
+#### Passing Manually
+
+You can pass your theme to the `theme` prop of `<Module>`:
+
+```jsx
+import { Module, Component } from '@onenexus/lucid';
+import styles from './styles';
+import theme from 'path/to/theme';
+
+const MyModule = () => (
+  <Module styles={styles} theme={theme}>
+    ...
+  </Module>
+);
+
+export default MyModule;
+```
+
+#### Using Theme Provider Component
+
+You can wrap your modules within a `<Provider>` component, passing your theme to the `theme` prop:
+
+```jsx
+import { Provider } from '@onenexus/lucid';
+import MyModule from './modules/MyModule';
+
+const App = () => (
+  <Provider theme={theme}>
+    <MyModule />
+  </Provider>
+);
+```
+
+#### Using Window
+
+By assigning your theme to `window.theme`, it will be picked up automatically by `<Module>` and `<Component>`:
+
+```jsx
+import { Provider } from '@onenexus/lucid';
+import MyModule from './modules/MyModule';
+
+window.theme = theme;
+
+const App = () => (
+  <Module styles={styles}>
+    <MyModule />
+  </Module>
+);
+```
+
+### Configure Modules Via Theme
+
+If your modules have their own configuration, you can set this at the theme level (any [theme level](#passing-themes)) by passing your configuration under the `modules` key:
+
+> You must pass a `name` prop when using `<Module>` to utilise this feature
+
+```js
+const theme = (theme) => ({
+  colors: {
+    primary: 'red',
+    secondary: 'blue'
+  }
+  modules: {
+    MyModule: {
+      someProp: () => theme.colors.secondary
+    }
+  }
+});
+
+const config = {
+  someProp: 'purple'
+}
+
+const styles = ({ config }) => ({
+  color: config.someProp // will be 'blue' (theme.colors.secondary)
+});
+
+const MyModule = () => (
+  <Module name='MyModule' styles={styles} config={config} theme={theme}>
+    ...
+  </Module>
+);
+```
+
+Combined with the [dynamic cosmetic properties](#todo) feature, this allows you to create distinctly different versions of the same module without changing the source code.
