@@ -10,7 +10,7 @@
 
 Lucid works off the idea of your project having a collection of UI modules, which in today's age isn't a new concept. If you're familiar with BEM, you can consider a module a BEM `Block`, but really, a module is any abstract reusable UI component with a specific purpose. Subsequently, modules are composed of child `components` (and sometimes [`sub-components`](#TODO) if required).
 
-A styled module with Lucid is a `<Module>` with a passed `styles` props:
+A styled module with Lucid is a `<Module>` React component with a passed [`styles` prop](#styles-prop):
 
 ```jsx
 <Module styles={...}>
@@ -18,9 +18,9 @@ A styled module with Lucid is a `<Module>` with a passed `styles` props:
 </Module>
 ```
 
-`<Module>` outputs a `div` to the DOM ([you can specify which HTML tag to use](#TODO)), so unlike other solutions that require a dedicated `<Provider>` component, the `provider` of styles here is simultaneously the parent div of your UI module, keeping your JSX cleaner (as it would exist anyway).
+[`<Module>`](#TODO) outputs a `div` to the DOM ([you can specify which HTML tag to use](#TODO)), so unlike other solutions that require a dedicated `<Provider>` component, the `provider` of styles here is simultaneously the parent div of your UI module, keeping your JSX cleaner (as the element would exist anyway).
 
-Instead of using `<div>`s with `className` props for child elements of your module, you should use `<Component>`s with `name` props. This way, Lucid can apply styles based off internal properties rather than rely on DOM class names (in which case you would need a dedicated CSS naming convention, cluttering up your JSX).
+Instead of using `<div>`s with `className` props for child elements of your module, you should use [`<Component>`s](#TODO) with `name` props. This way, Lucid can apply styles based off internal properties rather than relying on DOM class names (in which case you would need a dedicated CSS naming convention, cluttering up your JSX).
 
 ```jsx
 <Module styles={...}>
@@ -35,7 +35,24 @@ Instead of using `<div>`s with `className` props for child elements of your modu
 </Module>
 ```
 
-This keeps your JSX more semantic from a human perspective (what's more intuitive to the average human: 'div' and 'class', or 'component' and 'name'?). You are stil welcome to use `div`s and any other tags instead of `Component` within your module, you will just not be able to  style them with Lucid.
+...as opposed to something like:
+
+```jsx
+<Provider styles={...}>
+  <div className='myModule'>
+    My Module
+
+    <div className="myModule__myComponent">
+      A child component
+    </div>
+    <div className="myModule__myComponent">
+      A child component
+    </div>
+  </div>
+</Provider>
+```
+
+This keeps your JSX more semantic from a human perspective (what's more intuitive to the average human: 'div' and 'className', or 'component' and 'name'?). You are still welcome to use `div`s and any other tags instead of `Component` within your module, you will just not be able to style them with Lucid.
 
 ### Useful Guides/Articles
 
@@ -43,7 +60,16 @@ This keeps your JSX more semantic from a human perspective (what's more intuitiv
 
 ## Changing Rendered HTML Tag
 
-> A component with no `name` prop will use the value of an existing `tag` prop instead
+By default, `<Module>` and `<Component>` will render a `<div>` tag to the DOM. You can specify a different HTML tag to use by passing the tag name to a `tag` prop:
+
+```jsx
+<Module styles={styles} tag='section'>
+  <Component name='heading' tag='h3'>Heading</Component>
+  <Component name='text' tag='p'>Some text</Component>
+</Module>
+```
+
+A component with no `name` prop will use the value of an existing `tag` prop instead:
 
 ```jsx
 <Module styles={styles} tag='form'>
@@ -55,9 +81,30 @@ This keeps your JSX more semantic from a human perspective (what's more intuitiv
 </Module>
 ```
 
+This effectively lets you style tags (scoped to the module) the same way you can style components:
+
+```jsx
+const styles = {
+  fieldset: {
+    // ...some styles
+  },
+  label: {
+    // ...some styles
+  },
+  input: {
+    // ...some styles
+  },
+  p {
+    // ...some styles
+  }
+}
+```
+
+> Supplying a `href` prop without a `tag` prop will automatically render an [anchor element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a)
+
 ## Supplying Own React Component
 
-You can supply a React component to render instead a div/HTML tag (as long as the component you supply ultimatly renders *something* to the DOM):
+You can supply a React component to render instead a div/HTML tag, as long as the component you supply ultimatly renders *something* to the DOM (whatever Component you supply here must have a [`current` property on its `ref`](https://reactjs.org/docs/refs-and-the-dom.html#accessing-refs) that has a DOM node as its value):
 
 ```jsx
 <Module styles={styles} component={MyReactComponent}>
@@ -76,15 +123,17 @@ If you need to supply some props to this component, you can pass the value as an
 
 This is useful for wrapping UI modules you may take from third parties (e.g. [react-table](https://www.npmjs.com/package/react-table)).
 
-## Allowed Module/Component Props that Affect the DOM
+## DOM-Affecting Props
 
-* Any valid event handler (camel-cased to support React) e.g `onClick`
+In order to keep bundle size down, the Lucid Components accept the following DOM-affecting props:
+
+* Any valid event handler ([camel-cased to support React](https://reactjs.org/docs/handling-events.html)) e.g `onClick`
 * Any `data-` attribute
 * `className`
 * `href`
 * `id`
 
-If you need to pass any other attributes to be rendered to the DOM, you should pass them to the `attributes` prop:
+If you need to pass any other props/attributes to be rendered to the DOM, you should pass them to the `attributes` prop:
 
 ```jsx
 <Module styles={styles} tag='form' attributes={{ method: 'post'}}>
@@ -193,11 +242,9 @@ const styles = [
 This is useful for retreiving [cosmetic stylistic properties](#TODO) from things like [`config`](#TODO) and [`state`](#TODO):
 
 ```js
-const styles = ({ config, state }) => {
-  return [{
-    // some styles
-  }, config, state];
-}
+const styles = ({ config, state }) => [{
+  // some styles
+}, config, state];
 ```
 
 ### Passing Styles To Components
@@ -277,7 +324,7 @@ const styles = {
 
 ### Pass Styles to Reference DOM Node
 
-It's possible to pass styles to a reference DOM node; this is mostly useful for simulating certain pseudo selectors, amongst other things. To do this, choose a key name and assign an array, where the first value is a function that returns the DOM node, and the second value is a styles object:
+It's possible to pass styles to a reference DOM node; this is mostly useful for [simulating certain pseudo selectors](#todo), amongst other things. To do this, choose a key name and assign an array, where the first value is a function that returns the DOM node, and the second value is a styles object:
 
 ```js
 const styles = ({ element }) => ({
@@ -504,7 +551,6 @@ Lucid provides several APIs to simulate pseudo states/selectors, all other ones 
 
 * [Hover](#TODO)
 * [First/Last Child](#TODO)
-* [Next/Previous Sibling](#TODO)
 * [Before/After](#TODO)
 * ["Hack" all others](#TODO)
 
@@ -540,7 +586,7 @@ In the below example we will apply styles to the `target` component when the `wr
 </Module>
 ```
 
-###### Using Context
+###### Using Context (recommended)
 
 ```js
 const styles = {
@@ -552,22 +598,7 @@ const styles = {
 }
 ```
 
-###### Using Cascading
-
-```js
-const styles = {
-  wrapper: {
-    ':hover': {
-      target: {
-        // some styles
-      }
-    }
-  }
-}
-```
-
-###### Using Cascading with State
-
+###### Using [Simulated Cascading](#TODO)
 
 ```js
 const styles = {
@@ -598,41 +629,24 @@ const styles = {
 }
 ```
 
-#### Next/Previous Sibling
-
-You can apply styles to either the next or previous sibling element by using the `:nextSibling` and `:prevSibling` keywords:
+The above is syntactic sugar for:
 
 ```js
 const styles = {
-  target: {
-    ':nextSibling': {
-      // ... some styles
-    },
-    ':prevSibling': {
-      // ... some styles
-    }
-  }
-}
-```
-
-You can also access the elements themselves (the DOM nodes) through `state`, and pass them as [reference elements](#TODO):
-
-```js
-const styles = {
-  target: ({ state }) => ({
-    'nextSibling': [() => state.nextSibling, {
-      // ... some styles
-    },
-    'prevSibling': [() => state.previousSibling, {
-      // ... some styles
-    }
+  target: ({ element }) => ({
+    ...(element === element.parentNode.firstChild && {
+      // some styles
+    }),
+    ...(element === element.parentNode.lastChild && {
+      // some styles
+    })
   })
 }
 ```
 
 #### Before/After
 
-You can simulate the before/after pseudo elements by passing the `:before` and `:after` keywords. Note that this will create an actual DOM node, unlike the real thing. You can nest before/after elements to generate more DOM nodes, but it's not recommended (just add the components to your module).
+You can simulate the before/after pseudo elements by passing the `:before` and `:after` keywords. Note that this will create an actual DOM node, unlike the real thing. Before using this feature, consider simply adding a new compoent to your module.
 
 > Note that you do __not__ need to pass a `content` property for this to work, unlike the real thing
 
@@ -646,23 +660,6 @@ const styles = {
       // ... some styles
     },
   })
-}
-```
-
-###### Nested
-
-```js
-const styles = {
-  target: {
-    ':before': {
-      content: <div>You can pass any valid React element as content</div>,
-
-      ':after': {
-        content: 'Or you can just pass a string',
-        ...
-      }
-    },
-  }
 }
 ```
 
@@ -928,8 +925,12 @@ const theme = (theme) => ({
     secondary: 'blue'
   }
   modules: {
-    MyModule: {
-      someProp: () => theme.colors.secondary
+    'my-module': {
+      someProp: () => theme.colors.secondary,
+
+      'my-component': {
+        fontFamily: 'Comic Sans MS'
+      }
     }
   }
 });
@@ -943,10 +944,11 @@ const styles = ({ config }) => ({
 });
 
 const MyModule = () => (
-  <Module name='MyModule' styles={styles} config={config} theme={theme}>
+  <Module name='my-module' styles={styles} config={config} theme={theme}>
+    <Component name='my-component'>This component will be 'Comic Sans MS'</Component>
     ...
   </Module>
 );
 ```
 
-Combined with the [dynamic cosmetic properties](#todo) feature, this allows you to create distinctly different versions of the same module without changing the source code.
+Combined with the [dynamic cosmetic properties](#todo) feature, this allows you to create distinctly different versions of the same module without changing the source code (as used above with the `fontFamily` property).
