@@ -149,7 +149,7 @@ Lucid by default doesn't output any class names to the DOM, but it can be told t
 
 > Pass the `generateClasses` property to your [module's configuration](#config)
 
-```js
+```jsx
 const config = {
   generateClasses: true,
   ...
@@ -220,7 +220,7 @@ const config = {
 
 You can customize both the component glue (default: `__`) and modifer glue (default: `--`):
 
-```js
+```jsx
 const config = {
   generateClasses: true,
   componentGlue: '_',
@@ -1057,7 +1057,7 @@ If your modules have their own configuration, you can set this at the theme leve
 
 > You must pass a `name` prop when using `<Module>` to utilise this feature
 
-```js
+```jsx
 const theme = (theme) => ({
   colors: {
     primary: 'red',
