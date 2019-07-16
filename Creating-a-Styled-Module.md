@@ -172,6 +172,8 @@ const MyModule = () => (
 
 #### Modifiers
 
+Props which have a boolean value of `true` will be treated as `modifieirs`.
+
 ```jsx
 const MyModule = () => (
   <Module name='my-module' styles={...} config={config} alpha>
@@ -223,14 +225,15 @@ You can customize both the component glue (default: `__`) and modifer glue (defa
 ```jsx
 const config = {
   generateClasses: true,
+  singleClass: true,
   componentGlue: '_',
   modifierGlue: ' '
   ...
 }
 
 const MyModule = () => (
-  <Module name='my-module' styles={...} config={config}>
-    <Component name='my-component' foo>My Component</Component>
+  <Module name='my-module' styles={...} config={config} fizz>
+    <Component name='my-component' foo bar>My Component</Component>
   </Module>
 );
 ```
@@ -238,8 +241,8 @@ const MyModule = () => (
 ###### Output
 
 ```html
-<div class="my-module">
-  <div class="my-module_my-component foo">My Component</div>
+<div class="my-module fizz">
+  <div class="my-module_my-component foo bar">My Component</div>
 </div>
 ```
 
@@ -1025,6 +1028,7 @@ You can wrap your modules within a `<Provider>` component, passing your theme to
 
 ```jsx
 import { Provider } from '@onenexus/lucid';
+import theme from 'path/to/theme';
 import MyModule from './modules/MyModule';
 
 const App = () => (
@@ -1039,15 +1043,13 @@ const App = () => (
 By assigning your theme to `window.theme`, it will be picked up automatically by `<Module>` and `<Component>`:
 
 ```jsx
-import { Provider } from '@onenexus/lucid';
+import theme from 'path/to/theme';
 import MyModule from './modules/MyModule';
 
 window.theme = theme;
 
 const App = () => (
-  <Module styles={styles}>
-    <MyModule />
-  </Module>
+  <MyModule />
 );
 ```
 
@@ -1084,7 +1086,9 @@ const styles = ({ config }) => ({
 
 const MyModule = () => (
   <Module name='my-module' styles={styles} config={config} theme={theme}>
-    <Component name='my-component'>This component will be 'Comic Sans MS'</Component>
+    <Component name='my-component'>
+      This component will be 'Comic Sans MS'
+    </Component>
     ...
   </Module>
 );
