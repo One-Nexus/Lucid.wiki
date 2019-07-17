@@ -1,14 +1,14 @@
-* [Overview](#TODO)
-* [Changing Rendered HTML Tag](#TODO)
-* [Supplying Own React Component](#TODO)
-* [Allowed Module/Component Props that Affect the DOM](#TODO)
-* [Styles Prop](#TODO)
-* [Config](#TODO)
-* [Themes](#TODO)
+* [Overview](#overview)
+* [Changing Rendered HTML Tag](#changing-rendered-html-tag)
+* [Supplying Own React Component](#supplying-own-react-component)
+* [DOM-Affecting Props](#dom-affecting-props)
+* [Styles Prop](#styles-prop)
+* [Config](#config)
+* [Themes](#themes)
 
 ## Overview
 
-Lucid works off the idea of your project having a collection of UI modules, which in today's age isn't a new concept. If you're familiar with BEM, you can consider a module a BEM `Block`, but really, a module is any abstract reusable UI component with a specific purpose. Subsequently, modules are composed of child `components` (and sometimes [`sub-components`](#TODO) if required).
+Lucid works off the idea of your project having a collection of UI modules, which in today's age isn't a new concept. If you're familiar with BEM, you can consider a module a BEM `Block`, but really, a module is any abstract reusable UI component with a specific purpose. Subsequently, modules are composed of child `components` (and sometimes [`sub-components`](https://github.com/One-Nexus/Lucid/wiki/SubComponent) if required).
 
 A styled module with Lucid is a `<Module>` React component with a passed [`styles` prop](#styles-prop):
 
@@ -18,9 +18,9 @@ A styled module with Lucid is a `<Module>` React component with a passed [`style
 </Module>
 ```
 
-[`<Module>`](#TODO) outputs a `div` to the DOM ([you can specify which HTML tag to use](#TODO)), so unlike other solutions that require a dedicated `<Provider>` component, the `provider` of styles here is simultaneously the parent div of your UI module, keeping your JSX cleaner (as the element would exist anyway).
+[`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) outputs a `div` to the DOM ([you can specify which HTML tag to use](#changing-rendered-html-tag)), so unlike other solutions that require a dedicated `<Provider>` component, the `provider` of styles here is simultaneously the parent div of your UI module, keeping your JSX cleaner (as the element would exist anyway).
 
-Instead of using `<div>`s with `className` props for child elements of your module, you should use [`<Component>`s](#TODO) with `name` props. This way, Lucid can apply styles based off internal properties rather than relying on DOM class names (in which case you would need a dedicated CSS naming convention, cluttering up your JSX).
+Instead of using `<div>`s with `className` props for child elements of your module, you should use [`<Component>`s](https://github.com/One-Nexus/Lucid/wiki/Component) with `name` props. This way, Lucid can apply styles based off internal properties rather than relying on DOM class names (in which case you would need a dedicated CSS naming convention, cluttering up your JSX).
 
 ```jsx
 <Module styles={...}>
@@ -276,7 +276,7 @@ const MyModule = () => (
 </div>
 ```
 
-To disable this feature, pass a `disableDataAttributes` property to your [module's configuration](#TODO):
+To disable this feature, pass a `disableDataAttributes` property to your [module's configuration](#config):
 
 ```js
 const config = {
@@ -287,15 +287,15 @@ const config = {
 
 ## Styles Prop
 
-* [Overview](#TODO)
-* [Passing Styles](#TODO)
-* [Passing Styles to Components](#TODO)
-* [Pass Styles to Reference DOM Node](#TODO)
-* [State](#TODO)
-* [Context](#TODO)
-* [Previous Value](#TODO)
-* [Pseudo States/Elements](#TODO)
-* [Other Cool Stuff](#TODO)
+* [Overview](#overview-1)
+* [Passing Styles](#passing-styles)
+* [Passing Styles to Components](#passing-styles-to-components)
+* [Pass Styles to Reference DOM Node](#pass-styles-to-reference-dom-node)
+* [State](#state)
+* [Context](#context)
+* [Previous Value](#previous-value)
+* [Pseudo States/Elements](#pseudo-stateselements)
+* [Other Cool Stuff](#other-cool-stuff)
 
 ### Overview
 
@@ -381,7 +381,7 @@ const styles = [
 ];
 ```
 
-This is useful for retreiving [cosmetic stylistic properties](#TODO) from things like [`config`](#TODO) and [`state`](#TODO):
+This is useful for retreiving [cosmetic stylistic properties](#retreiving-cosmetic-styles-from-config) from things like [`config`](#config) and [`state`](#state):
 
 ```js
 const styles = ({ config, state }) => [{
@@ -466,7 +466,7 @@ const styles = {
 
 ### Pass Styles to Reference DOM Node
 
-It's possible to pass styles to a reference DOM node; this is mostly useful for [simulating certain pseudo selectors](#todo), amongst other things. To do this, choose a key name and assign an array, where the first value is a function that returns the DOM node, and the second value is a styles object:
+It's possible to pass styles to a reference DOM node; this is mostly useful for [simulating certain pseudo selectors](#pseudo-stateselements), amongst other things. To do this, choose a key name and assign an array, where the first value is a function that returns the DOM node, and the second value is a styles object:
 
 ```js
 const styles = ({ element }) => ({
@@ -691,10 +691,10 @@ const styles = {
 
 Lucid provides several APIs to simulate pseudo states/selectors, all other ones not provided can still be "hacked".
 
-* [Hover](#TODO)
-* [First/Last Child](#TODO)
-* [Before/After](#TODO)
-* ["Hack" all others](#TODO)
+* [Hover](#hover)
+* [First/Last Child](#firstlast-child)
+* [Before/After](#beforeafter)
+* ["Hack" all others](#hack-all-others)
 
 #### Hover
 
@@ -740,7 +740,7 @@ const styles = {
 }
 ```
 
-###### Using [Simulated Cascading](#TODO)
+###### Using [Simulated Cascading](#simulated-cascading)
 
 ```js
 const styles = {
@@ -905,9 +905,9 @@ const MyModule = () => (
 
 ### Retreiving Cosmetic Styles From Config
 
-As configuration can often map directly to CSS properties (e.g `color`, `fontSize`, `fontFamily` etc...), it's possible for you to pass your module's configuration object (if it has one) to a [styles array](#TODO):
+As configuration can often map directly to CSS properties (e.g `color`, `fontSize`, `fontFamily` etc...), it's possible for you to pass your module's configuration object (if it has one) to a [styles array](#pass-array-of-styles):
 
-> [Learn more about this convention](#TODO)
+> [Learn more about this convention](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7)
 
 ```jsx
 const config = {
@@ -1002,7 +1002,7 @@ const styles = ({ state, context, theme }) => ({
 
 ### Passing Themes
 
-There are several ways to utilise themes when using Lucid, depending on your setup and/or preference. You can utiliste all available methods simultaneously and the theme values will be merged together (in the priority of [Mannual](#TODO) > [Provider](#TODO) > [Window](#TODO)).
+There are several ways to utilise themes when using Lucid, depending on your setup and/or preference. You can utiliste all available methods simultaneously and the theme values will be merged together (in the priority of [Mannual](#passing-manually) > [Provider](#using-theme-provider-component) > [Window](#using-window)).
 
 #### Passing Manually
 
@@ -1094,4 +1094,4 @@ const MyModule = () => (
 );
 ```
 
-Combined with the [dynamic cosmetic properties](#todo) feature, this allows you to create distinctly different versions of the same module without changing the source code (as used above with the `fontFamily` property).
+Combined with the [dynamic cosmetic properties](#retreiving-cosmetic-styles-from-config) feature, this allows you to create distinctly different versions of the same module without changing the source code (as used above with the `fontFamily` property).

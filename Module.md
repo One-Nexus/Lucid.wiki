@@ -77,7 +77,7 @@
     <tr>
       <td><code>[separateClasses=false]</code></td>
       <td><code>Boolean</code></td>
-      <td>If you wish for Lucid to generate separate classes for each <a href="#TODO">modifier</a>, enable this option (<a href="#global-props">can be set globally</a>)</td>
+      <td>If you wish for Lucid to generate separate classes for each <a href="https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#modifiers">modifier</a>, enable this option (<a href="#global-props">can be set globally</a>)</td>
     </tr>
     <tr>
       <td><code>[componentGlue='__']</code></td>
@@ -87,7 +87,7 @@
     <tr>
       <td><code>[modifierGlue='--']</code></td>
       <td><code>String</code></td>
-      <td>The glue to connect <a href="#TODO">modifiers</a> to modules/components in the generated CSS class names (<a href="#global-props">can be set globally</a>)</td>
+      <td>The glue to connect <a href="https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#modifiers">modifiers</a> to modules/components in the generated CSS class names (<a href="#global-props">can be set globally</a>)</td>
     </tr>
   </tbody>
 </table>
