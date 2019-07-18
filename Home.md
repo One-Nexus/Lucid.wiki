@@ -70,7 +70,7 @@ export default Accordion;
 
 ### Features
 
-* Most friendly CSS-in-JS API on the market ([change my mind](#TODO))
+* Most friendly CSS-in-JS API on the market ([change my mind](https://medium.com/@ESR360/why-i-dislike-existing-css-in-js-solutions-for-react-7b81786e0fd5))
 * Built to prioritise Developer Experience (DX)
 * It's just JavaScript; no nonsense CSS selectors as object keys etc.
 * No CSS classes or `className` props required

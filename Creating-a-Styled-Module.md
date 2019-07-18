@@ -56,7 +56,7 @@ This keeps your JSX more semantic from a human perspective (what's more intuitiv
 
 ### Useful Guides/Articles
 
-* [Beautiful `state` & `context` based styling with React](#TODO)
+* [Beautiful `state` & `context` based styling with React](https://medium.com/@ESR360/beautiful-state-context-based-styling-with-react-css-in-js-781a14cb2f9b)
 
 ## Changing Rendered HTML Tag
 
