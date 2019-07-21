@@ -1,0 +1,1 @@
+Please see the [Using Theme Provider Component](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#using-theme-provider-component) section of the [Creating a Styled Module page](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module).
