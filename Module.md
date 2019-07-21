@@ -70,12 +70,12 @@
       <td>If you need to send any other attributes to the rendered DOM node, you can pass them here</td>
     </tr>
     <tr>
-      <td><code>[disableClassNames=false]</code></td>
+      <td><code>[generateClasses=true]</code></td>
       <td><code>Boolean</code></td>
       <td>If you wish for Lucid to not output any CSS class names to the DOM, enable this option (<a href="#global-props">can be set globally</a>)</td>
     </tr>
     <tr>
-      <td><code>[separateClasses=false]</code></td>
+      <td><code>[singleClass=false]</code></td>
       <td><code>Boolean</code></td>
       <td>If you wish for Lucid to generate separate classes for each <a href="https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#modifiers">modifier</a>, enable this option (<a href="#global-props">can be set globally</a>)</td>
     </tr>
@@ -94,4 +94,17 @@
 
 ### Global Props
 
-Certain props can be set globally (as specified in the above table). @TODO
+Certain props can be set globally (as specified in the above table) - this is so you can avoid having to pass the same props to every `<Module>` instance, where you need to change Lucid's default behaviour. To pass a prop globally, you can create a [theme](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#themes), and pass the values to your theme, instead of as props to `<Module>`.
+
+###### Example
+
+```js
+const theme = {
+  singleClass: true,
+  componentGlue: '_',
+  modifierGlue: '-',
+  ...
+}
+```
+
+> [Learn how to pass your theme to modules](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#passing-themes)
