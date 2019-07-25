@@ -43,8 +43,8 @@ const Accordion = ({ panels }) => (
       const [isOpen, toggle] = useState(false);
 
       return (
-        <Component name='panel' isOpen={isOpen}>
-          <Component name='heading' onClick={() => toggle(!isOpen)}>
+        <Component name='panel' tag='article' isOpen={isOpen}>
+          <Component name='heading' tag='h3' onClick={() => toggle(!isOpen)}>
             {heading}
           </Component>
           <Component name='content'>
