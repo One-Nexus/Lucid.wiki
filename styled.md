@@ -30,6 +30,8 @@ const Accordion = ({ panels }) => (
     })}
   </Module>
 );
+
+export default Accordion;
 ```
 
 ...vs:
@@ -56,4 +58,6 @@ const Accordion = ({ panels }) => (
     })}
   </Module>
 );
+
+export default Accordion;
 ```
