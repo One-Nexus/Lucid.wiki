@@ -6,6 +6,7 @@ The `styled` helper function can be used to improve the readability of your JSX,
   * as well as the props argument
   * and an optional HTML tag to render (defaults to `div`)
 * Use your new components in your JSX
+* [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) is required as normal to act as the provider
 
 ```jsx
 import { Module, styled } from '@onenexus/lucid';
