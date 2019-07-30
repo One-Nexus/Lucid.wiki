@@ -86,7 +86,7 @@ const MyModule = (props) => (
     </Component>
 
     <Component name='anotherComponent'>I'm Red</Component>
-  </Modle>
+  </Module>
 );
 ```
 
