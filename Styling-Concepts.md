@@ -224,7 +224,7 @@ const styles = {
 
     ...(state.highlight && context.myComponent && context.myComponent.active && {
       color: 'red',
-      fontWeiht: 'bold'
+      fontWeight: 'bold'
     })
   })
 }
@@ -251,7 +251,7 @@ const styles = {
       content: ({ state }) => ({
         ...(state.highlight && {
           color: 'red',
-          fontWeiht: 'bold'
+          fontWeight: 'bold'
         })
       })
     })
@@ -322,7 +322,7 @@ const styles = [
 ];
 ```
 
-This is useful for retreiving [cosmetic stylistic properties](#TODO) from things like [`config`](#config) and [`state`](#state):
+This is useful for retreiving [cosmetic stylistic properties](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#retreiving-cosmetic-styles-from-config) from things like [`config`](#config) and [`state`](#state):
 
 ```js
 const styles = ({ config, state }) => [{
@@ -341,7 +341,7 @@ It's possible to pass styles to a reference DOM node; this is mostly useful for 
 ```js
 const styles = ({ element }) => ({
   parentNode: [() => element.parentNode, {
-    color: 'red'
+    marginBottom: '10px'
   }],
   body: [() => document.body, {
     overflow: 'hidden'
@@ -384,7 +384,7 @@ const MyModule = (props) => {
 
 If your styles object instead exists as a function, you can style the parent `<Module>` based off its own props as well:
 
-```jsx
+```js
 const styles = ({ state }) => {{
   ...(state.alpha && {
     // ...some styles
@@ -433,33 +433,33 @@ This concept is very similar to using the ampersand (&) in Sass, the difference 
 
 You can avoid using functions to access state by using keywords in your styles object. The above initial example can be re-written as:
 
-> Prepend your state's/prop's name with `is-`
+> Prepend the state's/prop's name with `is-`
 
 ```js
 const styles = {
   myComponent: {
     'is-active': {
       // ...some styles
-    }),
+    },
     'is-foo': {
       // ...some styles
-    })
+    }
   }
 }
 ```
 
-This is useful for [configuration](#TODO), and [using configuration to store cosmetic sylistic properties](#TODO).
+This is useful for [configuration](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#config), and [using configuration to store cosmetic sylistic properties](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#retreiving-cosmetic-styles-from-config).
 
 #### Accessing Parent's State
 
 You can access the state/prop of the parent element by using `with-` instead of `-is`:
 
-```js
+```jsx
 const styles = {
   myComponent: {
     'with-foo': {
       // ...some styles
-    })
+    }
   }
 }
 
@@ -474,7 +474,7 @@ const MyModule = (props) => (
 <MyModule foo />
 ```
 
-> Learn how to use this concept in conjunction with [context keywords](#TODO)
+> Learn how to use this concept in conjunction with [context keywords](#using-keyword-1)
 
 ## Context
 
@@ -598,16 +598,16 @@ const MyModule = (props) => {
 
 You can avoid using functions to access context by using keywords in your styles object. The above initial example can be re-written as:
 
-> Prepend your state's/prop's name with `with-`
+> Prepend the component's name with `with-`
 
-```js
+```jsx
 const styles = {
   myComponent: {
     color: 'blue',
 
     'with-someParent': {
       color: 'red',
-    })
+    }
   }
 }
 
@@ -622,20 +622,20 @@ const MyModule = (props) => (
 );
 ```
 
-This is useful for [configuration](#TODO), and [using configuration to store cosmetic sylistic properties](#TODO).
+This is useful for [configuration](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#config), and [using configuration to store cosmetic sylistic properties](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#retreiving-cosmetic-styles-from-config).
 
 #### Accessing Parent's State
 
-You can access the state/prop of the parent element by [prepending the state's name with `-is`](#TODO):
+You can access the state/prop of the parent element by [prepending the state's name with `-is`](#using-keyword):
 
-```js
+```jsx
 const styles = {
   myComponent: {
     'with-someParent': {
       'is-active': {
         // ...some styles
       }
-    })
+    }
   }
 }
 
@@ -654,11 +654,11 @@ const MyModule = (props) => (
 <MyModule active />
 ```
 
-You can use this concept to an infinite depth, utilising other concepts such as [`hover`](#TODO):
+You can use this concept to an infinite depth, utilising other concepts such as [`hover`](#hover):
 
 > This example is part of a hypothetical accordion that would mask text content until its parent `content` component is hovered (there would be better ways to do this, but its just for demo purposes)
 
-```js
+```jsx
 const styles = {
   ...,
 
@@ -873,4 +873,4 @@ const styles = {
 }
 ```
 
-> These things are very much a case of just because you *can*, doesn't mean you *should* - ensure you are confident you know what you're doing before considering somethinglike the above
+> These things are very much a case of just because you *can*, doesn't mean you *should* - ensure you are confident you know what you're doing before considering something like the above
