@@ -332,7 +332,7 @@ const styles = ({ config, state }) => [{
 
 ### Passing Styles To Sub-Components
 
-@TODO
+> [Please see the SubComponent page](https://github.com/One-Nexus/Lucid/wiki/SubComponent)
 
 ## Pass Styles to Reference DOM Node
 

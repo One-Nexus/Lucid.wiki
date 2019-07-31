@@ -23,3 +23,79 @@ Is equivalent to:
   </Component>
 </Module>
 ```
+
+## Passing Styles To Sub-Components
+
+Passing sub-component styles is similar to passing component styles - they should be contained within an object whose key is named after the sub-component's [`name` prop](https://github.com/One-Nexus/Lucid/wiki/Component#props), and the object should exist within the main component's object.
+
+> The `name` prop for the main `<Module>` element is optional ([learn more](https://github.com/One-Nexus/Lucid/wiki/Module#props))
+
+```jsx
+const styles = {
+  navigation: {
+    item: {
+      // ... some styles
+    }
+  }
+}
+
+const Header = (props) => (
+  <Module name='header' styles={styles} {...props}>
+    <Component name='navigation'>
+      <SubComponent name='item'>Nav Item</SubComponent>
+    </Component>
+  </Module>
+);
+```
+
+All Lucid [styling-concepts](#TODO) work with sub-components:
+
+```jsx
+const styles = {
+  navigation: ({ state }) => ({
+    clear: state.inline && 'both',
+
+    item: ({ state, context }) => ({
+      fontWeight: 'bold',
+
+      ...(context.navigation.inline && {
+        float: 'left',
+        paddingLeft: state.isFirstChild ? 0 : '1em'
+      })
+    })
+  })
+}
+
+const Header = (props) => (
+  <Module name='header' styles={styles} {...props}>
+    <Component name='navigation' inline={props.inlineNav}>
+      <SubComponent name='item'>Nav Item</SubComponent>
+    </Component>
+  </Module>
+);
+```
+
+...or you could avoid using context by passing the `navigation` options down to the `item` element:
+
+```jsx
+const styles = {
+  navigation: (navigation) => ({
+    clear: navigation.state.inline && 'both',
+
+    item: ({ state }) => ({
+      fontWeight: 'bold',
+
+      ...(navigation.state.inline && {
+        float: 'left',
+        paddingLeft: state.isFirstChild ? 0 : '1em'
+      })
+    })
+  })
+}
+```
+
+...either way, it would be used like so:
+
+```jsx
+<Header inlineNav />
+```
