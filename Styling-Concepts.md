@@ -5,15 +5,16 @@
 * [Context](#context)
 * [Previous Value](#previous-value)
 * [Pseudo States/Elements](#pseudo-stateselements)
+* [Media Queries](#media-queries)
 * [Other Cool Stuff](#other-cool-stuff)
 
 ## Overview
 
-The styles prop of `<Module>` is what accepts the styles object/function. 
+The styles prop of [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) is what accepts the styles object/function. 
 
 ###### Styles as an Object
 
-If you don't need to apply styles to any element based off the parent's state/props or context, your styles can exist as an object.
+If you don't need to apply styles to any elements based off the parent's state/props or context, your styles can exist as an object:
 
 ```js
 const styles = {
@@ -23,10 +24,18 @@ const styles = {
 
 ###### Styles as a Function
 
-If you need to apply styles to any element based off the parent's state/props or context, your styles should exist as a function that returns an object.
+If you need to apply styles to any element based off the parent's state/props or context, your styles should exist as a function that returns an object:
 
 ```js
 const styles = ({ context, state }) => ({
+  ...
+});
+```
+
+###### Styles as a Function (Complete)
+
+```js
+const styles = ({ context, state, theme, config, element }) => ({
   ...
 });
 ```
@@ -62,7 +71,7 @@ const styles = {
 
 #### Nesting/Cascading Component Styles
 
-Whilst when using Lucid it's recommend to use [`context`](#context) to determine parent context, you can also nest component styles within parent components to simulate *cascading* (which is how context is determined in CSS).  
+Whilst when using Lucid it's recommend to use [`context`](#context) to determine parent context, you can also nest component styles within parent components to simulate *cascading* (similar to how context is determined in CSS).  
 
 In the following example, the styles for `anotherComponent` will only be applied when the component is a child of `myComponent`:
 
@@ -336,7 +345,7 @@ const styles = ({ config, state }) => [{
 
 ## Pass Styles to Reference DOM Node
 
-It's possible to pass styles to a reference DOM node; this is mostly useful for [simulating certain pseudo selectors](#pseudo-stateselements), amongst other things. To do this, choose a key name and assign an array, where the first value is a function that returns the DOM node, and the second value is a styles object:
+It's possible to pass styles to a reference DOM node. This is generally not recommended, but can be useful in some situations. To do this, choose a key name and assign an array, where the first value is a function that returns the DOM node, and the second value is a styles object:
 
 ```js
 const styles = ({ element }) => ({
@@ -768,7 +777,7 @@ const styles = {
 }
 ```
 
-##### Using [Simulated Cascading](#simulated-cascading)
+##### Using Cascading
 
 ```js
 const styles = {
@@ -822,13 +831,35 @@ You can simulate the before/after pseudo elements by passing the `:before` and `
 
 ```js
 const styles = {
-  target: ({ state }) => ({
+  ':after': {
+    // ... some styles
+  },
+
+  targetComponent: ({ state }) => ({
     ':before': {
       // ... some styles
-    },
+    }
+  })
+}
+```
+
+###### Passing [React Element](https://reactjs.org/docs/rendering-elements.html)
+
+```js
+import Button from '../components/button';
+
+const styles = {
+  ':before': {
+    content: <Button>Some Button</Button>,
+    // ... some styles
+  },
+  
+  targetComponent: ({ state }) => ({
     ':after': {
+      content: <h3>Some Heading</h3>,
       // ... some styles
     },
+    // ... some styles
   })
 }
 ```
@@ -847,6 +878,35 @@ const styles = {
 }
 ```
 
+This allows you to essentially determine any CSS pseudo state.
+
+## Media Queries
+
+Using ES6’s object spread syntax combined with the [matchMedia web API](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia), you can easily simulate media queries with just plain JavaScript:
+
+```js
+const styles = {
+  display: 'flex',
+
+  ...(window.matchMedia('(max-width: 960px').matches && {
+    display: 'block'
+  })
+}
+```
+
+Combined with Lucid’s API you could make this much nicer by creating a utility function, and use it like so:
+
+```js
+const styles = ({ theme }) => ({
+  display: 'flex',
+  
+  // You would need to define `theme.media()`
+  ...(theme.media('medium') && {
+    display: 'block'
+  })
+});
+```
+
 ## Other Cool Stuff
 
 Being able to access the underlying DOM node also allows you to do some other cool things as well, such as applying styles based on form input validation:
@@ -859,12 +919,12 @@ const styles = {
 }
 ```
 
-You can also make elements accessible by adding aria-attributes:
+You can also improve an element's accessibility by adding/removing aria-attributes:
 
 ```js
 const styles = {
   input: ({ element }) => {
-    element.setAttribute('aria-invalid', someValidator(element) ? 'false' : 'true');
+    element.setAttribute('aria-invalid', !someValidator(element));
 
     return {
       color: someValidator(element) ? 'green' : 'red'
