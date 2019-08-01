@@ -1,4 +1,4 @@
-* [Overview](#overview-1)
+* [Overview](#overview)
 * [Passing Styles](#passing-styles)
 * [Pass Styles to Reference DOM Node](#pass-styles-to-reference-dom-node)
 * [State](#state)

@@ -285,16 +285,16 @@ const config = {
 }
 ```
 
-## [Styling Concepts](#TODO)
+## [Styling Concepts](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts)
 
-* [Overview](#TODO)
-* [Passing Styles](#TODO)
-* [Pass Styles to Reference DOM Node](#TODO)
-* [State](#TODO)
-* [Context](#TODO)
-* [Previous Value](#TODO)
-* [Pseudo States/Elements](#TODO)
-* [Other Cool Stuff](#TODO)
+* [Overview](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#overview)
+* [Passing Styles](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#passing-styles)
+* [Pass Styles to Reference DOM Node](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#pass-styles-to-reference-dom-node)
+* [State](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#state)
+* [Context](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#context)
+* [Previous Value](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#previous-value)
+* [Pseudo States/Elements](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#pseudo-stateselements)
+* [Other Cool Stuff](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#other-cool-stuff)
 
 ## Config
 
