@@ -843,7 +843,21 @@ const styles = {
 }
 ```
 
-###### Passing [React Element](https://reactjs.org/docs/rendering-elements.html)
+The `:before` and `:after` elements can be styled based off [`state`](#state) and [`context`](#context) like regular [Modules](https://github.com/One-Nexus/Lucid/wiki/Module)/[Components](https://github.com/One-Nexus/Lucid/wiki/Module):
+
+```js
+const styles = {
+  targetComponent: ({ state }) => ({
+    ...,
+  
+    ':before': ({ state, context }) => ({
+      // ... some styles
+    })
+  })
+}
+```
+
+#### Passing [React Element](https://reactjs.org/docs/rendering-elements.html)
 
 ```js
 import Button from '../components/button';
@@ -863,6 +877,28 @@ const styles = {
   })
 }
 ```
+
+#### Nesting
+
+Whilst it's not recommended to do this, you can nest `:before`/`:after` elements within other `:before`/`:after` elements:
+
+```js
+const styles = {
+  targetComponent: ({ state }) => ({
+    ...,
+  
+    ':before': {
+      // ... some styles
+
+      ':after': {
+        // ... some styles
+      }
+    }
+  })
+}
+```
+
+This isn't so much a 'feature' of Lucid per se, but more of a side-effect of how it's built.
 
 ### "Hack" all Others
 
