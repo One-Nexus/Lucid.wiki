@@ -298,7 +298,7 @@ const config = {
 
 ## Config
 
-Lucid provides an API for easily providing configuration to your module's styles (which is useful if your styles and config exist in separate files):
+Lucid provides an API for easily providing configuration to your module's styles (which is useful if your styles and config exist in separate files, or if you use [themes](#themes)):
 
 ###### config.js
 
@@ -329,16 +329,6 @@ const MyModule = () => (
 );
 ```
 
-Note that as props can be accessed through `state`, the above is equivalent to:
-
-###### styles.js
-
-```js
-export default ({ state }) => ({
-  color: state.config.someProperty ? 'red' : 'blue'
-});
-```
-
 ###### index.js
 
 ```jsx
@@ -351,6 +341,39 @@ const MyModule = () => (
   </Module>
 );
 ```
+
+### Accessing Evaluated Config Within a Module's JSX
+
+When using [`themes`](#themes), you can provide additional (or custom) configuration to your modules at run-time. Your module's configuration can also exist as a function instead of an object. This means that the final evaluated config for a given module (the config exposed to your styles) is likely to be different from the config reference you import and pass to the `config` prop (but doesn't have to be).
+
+In some cases, you may wish to access your module's configuration within the module's JSX in addition to accessing it within the module's styles. This is possible using render props when using [<Module>](https://github.com/One-Nexus/Lucid/wiki/Module):
+
+###### Normal (No Config Access)
+
+```jsx
+const myModule = (props) => (
+  <Module styles={styles} config={config} {...props}>
+    {myContent}
+  </Module>
+);
+```
+
+###### Render Props (Config Access)
+
+```jsx
+const myModule = (props) => (
+  <Module styles={styles} config={config} {...props}>
+    {({ config }) => {
+
+      // some logic using `config`...
+
+      return myContent;
+    }}
+  </Module>
+);
+```
+
+> Note that using render props with `<Module>` also [exposes the module's `context` object](#TODO)
 
 ### Retreiving Cosmetic Styles From Config
 

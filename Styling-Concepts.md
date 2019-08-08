@@ -331,7 +331,7 @@ const styles = [
 ];
 ```
 
-This is useful for retreiving [cosmetic stylistic properties](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#retreiving-cosmetic-styles-from-config) from things like [`config`](#config) and [`state`](#state):
+This is useful for retreiving [cosmetic stylistic properties](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#retreiving-cosmetic-styles-from-config) from things like [`config`](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#config) and [`state`](#state):
 
 ```js
 const styles = ({ config, state }) => [{

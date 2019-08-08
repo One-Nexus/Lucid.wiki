@@ -78,7 +78,8 @@ export default Accordion;
 * No CSS classes or `className` props required
 * Improve the readability of your source code
 * Improve the readability of your production code ([why is this important?](https://twitter.com/ESR360/status/1151879057409265666))
-* Low barrier to entry - if you know React you can easily pick this up
+* [Media Queries](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#media-queries)
+* [Pseudo States/Elements (`:hover`, `:before`, `:after`)](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#pseudo-stateselements)
 * Based off state and context - not only the most fiendly API but the most flexible
 * Inherent flexible nature supports themes, configuration etc without dedicated APIs ([though they are provided](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module))
 * Automagically identify [cosmetic style properties](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#retreiving-cosmetic-styles-from-config) from [configuration/state/props](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#pass-array-of-styles)
