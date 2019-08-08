@@ -329,24 +329,11 @@ const MyModule = () => (
 );
 ```
 
-###### index.js
-
-```jsx
-import styles from './styles.js';
-import config from './config.js';
-
-const MyModule = () => (
-  <Module styles={styles} config={config}>
-    ...
-  </Module>
-);
-```
-
 ### Accessing Evaluated Config Within a Module's JSX
 
 When using [`themes`](#themes), you can provide additional (or custom) configuration to your modules at run-time. Your module's configuration can also exist as a function instead of an object. This means that the final evaluated config for a given module (the config exposed to your styles) is likely to be different from the config reference you import and pass to the `config` prop (but doesn't have to be).
 
-In some cases, you may wish to access your module's configuration within the module's JSX in addition to accessing it within the module's styles. This is possible using render props when using [<Module>](https://github.com/One-Nexus/Lucid/wiki/Module):
+In some cases, you may wish to access your module's configuration within the module's JSX in addition to accessing it within the module's styles. This is possible using render props when using [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module):
 
 ###### Normal (No Config Access)
 

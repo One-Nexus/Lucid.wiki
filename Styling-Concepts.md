@@ -603,6 +603,56 @@ const MyModule = (props) => {
 
 > You can also pass state as props to `<Module>` and access them via `context`
 
+### Accessing Context Object Within a Module's JSX
+
+Rather than passing props down to your module ([prop-drilling](https://kentcdodds.com/blog/prop-drilling)) you can access all information about all parent modules/componets via the `context` object. To access this object within your module's JSX, pass a function as the content when using [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module), as seen in the following example: 
+
+###### Sample Context
+
+> Here we will wrap a `<MyModule>` instance with some other elements, utilising state and props
+
+```jsx
+import AnotherModule from '../AnotherModule';
+import MyModule from '../MyModule';
+
+const MyContainer = (props) => {
+  const [isPartyTime, setPartyTime] = useState(false);
+
+  React.useEffect(() => {
+    setTimeout(() => setPartyTime(true), 2000);
+  });
+
+  return (
+    <AnotherModule partyTime={isPartyTime}>
+      <MyModule>MyModule</MyModule>
+    </AnotherModule>
+  );
+}
+```
+
+###### Module With Render Props
+
+> Now within MyModule we can test for any context without having to manually pass it down [use with caution - in general it is probably best to explicitly pass down what you need]
+
+```jsx
+const MyModule = (props) => (
+  <Module styles={styles} {...props}>
+    {({ context }) => {
+      // some logic using `context`...
+      console.log(context.MyContainer);
+      console.log(context.MyContainer.state.isFirstChild);
+      console.log(context.MyContainer.children.length);
+      console.log(context.AnotherModule);
+      console.log(context.AnotherModule.partyTime);
+
+      return props.children;
+    }}
+  </Module>
+);
+```
+
+> Note that using render props with `<Module>` also [exposes the module's `config` object](#TODO)
+
 ### Using Keyword
 
 You can avoid using functions to access context by using keywords in your styles object. The above initial example can be re-written as:
