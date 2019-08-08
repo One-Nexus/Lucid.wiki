@@ -360,7 +360,7 @@ const myModule = (props) => (
 );
 ```
 
-> Note that using render props with `<Module>` also [exposes the module's `context` object](#TODO)
+> Note that using render props with `<Module>` also [exposes the module's `context` object](https://github.com/One-Nexus/Lucid/wiki/Styling-Concepts#accessing-context-object-within-a-modules-jsx)
 
 ### Retreiving Cosmetic Styles From Config
 

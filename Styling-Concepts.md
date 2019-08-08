@@ -651,7 +651,7 @@ const MyModule = (props) => (
 );
 ```
 
-> Note that using render props with `<Module>` also [exposes the module's `config` object](#TODO)
+> Note that using render props with `<Module>` also [exposes the module's `config` object](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#accessing-evaluated-config-within-a-modules-jsx)
 
 ### Using Keyword
 
