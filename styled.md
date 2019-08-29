@@ -1,3 +1,5 @@
+> _This is an experimental API_
+
 The `styled` helper function can be used to improve the readability of your JSX, and offers a syntax that is somewhat similar to Styled-Components.
 
 * Define your components upfront as functions that accept a `props` argument

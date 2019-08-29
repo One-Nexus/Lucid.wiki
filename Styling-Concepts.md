@@ -628,9 +628,11 @@ const MyContainer = (props) => {
     </AnotherModule>
   );
 }
+
+export default MyContainer;
 ```
 
-###### Module With Render Props
+###### Module With Render Props/Function as Child
 
 > Now within MyModule we can test for any context without having to manually pass it down [use with caution - in general it is probably best to explicitly pass down what you need]
 
@@ -639,9 +641,6 @@ const MyModule = (props) => (
   <Module styles={styles} {...props}>
     {({ context }) => {
       // some logic using `context`...
-      console.log(context.MyContainer);
-      console.log(context.MyContainer.state.isFirstChild);
-      console.log(context.MyContainer.children.length);
       console.log(context.AnotherModule);
       console.log(context.AnotherModule.partyTime);
 
@@ -651,7 +650,7 @@ const MyModule = (props) => (
 );
 ```
 
-> Note that using render props with `<Module>` also [exposes the module's `config` object](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#accessing-evaluated-config-within-a-modules-jsx)
+> Note that using render props/function as a child within `<Module>` also [exposes the module's `theme` and `config` objects](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#accessing-evaluated-config-within-a-modules-jsx)
 
 ### Using Keyword
 
