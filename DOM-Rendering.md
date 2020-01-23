@@ -1,0 +1,236 @@
+* [Changing Rendered HTML Tag](#changing-rendered-html-tag)
+* [Supplying Own React Component](#supplying-own-react-component)
+* [DOM Output](#dom-output)
+
+## Overview
+
+As Lucid basically has first-class control over rendering to the DOM, it's good to understand how it behaves by default and how it can be customized.
+
+TODO
+
+## Changing Rendered HTML Tag
+
+By default, `<Module>` and `<Component>` will render a `<div>` tag to the DOM. You can specify a different HTML tag to use by passing the tag name to a `tag` prop:
+
+```jsx
+<Module styles={styles} tag='section'>
+  <Component name='heading' tag='h3'>Heading</Component>
+  <Component name='text' tag='p'>Some text</Component>
+</Module>
+```
+
+A component with no `name` prop will use the value of an existing `tag` prop instead:
+
+```jsx
+<Module styles={styles} tag='form'>
+  <Component tag='fieldset'>
+    <Component tag='label'>...</Component>
+    <Component tag='input'>...</Component>
+  </Component>
+  ...
+</Module>
+```
+
+This effectively lets you style tags (scoped to the module) the same way you can style components:
+
+```jsx
+const styles = {
+  fieldset: {
+    // ...some styles
+  },
+  label: {
+    // ...some styles
+  },
+  input: {
+    // ...some styles
+  },
+  p: {
+    // ...some styles
+  }
+}
+```
+
+> Supplying a `href` prop without a `tag` prop will automatically render an [anchor element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a)
+
+## Supplying Own React Component
+
+You can supply a React component to render instead a div/HTML tag, as long as the component you supply ultimatly renders *something* to the DOM (whatever Component you supply here must have a [`current` property on its `ref`](https://reactjs.org/docs/refs-and-the-dom.html#accessing-refs) that has a DOM node as its value):
+
+```jsx
+<Module styles={styles} component={MyReactComponent}>
+  ...
+</Module>
+```
+
+If you need to supply some props to this component, you can pass the value as an array; the first item being your component, and the second item being your props (as an object):
+
+
+```jsx
+<Module styles={styles} component={[MyReactComponent, { myProp: 'myValue' }]}>
+  ...
+</Module>
+```
+
+This is useful for wrapping UI modules you may take from third parties (e.g. [react-table](https://www.npmjs.com/package/react-table)).
+
+## DOM Output
+
+In order to keep bundle size down, the Lucid Components accept the following DOM-affecting props:
+
+* Any valid event handler ([camel-cased to support React](https://reactjs.org/docs/handling-events.html)) e.g `onClick`
+* Any `data-` attribute
+* `className`
+* `href`
+* `id`
+
+If you need to pass any other props/attributes to the rendered DOM node, you should pass them to the `attributes` prop:
+
+```jsx
+<Module styles={styles} tag='form' attributes={{ method: 'post'}}>
+  ...
+</Module>
+```
+
+Whilst this isn't the best DX (you'd ideally be able to pass attribute directly), it keeps the bundle size down as it avoids having to keep a list of valid HTML attributes in the source.
+
+### Generate CSS Classes
+
+Lucid by default doesn't output any class names to the DOM, but it can be told to do so. By default, when Lucid is told to generate class names it will use the BEM naming convention; the convention used can be loosley configured.
+
+> Pass the `generateClasses` property to your [module's configuration](#config)
+
+```jsx
+const config = {
+  generateClasses: true,
+  ...
+}
+
+const MyModule = () => (
+  <Module name='my-module' styles={...} config={config}>
+    <Component name='my-component'>My Component</Component>
+  </Module>
+);
+```
+
+###### Output
+
+```html
+<div class="my-module">
+  <div class="my-module__my-component">My Component</div>
+</div>
+```
+
+#### Modifiers
+
+Props which have a boolean value of `true` will be treated as `modifieirs`.
+
+```jsx
+const MyModule = () => (
+  <Module name='my-module' styles={...} config={config} alpha>
+    <Component name='my-component' fizz buzz>My Component</Component>
+  </Module>
+);
+```
+
+###### Output
+
+```html
+<div class="my-module--alpha">
+  <div class="my-module__my-component my-module__my-component--fizz my-module__my-component--buzz">
+    My Component
+  </div>
+</div>
+```
+
+##### Single Class
+
+Instead of generating separate classes for each modifier, you can instead generate a single class.
+
+> Pass the `singleClass` property to your [module's configuration](#config)
+
+```js
+const config = {
+  generateClasses: true,
+  singleClass: true,
+  ...
+}
+
+...
+```
+
+###### Output
+
+```html
+<div class="my-module--alpha">
+  <div class="my-module__my-component--fizz--buzz">
+    My Component
+  </div>
+</div>
+```
+
+#### Customize Naming Convention
+
+You can customize both the component glue (default: `__`) and modifer glue (default: `--`):
+
+```jsx
+const config = {
+  generateClasses: true,
+  singleClass: true,
+  componentGlue: '_',
+  modifierGlue: ' '
+  ...
+}
+
+const MyModule = () => (
+  <Module name='my-module' styles={...} config={config} fizz>
+    <Component name='my-component' foo bar>My Component</Component>
+  </Module>
+);
+```
+
+###### Output
+
+```html
+<div class="my-module fizz">
+  <div class="my-module_my-component foo bar">My Component</div>
+</div>
+```
+
+### Generate Data-Attributes
+
+By default, Lucid will output a `data-module` attribute for `<Module>`s, and a `data-component` attribute for `<Component>`s and `<SubComponent>`s:
+
+```jsx
+const MyModule = () => (
+  <Module name='my-module'>
+    <Component name='my-component'>
+      <SubComponent name='my-subComponent'>
+        ...
+      </SubComponent>
+    </Component>
+  </Module>
+)
+```
+
+###### Output
+
+> `<SubComponents>` will also output a boolean `data-sub-component` attribute
+
+```html
+<div data-module="my-module">
+  <div data-component="my-component">
+    <div data-component="my-subComponent" data-sub-component>
+      ...
+    </div>
+  </div>
+</div>
+```
+
+To disable this feature, pass a `disableDataAttributes` property to your [module's configuration](#config):
+
+```js
+const config = {
+  disableDataAttributes: true,
+  ...
+}
+```

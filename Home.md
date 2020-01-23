@@ -13,9 +13,7 @@
 
 ## Overview
 
-> Lucid is a __CSS-in-JS__ solution which utilises *state* and *context*
-
-Lucid is a collection of React components that should be used to construct your JSX. Lucid uses *state* and *context* to determine which styles to apply to a given component; it maps keys from your styles object to components with a matching `name` prop, avoiding the need for class names. 
+Lucid is a collection of React Components that should be used to create your [Presentational Components](https://learn.co/lessons/react-presentation-components). Lucid uses *state* and *context* to determine which styles to apply to a given component; it maps keys from your styles object to components with a matching `name` prop, avoiding the need for class names. 
 
 Checkout this example to see how Lucid can be used to create a simple UI accordion:
 
@@ -72,7 +70,7 @@ export default Accordion;
 
 ### Features
 
-* Most friendly CSS-in-JS API on the market ([change my mind](https://medium.com/@ESR360/why-i-dislike-existing-css-in-js-solutions-for-react-7b81786e0fd5))
+* Most friendly JavaScript Styling API on the market ([change my mind](https://medium.com/@ESR360/why-i-dislike-existing-css-in-js-solutions-for-react-7b81786e0fd5))
 * Built to prioritise Developer Experience (DX)
 * It's just JavaScript; no nonsense CSS selectors as object keys etc...
 * No CSS classes or `className` props required
@@ -90,6 +88,10 @@ export default Accordion;
 * Singular styles object (or function that returns an object) passed to `<Module>`
 * Styles are mapped to child components by matching keys with `<Component>` `name` props
 * Parent props/state are [available as `context`](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#context), self props/state are [available as `state`](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#state)
+
+### NOT CSS-in-JS!
+
+Whilst Lucid _is_ a JavaScript tool for authoring styles, we don't consider it to be "CSS-in-JS. CSS is a language with its own rules and concepts such as classes, selectors, pseudo-elements, cascading, etc. Lucid is not a tool for translating CSS paradigms into JavaScript (unlike other solutions) - it is a tool for applying CSS _properties_ to your React components using a super friendly API. It results in inline-styles being applied to the DOM - it doesn't generate any CSS.
 
 ## Installation/Setup
 
