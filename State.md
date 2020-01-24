@@ -1,4 +1,4 @@
-The `state` parameter is used to provide both the `state` and `props` of the desired component. To access a component's state, you should pass the state as a prop to the component.
+The `state` parameter is used to provide both the `state` and `props` of the desired element. To access an component's state, you should pass the state as a prop to the component.
 
 ```jsx
 const styles = {
@@ -76,9 +76,9 @@ This concept is very similar to using the ampersand (&) in Sass, the difference 
 </div>
 ```
 
-### Using Keyword
+### Using [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions)
 
-You can avoid using functions to access state by using keywords in your styles object. The above initial example can be re-written as:
+You can avoid using functions to access state by using keywords in your styles object that correspond to [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions). The above initial example can be re-written as:
 
 > Prepend the state's/prop's name with `is-`
 
@@ -95,16 +95,16 @@ const styles = {
 }
 ```
 
-This is useful for [configuration](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#config), and [using configuration to store cosmetic sylistic properties](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#retreiving-cosmetic-styles-from-config).
+This is useful for [configuration](https://github.com/One-Nexus/Lucid/wiki/Config), and [using configuration to store cosmetic sylistic properties](https://github.com/One-Nexus/Lucid/wiki/Config#retreiving-cosmetic-styles-from-config).
 
 #### Accessing Parent's State
 
-You can access the state/prop of the parent element by using `with-` instead of `-is`:
+You can access the state/props of the parent element from a component by using `$-is-`:
 
 ```jsx
 const styles = {
   myComponent: {
-    'with-foo': {
+    '$-is-foo': {
       // ...some styles
     }
   }

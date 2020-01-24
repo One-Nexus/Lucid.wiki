@@ -1,4 +1,4 @@
-The `context` parameter is used to provide both `state` and `props` from parent components/modules within the module. All parent state and props will be merged into this object at the top level, with the closest parent component taking precedence. You can access state and props of specific parents via `context.NAME`, where `NAME` is the value of the `name` prop of the desired component.
+The `context` parameter is used to provide both `state` and `props` from parent components/modules. All parent state and props will be merged into this object at the top level, with the closest parent component taking precedence. You can access state and props of specific parents via `context.NAME`, where `NAME` is the value of the `name` prop of the desired component.
 
 ### Accessing Parent Props
 
@@ -161,20 +161,20 @@ const MyModule = (props) => (
 );
 ```
 
-> Note that using render props/function as a child within `<Module>` also [exposes the module's `theme` and `config` objects](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#accessing-evaluated-config-within-a-modules-jsx)
+> Note that using a render function with `<Module>` also exposes the module's  [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx) and [`theme` object](#TODO)
 
-### Using Keyword
+### Using [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions)
 
-You can avoid using functions to access context by using keywords in your styles object. The above initial example can be re-written as:
+You can avoid using functions to access context by using keywords in your styles object that correspond to [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions). The above initial example can be re-written as:
 
-> Prepend the component's name with `with-`
+> Prepend the component's name with `in-`
 
 ```jsx
 const styles = {
   myComponent: {
     color: 'blue',
 
-    'with-someParent': {
+    'in-someParent': {
       color: 'red',
     }
   }
@@ -191,19 +191,17 @@ const MyModule = (props) => (
 );
 ```
 
-This is useful for [configuration](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#config), and [using configuration to store cosmetic sylistic properties](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#retreiving-cosmetic-styles-from-config).
+This is useful for [configuration](https://github.com/One-Nexus/Lucid/wiki/Config), and [using configuration to store cosmetic sylistic properties](https://github.com/One-Nexus/Lucid/wiki/Config#retreiving-cosmetic-styles-from-config).
 
 #### Accessing Parent's State
 
-You can access the state/prop of the parent element by [prepending the state's name with `-is`](#using-keyword):
+You can access the state/prop of the parent element by using the [`{COMPONENT}-is-{MODIFIER}` CQ Expression](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions) (you can also target modules and pseudo-states):
 
 ```jsx
 const styles = {
   myComponent: {
-    'with-someParent': {
-      'is-active': {
-        // ...some styles
-      }
+    'someParent-is-active': {
+      // ...some styles
     }
   }
 }
@@ -223,7 +221,22 @@ const MyModule = (props) => (
 <MyModule active />
 ```
 
-You can use this concept to an infinite depth, utilising other concepts such as [`hover`](#hover):
+If you need to apply some styles to `myComponent` with more advanced conditions relating to `someParent`, you can do:
+
+```js
+const styles = {
+  myComponent: {
+    'in-someParent': {
+      // ...some styles
+      'and-is-active': {
+        // ...some styles
+      }
+    }
+  }
+}
+```
+
+You can use this concept to an infinite depth, utilising other concepts such as [`:hover`](https://github.com/One-Nexus/Lucid/wiki/Styles#hover), to chain multiple contexts:
 
 > This example is part of a hypothetical accordion that would mask text content until its parent `content` component is hovered (there would be better ways to do this, but its just for demo purposes)
 
@@ -232,16 +245,16 @@ const styles = {
   ...,
 
   text: {
-    'with-panel': {
-      'is-spoiler': {
+    'in-panel': {
+      'and-is-spoiler': {
         'background': 'grey'
       }
     }
 
-    'with-content': {
-      'is-hovered': {
-        'with-panel': {
-          'is-spoiler': {
+    'in-content': {
+      'and:hover': {
+        'in-panel': {
+          'and-is-spoiler': {
             'background': 'initial'
           }
         }
@@ -273,3 +286,5 @@ const Accordion = ({ panels, toggle, spoiler, ...props }) => (
 ```jsx
 <MyModule spoiler />
 ```
+
+Read the [Cell Query page](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query) for more information.

@@ -5,9 +5,9 @@ A theme is a JavaScript object that should contain things like:
 * Style patterns (vertical-rhythm, positioning etc.)
 * Stylistic utility functions
 
-### Theme as Object
+##### Basic Example
 
-If you don't need to access the theme's own propeties within the theme, then your theme can exist as a plain object:
+###### `/themes/myTheme.js`
 
 ```js
 const theme = {
@@ -20,32 +20,13 @@ const theme = {
     large: '18px'
   }
 }
-
-const styles = ({ state, context, theme }) => ({
-  color: theme.colors.primary,
-  ...
-});
 ```
 
-### Theme as Function
-
-If you need to access the theme's own properties within the theme, then your theme can exist as a function, taking a `theme` parameter:
+###### `/modules/MyModule/styles.js`
 
 ```js
-const theme = (theme) => ({
-  colors {
-    primary: 'red',
-    secondary: 'blue'
-  },
-  sizes: {
-    small: '9px',
-    large: '18px'
-  },
-  someProperty: () => theme.colors.primary
-});
-
 const styles = ({ state, context, theme }) => ({
-  color: theme.someProperty,
+  color: theme.colors.primary,
   ...
 });
 ```
@@ -88,9 +69,11 @@ const App = () => (
 );
 ```
 
+Now any Modules within the Provider will have the `theme` exposed to their styles.
+
 #### Using Window
 
-By assigning your theme to `window.theme`, it will be picked up automatically by `<Module>` and `<Component>`:
+By assigning your theme to `window.theme`, it will be picked up automatically by Lucid:
 
 ```jsx
 import theme from 'path/to/theme';
@@ -109,22 +92,29 @@ If your modules have their own configuration, you can set this at the theme leve
 
 > You must pass a `name` prop when using `<Module>` to utilise this feature
 
-```jsx
-const theme = (theme) => ({
+```js
+const theme = {
   colors: {
     primary: 'red',
     secondary: 'blue'
   }
   modules: {
     'my-module': {
-      someProp: () => theme.colors.secondary,
+      // You can access the theme's properties by using a function
+      // with a `theme` parameter, they will be evaluated before being
+      // exposed to your styles (so no need to manually evaluate)
+      someProp: (theme) => theme.colors.secondary,
 
       'my-component': {
         fontFamily: 'Comic Sans MS'
       }
     }
   }
-});
+}
+```
+
+```jsx
+import theme from 'path/to/theme';
 
 const config = {
   someProp: 'purple'
@@ -144,4 +134,22 @@ const MyModule = () => (
 );
 ```
 
-Combined with the [dynamic cosmetic properties](#retreiving-cosmetic-styles-from-config) feature, this allows you to create distinctly different versions of the same module without changing the source code (as used above with the `fontFamily` property).
+Combined with the [dynamic cosmetic properties](https://github.com/One-Nexus/Lucid/wiki/Config#retreiving-cosmetic-styles-from-config) feature, this allows you to create distinctly different versions of the same module without changing the source code.
+
+### Accessing Theme From Within JSX
+
+You can access the theme within your Module's JSX by using a render function:
+
+```jsx
+const MyModule = (props) => (
+  <Module styles={styles} {...props}>
+    {({ theme }) => {
+      // some logic using `theme`...
+
+      return props.children;
+    }}
+  </Module>
+);
+```
+
+> Note that using a render function with `<Module>` also exposes the module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx)

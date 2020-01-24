@@ -21,7 +21,7 @@ const styles = {
 
 ###### Styles as a Function
 
-If you need to apply styles to any element based off the parent's state/props or context, your styles should exist as a function that returns an object ([or an array](#TODO)):
+If you need to apply styles to any element based off the parent's state/props or context, your styles should exist as a function that returns an object ([or an array](#pass-array-of-styles)):
 
 ```js
 const styles = ({ context, state }) => ({
@@ -68,7 +68,7 @@ const styles = {
 
 #### Nesting/Cascading Component Styles
 
-Whilst when using Lucid it's recommend to use [`context`](#context) to determine parent context, you can also nest component styles within parent components to simulate *cascading* (similar to how context is determined in CSS).  
+Whilst when using Lucid it's recommend to use [`context`](https://github.com/One-Nexus/Lucid/wiki/Context) to determine parent context, you can also nest component styles within parent components to simulate *cascading* (similar to how context is determined in CSS).  
 
 In the following example, the styles for `anotherComponent` will only be applied when the component is a child of `myComponent`:
 
@@ -221,7 +221,7 @@ You could apply some styles using plain CSS, such as:
 
 ###### ES6 + Lucid (using context - recommended)
 
-The above outcome can be simulated using Lucid and [`context`](#context):
+The above outcome can be simulated using Lucid and [`context`](https://github.com/One-Nexus/Lucid/wiki/Context):
 
 ```jsx
 const styles = {
@@ -328,7 +328,7 @@ const styles = [
 ];
 ```
 
-This is useful for retreiving [cosmetic stylistic properties](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#retreiving-cosmetic-styles-from-config) from things like [`config`](https://github.com/One-Nexus/Lucid/wiki/Creating-a-Styled-Module#config) and [`state`](#state):
+This is useful for retreiving [cosmetic stylistic properties](hhttps://github.com/One-Nexus/Lucid/wiki/Config#retreiving-cosmetic-styles-from-config) from things like [`config`](https://github.com/One-Nexus/Lucid/wiki/Config) and [`state`](https://github.com/One-Nexus/Lucid/wiki/State):
 
 ```js
 const styles = ({ config, state }) => [{
@@ -375,7 +375,7 @@ Lucid provides several APIs to simulate pseudo states/selectors.
 
 ### Hover
 
-Hover styles can be applied using either the `:hover`/`is-hovered` keywords as a key, or by accessing the `isHovered` property of `state`:
+Hover styles can be applied using either the `:hover` keyword as a key, or by accessing the `isHovered` property of `state`:
 
 ```js
 const styles = ({ state }) => ({
@@ -387,10 +387,6 @@ const styles = ({ state }) => ({
 
   myComponent: {
     ':hover': {
-      // ...some styles
-    }
-    // Or:
-    'is-hovered': {
       // ...some styles
     }
   }
@@ -442,15 +438,29 @@ const styles = {
 }
 ```
 
-##### Using [Cell Query Draft](#TODO)
+##### Using [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions)
 
 ```js
 const styles = {
   target: {
     ...
 
-    'with-wrapper': {
-      ':hover': {
+    'wrapper:hover': {
+      ...
+    }
+  }
+}
+```
+
+...or:
+
+```js
+const styles = {
+  target: {
+    ...
+
+    'in-wrapper': {
+      'and:hover': {
         ...
       }
     }
@@ -469,21 +479,6 @@ const styles = {
       // some styles
     }),
     ...(state.isLastChild && {
-      // some styles
-    })
-  })
-}
-```
-
-The above is syntactic sugar for:
-
-```js
-const styles = {
-  target: ({ element }) => ({
-    ...(element === element.parentNode.firstChild && {
-      // some styles
-    }),
-    ...(element === element.parentNode.lastChild && {
       // some styles
     })
   })
