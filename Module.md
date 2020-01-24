@@ -72,22 +72,22 @@
     <tr>
       <td><code>[generateClasses=true]</code></td>
       <td><code>Boolean</code></td>
-      <td>If you wish for Lucid to not output any CSS class names to the DOM, disable this option (<a href="#todo">can be set globally</a>)</td>
+      <td>If you wish for Lucid to not output any CSS class names to the DOM, disable this option (<a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#generate-css-classes">can be set globally</a>)</td>
     </tr>
     <tr>
       <td><code>[singleClass=false]</code></td>
       <td><code>Boolean</code></td>
-      <td>If you wish for Lucid to generate separate classes for each <a href="#todo">modifier</a>, enable this option (<a href="#todo">can be set globally</a>)</td>
+      <td>If you wish for Lucid to generate separate classes for each <a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#modifiers">modifier</a>, enable this option (<a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#single-class">can be set globally</a>)</td>
     </tr>
     <tr>
       <td><code>[componentGlue='__']</code></td>
       <td><code>String</code></td>
-      <td>The glue to connect component names to other components/the parent module in the generated CSS class names (<a href="#todo">can be set globally</a>)</td>
+      <td>The glue to connect component names to other components/the parent module in the generated CSS class names (<a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#customize-naming-convention">can be set globally</a>)</td>
     </tr>
     <tr>
       <td><code>[modifierGlue='--']</code></td>
       <td><code>String</code></td>
-      <td>The glue to connect <a href="#todo">modifiers</a> to modules/components in the generated CSS class names (<a href="#todo">can be set globally</a>)</td>
+      <td>The glue to connect <a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#modifiers">modifiers</a> to modules/components in the generated CSS class names (<a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#customize-naming-convention">can be set globally</a>)</td>
     </tr>
   </tbody>
 </table>
