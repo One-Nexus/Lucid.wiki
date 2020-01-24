@@ -161,7 +161,7 @@ const MyModule = (props) => (
 );
 ```
 
-> Note that using a render function with `<Module>` also exposes the module's  [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx) and [`theme` object](#TODO)
+> Note that using a render function with `<Module>` also exposes the module's  [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx) and [`theme` object](https://github.com/One-Nexus/Lucid/wiki/Themes#accessing-theme-from-within-jsx)
 
 ### Using [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions)
 

@@ -60,7 +60,7 @@ const myModule = (props) => (
 );
 ```
 
-> Note that using a render function with `<Module>` also exposes the module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`theme` object](#TODO)
+> Note that using a render function with `<Module>` also exposes the module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`theme` object](https://github.com/One-Nexus/Lucid/wiki/Themes#accessing-theme-from-within-jsx)
 
 ### Retreiving Cosmetic Styles From Config
 

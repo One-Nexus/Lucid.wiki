@@ -15,17 +15,17 @@
       <td>The name of the module to be used when rendering to the DOM (if not passed a unique name in the format <code>module-1</code> will be used)</td>
     </tr>
     <tr>
-      <td><a href="#todo"><code>[styles]</code></a></td>
+      <td><a href="https://github.com/One-Nexus/Lucid/wiki/Styles"><code>[styles]</code></a></td>
       <td><code>(Object|Function|Array)</code></td>
       <td>Your module's styles</td>
     </tr>
     <tr>
-      <td><a href="#todo"><code>[config]</code></a></td>
+      <td><a href="https://github.com/One-Nexus/Lucid/wiki/Config"><code>[config]</code></a></td>
       <td><code>(Object|Function)</code></td>
       <td>Your module's configuration</td>
     </tr>
     <tr>
-      <td><a href="#todo"><code>[theme]</code></a></td>
+      <td><a href="https://github.com/One-Nexus/Lucid/wiki/Themes"><code>[theme]</code></a></td>
       <td><code>(Object|Function)</code></td>
       <td>Your project's/UI's theme</td>
     </tr>

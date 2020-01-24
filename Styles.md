@@ -370,6 +370,7 @@ const styles = {
 Lucid provides several APIs to simulate pseudo states/selectors.
 
 * [Hover](#hover)
+* [Focus](#focus)
 * [First/Last Child](#firstlast-child)
 * [Before/After](#beforeafter)
 
@@ -466,6 +467,26 @@ const styles = {
     }
   }
 }
+```
+
+### Focus
+
+Focus styles can be applied using either the `:focus` keyword as a key, or by accessing the `isFocused` property of `state`:
+
+```js
+const styles = ({ state }) => ({
+  color: state.isFocused ? 'red' : 'blue',
+
+  ...(state.isFocused && {
+    // ...some styles
+  }),
+
+  myComponent: {
+    ':focus': {
+      // ...some styles
+    }
+  }
+});
 ```
 
 ### First/Last Child

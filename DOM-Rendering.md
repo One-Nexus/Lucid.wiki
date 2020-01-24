@@ -2,12 +2,6 @@
 * [Supplying Own React Component](#supplying-own-react-component)
 * [DOM Output](#dom-output)
 
-## Overview
-
-As Lucid basically has first-class control over rendering to the DOM, it's good to understand how it behaves by default and how it can be customized.
-
-TODO
-
 ## Changing Rendered HTML Tag
 
 By default, `<Module>` and `<Component>` will render a `<div>` tag to the DOM. You can specify a different HTML tag to use by passing the tag name to a `tag` prop:
@@ -95,7 +89,7 @@ Whilst this isn't the best DX (you'd ideally be able to pass attribute directly)
 
 ### Generate CSS Classes
 
-Lucid by default doesn't output any class names to the DOM, but it can be told to do so. By default, when Lucid is told to generate class names it will use the BEM naming convention; the convention used can be loosley configured.
+By default, when Lucid is told to generate class names (enabled by default) it will use the BEM naming convention; the convention used can be loosley configured.
 
 > Pass the `generateClasses` property to your [module's configuration](#config)
 
@@ -119,6 +113,8 @@ const MyModule = () => (
   <div class="my-module__my-component">My Component</div>
 </div>
 ```
+
+> This option can be set globally by adding it to your [theme](https://github.com/One-Nexus/Lucid/wiki/Themes)
 
 #### Modifiers
 
@@ -168,6 +164,8 @@ const config = {
 </div>
 ```
 
+> This option can be set globally by adding it to your [theme](https://github.com/One-Nexus/Lucid/wiki/Themes)
+
 #### Customize Naming Convention
 
 You can customize both the component glue (default: `__`) and modifer glue (default: `--`):
@@ -195,6 +193,8 @@ const MyModule = () => (
   <div class="my-module_my-component foo bar">My Component</div>
 </div>
 ```
+
+> These options can be set globally by adding them to your [theme](https://github.com/One-Nexus/Lucid/wiki/Themes)
 
 ### Generate Data-Attributes
 
@@ -226,11 +226,13 @@ const MyModule = () => (
 </div>
 ```
 
-To disable this feature, pass a `disableDataAttributes` property to your [module's configuration](#config):
+To disable this feature, pass a `generateDataAttributes` property to your [module's configuration](#config) and set it to `false`:
 
 ```js
 const config = {
-  disableDataAttributes: true,
+  generateDataAttributes: false,
   ...
 }
 ```
+
+> This option can be set globally by adding it to your [theme](https://github.com/One-Nexus/Lucid/wiki/Themes)
