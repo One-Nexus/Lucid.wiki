@@ -138,7 +138,7 @@ Combined with the [dynamic cosmetic properties](https://github.com/One-Nexus/Luc
 
 ### Accessing Theme From Within JSX
 
-You can access the theme within your Module's JSX by using a render function:
+You can access the theme within your Module's JSX by using a [render function]([render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function)):
 
 ```jsx
 const MyModule = (props) => (
@@ -152,4 +152,4 @@ const MyModule = (props) => (
 );
 ```
 
-> Note that using a render function with `<Module>` also exposes the module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx)
+> Note that using a [render function]([render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function)) with `<Module>` also exposes the module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx)
