@@ -32,10 +32,19 @@ const styles = ({ context, state }) => ({
 ###### Styles as a Function (Complete)
 
 ```js
-const styles = ({ context, state, theme, config, element }) => ({
+const styles = ({ context, state, theme, config, utils, element }) => ({
   ...
 });
 ```
+
+###### Learn More About Available Parameters
+
+* [Context](https://github.com/One-Nexus/Lucid/wiki/Context)
+* [State](https://github.com/One-Nexus/Lucid/wiki/State)
+* [Theme](https://github.com/One-Nexus/Lucid/wiki/Themes)
+* [Config](https://github.com/One-Nexus/Lucid/wiki/Config)
+* [Utils](https://github.com/One-Nexus/Lucid/wiki/Utils)
+* [Element](#pass-styles-to-reference-dom-node)
 
 ## Passing Styles
 

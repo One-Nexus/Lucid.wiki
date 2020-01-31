@@ -91,3 +91,24 @@
     </tr>
   </tbody>
 </table>
+
+## Render Function
+
+By supplying a function to render within `<Module>`, you can access the following properties from within your module's JSX: 
+
+* [Theme](https://github.com/One-Nexus/Lucid/wiki/Themes)
+* [Config](https://github.com/One-Nexus/Lucid/wiki/Config)
+* [Context](https://github.com/One-Nexus/Lucid/wiki/Context)
+* [Utils](https://github.com/One-Nexus/Lucid/wiki/Utils)
+
+```jsx
+const MyModule = (props) => (
+  <Module styles={styles} {...props}>
+    {({ theme, config, context, utils }) => {
+      ...
+
+      return props.children;
+    }}
+  </Module>
+);
+```
