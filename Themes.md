@@ -71,6 +71,49 @@ const App = () => (
 
 Now any Modules within the Provider will have the `theme` exposed to their styles.
 
+##### `useTheme()` Hook
+
+When using the `Provider` Component to provide a theme, you can access the theme using the `useTheme()` Hook:
+
+```jsx
+import { useTheme } from '@onenexus/lucid';
+
+const MyModule = (props) => {
+  const theme = useTheme();
+
+  // some logic with `theme`
+
+  return (
+    <Module {...props}>
+      ...
+    </Module>
+  )
+}
+```
+
+###### Evaluating Module Config
+
+In cases where your module has configuration that exists as a function, you can now evaluate the configuration:
+
+```jsx
+import { useTheme } from '@onenexus/lucid';
+
+import config from './config';
+
+const MyModule = (props) => {
+  const theme = useTheme();
+  const evaluatedConfig = config(theme);
+
+  // some logic with `evaluatedConfig`
+
+  return (
+    <Module {...props}>
+      ...
+    </Module>
+  )
+}
+```
+
 #### Using Window
 
 By assigning your theme to `window.theme`, it will be picked up automatically by Lucid:
@@ -138,6 +181,8 @@ Combined with the [dynamic cosmetic properties](https://github.com/One-Nexus/Luc
 
 ### Accessing Theme From Within JSX
 
+##### Using Render Function
+
 You can access the theme within your Module's JSX by using a [render function]([render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function)):
 
 ```jsx
@@ -153,3 +198,5 @@ const MyModule = (props) => (
 ```
 
 > Note that using a [render function]([render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function)) with `<Module>` also exposes the module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx)
+
+##### [Using `useTheme()` Hook](#TODO)
