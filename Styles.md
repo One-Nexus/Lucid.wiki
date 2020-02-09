@@ -60,7 +60,7 @@ const styles = {
 
 ### Passing Styles To Child Components
 
-As all components should have a `name` prop, you can map styles to components using the value of the `name` prop as a key. As with the main `styles` object/function, styles for components can also exist as either an object or a function, depending on whether or not you need supply styles based off any state/props or context.
+As all Components should have a `name` prop, you can map styles to Components using the value of the `name` prop as a key. As with the main `styles` object/function, styles for Components can also exist as either an object or a function, depending on whether or not you need supply styles based off any state/props or context.
 
 ```jsx
 const styles = {
@@ -77,9 +77,9 @@ const styles = {
 
 #### Nesting/Cascading Component Styles
 
-Whilst when using Lucid it's recommend to use [`context`](https://github.com/One-Nexus/Lucid/wiki/Context) to determine parent context, you can also nest component styles within parent components to simulate *cascading* (similar to how context is determined in CSS).  
+Whilst when using Lucid it's recommend to use [`context`](https://github.com/One-Nexus/Lucid/wiki/Context) to determine parent context, you can also nest Component styles within parent Components to simulate *cascading* (similar to how context is determined in CSS).  
 
-In the following example, the styles for `anotherComponent` will only be applied when the component is a child of `myComponent`:
+In the following example, the styles for `anotherComponent` will only be applied when the Component is a child of `myComponent`:
 
 ```jsx
 const styles = {
@@ -405,7 +405,7 @@ const styles = ({ state }) => ({
 
 #### Apply Styles Based on Parent Hover
 
-In the below example we will apply styles to the `target` component when the `wrapper` component is hovered.
+In the below example we will apply styles to the `target` Component when the `wrapper` Component is hovered.
 
 ```jsx
 <Module styles={styles}>
@@ -517,7 +517,7 @@ const styles = {
 
 ### Before/After
 
-You can simulate the before/after pseudo elements by passing the `:before` and `:after` keywords. Note that this will create an actual DOM node, unlike the real thing. Before using this feature, consider simply adding a new compoent to your module.
+You can simulate the before/after pseudo elements by passing the `:before` and `:after` keywords. Note that this will create an actual DOM node, unlike the real thing. Before using this feature, consider simply adding a new compoent to your Module.
 
 > Note that you do __not__ need to pass a `content` property for this to work, unlike the real thing
 

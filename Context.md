@@ -1,4 +1,4 @@
-The `context` parameter is used to provide both `state` and `props` from parent components/modules. All parent state and props will be merged into this object at the top level, with the closest parent component taking precedence. You can access state and props of specific parents via `context.NAME`, where `NAME` is the value of the `name` prop of the desired component.
+The `context` parameter is used to provide both `state` and `props` from parent Components/Modules. All parent state and props will be merged into this object at the top level, with the closest parent Component taking precedence. You can access state and props of specific parents via `context.NAME`, where `NAME` is the value of the `name` prop of the desired Component.
 
 ### Accessing Parent Props
 
@@ -80,7 +80,7 @@ This concept is very similar to using the ampersand (&) in Sass, the difference 
 
 ### Accessing Parent State
 
-To access a parent's state, you should pass the state as a prop to the component and access it through `context`:
+To access a parent's state, you should pass the state as a prop to the Component and access it through `context`:
 
 ```jsx
 const styles = {
@@ -116,7 +116,7 @@ const MyModule = (props) => {
 
 ### Accessing Context Object Within a Module's JSX
 
-Rather than passing props down to your module ([prop-drilling](https://kentcdodds.com/blog/prop-drilling)) you can access all information about all parent modules/componets via the `context` object. To access this object within your module's JSX, pass a function as the content when using [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module), as seen in the following example: 
+Rather than passing props down to your Module ([prop-drilling](https://kentcdodds.com/blog/prop-drilling)) you can access all information about all parent Modules/Componets via the `context` object. To access this object within your Module's JSX, pass a function as the content when using [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module), as seen in the following example: 
 
 ###### Sample Context
 
@@ -161,13 +161,13 @@ const MyModule = (props) => (
 );
 ```
 
-> Note that using a [render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function) with `<Module>` also exposes the module's  [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx) and [`theme` object](https://github.com/One-Nexus/Lucid/wiki/Themes#accessing-theme-from-within-jsx)
+> Note that using a [render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function) with `<Module>` also exposes the Module's  [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx) and [`theme` object](https://github.com/One-Nexus/Lucid/wiki/Themes#accessing-theme-from-within-jsx)
 
 ### Using [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions)
 
 You can avoid using functions to access context by using keywords in your styles object that correspond to [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions). The above initial example can be re-written as:
 
-> Prepend the component's name with `in-`
+> Prepend the Component's name with `in-`
 
 ```jsx
 const styles = {
@@ -195,7 +195,7 @@ This is useful for [configuration](https://github.com/One-Nexus/Lucid/wiki/Confi
 
 #### Accessing Parent's State
 
-You can access the state/prop of the parent element by using the [`{COMPONENT}-is-{MODIFIER}` CQ Expression](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions) (you can also target modules and pseudo-states):
+You can access the state/prop of the parent element by using the [`{COMPONENT}-is-{MODIFIER}` CQ Expression](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions) (you can also target Modules and pseudo-states):
 
 ```jsx
 const styles = {
@@ -238,7 +238,7 @@ const styles = {
 
 You can use this concept to an infinite depth, utilising other concepts such as [`:hover`](https://github.com/One-Nexus/Lucid/wiki/Styles#hover), to chain multiple contexts:
 
-> This example is part of a hypothetical accordion that would mask text content until its parent `content` component is hovered (there would be better ways to do this, but its just for demo purposes)
+> This example is part of a hypothetical accordion that would mask text content until its parent `content` Component is hovered (there would be better ways to do this, but its just for demo purposes)
 
 ```jsx
 const styles = {

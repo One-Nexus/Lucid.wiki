@@ -13,7 +13,7 @@ By default, `<Module>` and `<Component>` will render a `<div>` tag to the DOM. Y
 </Module>
 ```
 
-A component with no `name` prop will use the value of an existing `tag` prop instead:
+A Component with no `name` prop will use the value of an existing `tag` prop instead:
 
 ```jsx
 <Module styles={styles} tag='form'>
@@ -25,7 +25,7 @@ A component with no `name` prop will use the value of an existing `tag` prop ins
 </Module>
 ```
 
-This effectively lets you style tags (scoped to the module) the same way you can style components:
+This effectively lets you style tags (scoped to the Module) the same way you can style Components:
 
 ```jsx
 const styles = {
@@ -48,7 +48,7 @@ const styles = {
 
 ## Supplying Own React Component
 
-You can supply a React component to render instead a div/HTML tag, as long as the component you supply ultimatly renders *something* to the DOM (whatever Component you supply here must have a [`current` property on its `ref`](https://reactjs.org/docs/refs-and-the-dom.html#accessing-refs) that has a DOM node as its value):
+You can supply a React Component to render instead a div/HTML tag, as long as the Component you supply ultimatly renders *something* to the DOM (whatever Component you supply here must have a [`current` property on its `ref`](https://reactjs.org/docs/refs-and-the-dom.html#accessing-refs) that has a DOM node as its value):
 
 ```jsx
 <Module styles={styles} component={MyReactComponent}>
@@ -56,7 +56,7 @@ You can supply a React component to render instead a div/HTML tag, as long as th
 </Module>
 ```
 
-If you need to supply some props to this component, you can pass the value as an array; the first item being your component, and the second item being your props (as an object):
+If you need to supply some props to this Component, you can pass the value as an array; the first item being your Component, and the second item being your props (as an object):
 
 
 ```jsx
@@ -65,7 +65,7 @@ If you need to supply some props to this component, you can pass the value as an
 </Module>
 ```
 
-This is useful for wrapping UI modules you may take from third parties (e.g. [react-table](https://www.npmjs.com/package/react-table)).
+This is useful for wrapping UI Modules you may take from third parties (e.g. [react-table](https://www.npmjs.com/package/react-table)).
 
 ## DOM Output
 
@@ -168,7 +168,7 @@ const config = {
 
 #### Customize Naming Convention
 
-You can customize both the component glue (default: `__`) and modifer glue (default: `--`):
+You can customize both the Component glue (default: `__`) and modifer glue (default: `--`):
 
 ```jsx
 const config = {

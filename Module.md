@@ -42,17 +42,17 @@ export default Header;
     <tr>
       <td><code>[name]</code></td>
       <td><code>String</code></td>
-      <td>The name of the module to be used when rendering to the DOM (if not passed a unique name in the format <code>module-1</code> will be used)</td>
+      <td>The name of the Module to be used when rendering to the DOM (if not passed a unique name in the format <code>module-1</code> will be used)</td>
     </tr>
     <tr>
       <td><a href="https://github.com/One-Nexus/Lucid/wiki/Styles"><code>[styles]</code></a></td>
       <td><code>(Object|Function|Array)</code></td>
-      <td>Your module's styles</td>
+      <td>Your Module's styles</td>
     </tr>
     <tr>
       <td><a href="https://github.com/One-Nexus/Lucid/wiki/Config"><code>[config]</code></a></td>
       <td><code>(Object|Function)</code></td>
-      <td>Your module's configuration</td>
+      <td>Your Module's configuration</td>
     </tr>
     <tr>
       <td><a href="https://github.com/One-Nexus/Lucid/wiki/Themes"><code>[theme]</code></a></td>
@@ -67,12 +67,12 @@ export default Header;
     <tr>
       <td><a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#changing-rendered-html-tag"><code>[tag='div']</code></a></td>
       <td><code>(String|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>)</code></td>
-      <td>HTML tag or React Component to use when rendering the module</td>
+      <td>HTML tag or React Component to use when rendering the Module</td>
     </tr>
     <tr>
       <td><a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#supplying-own-react-component"><code>[component]</code></a></td>
       <td><code><a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a></code></td>
-      <td>You can supply a React component to render instead a div/HTML tag</td>
+      <td>You can supply a React Component to render instead a div/HTML tag</td>
     </tr>
     <tr>
       <td><code>[id]</code></td>
@@ -82,7 +82,7 @@ export default Header;
     <tr>
       <td><code>[className]</code></td>
       <td><code>String</code></td>
-      <td>CSS classes to add to the rendered component</td>
+      <td>CSS classes to add to the rendered Component</td>
     </tr>
     <tr>
       <td><code>[href]</code></td>
@@ -117,12 +117,12 @@ export default Header;
     <tr>
       <td><code>[componentGlue='__']</code></td>
       <td><code>String</code></td>
-      <td>The glue to connect component names to other components/the parent module in the generated CSS class names (<a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#customize-naming-convention">can be set globally</a>)</td>
+      <td>The glue to connect Component names to other Components/the parent Module in the generated CSS class names (<a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#customize-naming-convention">can be set globally</a>)</td>
     </tr>
     <tr>
       <td><code>[modifierGlue='--']</code></td>
       <td><code>String</code></td>
-      <td>The glue to connect <a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#modifiers">modifiers</a> to modules/components in the generated CSS class names (<a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#customize-naming-convention">can be set globally</a>)</td>
+      <td>The glue to connect <a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#modifiers">modifiers</a> to Modules/components in the generated CSS class names (<a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#customize-naming-convention">can be set globally</a>)</td>
     </tr>
   </tbody>
 </table>
@@ -142,7 +142,7 @@ export default Button;
 
 ## Render Function
 
-By supplying a function to render within `<Module>`, you can access the following properties from within your module's JSX: 
+By supplying a function to render within `<Module>`, you can access the following properties from within your Module's JSX: 
 
 * [Theme](https://github.com/One-Nexus/Lucid/wiki/Themes)
 * [Config](https://github.com/One-Nexus/Lucid/wiki/Config)

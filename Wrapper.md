@@ -1,4 +1,4 @@
-Sometimes, you may find yourself requiring a wrapper (or [a way to group](https://github.com/One-Nexus/Lucid/wiki/Group)) certain modules. Lucid provides a `<Wrapper>` component to be used in such scenarios. Consider a wrapped `<Header>` module:
+Sometimes, you may find yourself requiring a wrapper (or [a way to group](https://github.com/One-Nexus/Lucid/wiki/Group)) certain Modules. Lucid provides a `<Wrapper>` Component to be used in such scenarios. Consider a wrapped `<Header>` Module:
 
 ```jsx
 <Wrapper>
@@ -6,7 +6,7 @@ Sometimes, you may find yourself requiring a wrapper (or [a way to group](https:
 </Wrapper>
 ```
 
-Styles can be provided to the `Wrapper` component from a child module, so long as there is just a single child:
+Styles can be provided to the `Wrapper` Component from a child Module, so long as there is just a single child:
 
 ```jsx
 const styles = {
@@ -27,9 +27,9 @@ const Header = (props) => (
 export default Header;
 ```
 
-> If you find yourself doing this, consider refactoring your header to include a wrapper component
+> If you find yourself doing this, consider refactoring your header to include a wrapper Component
 
-You can utilise the usual features of Lucid on the Wrapper component:
+You can utilise the usual features of Lucid on the Wrapper Component:
 
 ```jsx
 <Wrapper flush>

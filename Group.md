@@ -1,4 +1,4 @@
-Often, you may find yourself grouping (or [wrapping](https://github.com/One-Nexus/Lucid/wiki/Wrapper)) certain modules. Lucid provides a `<Group>` component to be used in such scenarios. Consider several grouped `<Button>` modules:
+Often, you may find yourself grouping (or [wrapping](https://github.com/One-Nexus/Lucid/wiki/Wrapper)) certain Modules. Lucid provides a `<Group>` Component to be used in such scenarios. Consider several grouped `<Button>` Modules:
 
 ```jsx
 <Group>
@@ -8,7 +8,7 @@ Often, you may find yourself grouping (or [wrapping](https://github.com/One-Nexu
 </Group>
 ```
 
-Styles can be provided to the `Wrapper` component from child modules, so long as all children are the same module:
+Styles can be provided to the `Wrapper` Component from child Modules, so long as all children are the same Module:
 
 ```jsx
 const styles = {
@@ -29,7 +29,7 @@ const Button = (props) => (
 export default Button;
 ```
 
-You can utilise the usual features of Lucid on the Group component:
+You can utilise the usual features of Lucid on the Group Component:
 
 ```jsx
 <Group large>

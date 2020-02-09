@@ -55,7 +55,7 @@ export default MyModule;
 
 #### Using Theme Provider Component
 
-You can wrap your modules within a `<Provider>` component, passing your theme to the `theme` prop:
+You can wrap your Modules within a `<Provider>` Component, passing your theme to the `theme` prop:
 
 ```jsx
 import { Provider } from '@onenexus/lucid';
@@ -93,7 +93,7 @@ const MyModule = (props) => {
 
 ###### Evaluating Module Config
 
-You can now evaluate the [Module's configuration](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx) using the [`useConfig` Hook](#todo) so you can also access the Module's configuration from within the Module's JSX:
+You can now evaluate the [Module's configuration](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx) using the [`useConfig` Hook](https://github.com/One-Nexus/Lucid/wiki/Config#using-hooks-config-access) so you can also access the Module's configuration from within the Module's JSX:
 
 ```jsx
 import { Module, useTheme, useConfig } from '@onenexus/lucid';
@@ -131,7 +131,7 @@ const App = () => (
 
 ### Configure Modules Via Theme
 
-If your modules have their own configuration, you can set this at the theme level (any [theme level](#passing-themes)) by passing your configuration under the `modules` key:
+If your Modules have their own configuration, you can set this at the theme level (any [theme level](#passing-themes)) by passing your configuration under the `modules` key:
 
 > You must pass a `name` prop when using `<Module>` to utilise this feature
 
@@ -170,14 +170,14 @@ const styles = ({ config }) => ({
 const MyModule = () => (
   <Module name='my-module' styles={styles} config={config} theme={theme}>
     <Component name='my-component'>
-      This component will be 'Comic Sans MS'
+      This Component will be 'Comic Sans MS'
     </Component>
     ...
   </Module>
 );
 ```
 
-Combined with the [dynamic cosmetic properties](https://github.com/One-Nexus/Lucid/wiki/Config#retreiving-cosmetic-styles-from-config) feature, this allows you to create distinctly different versions of the same module without changing the source code.
+Combined with the [dynamic cosmetic properties](https://github.com/One-Nexus/Lucid/wiki/Config#retreiving-cosmetic-styles-from-config) feature, this allows you to create distinctly different versions of the same Module without changing the source code.
 
 ### Accessing Theme From Within JSX
 
@@ -197,6 +197,6 @@ const MyModule = (props) => (
 );
 ```
 
-> Note that using a [render function]([render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function)) with `<Module>` also exposes the module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx)
+> Note that using a [render function]([render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function)) with `<Module>` also exposes the Module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx)
 
 ##### [Using `useTheme()` Hook](#usetheme-hook)

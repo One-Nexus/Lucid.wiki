@@ -1,8 +1,8 @@
 > SubComponents are an extension of [Components](https://github.com/One-Nexus/Lucid/wiki/Component)
 
-SubComponents differ from Components in the way they are treated. Normally when you nest a component inside another component, it will still be treated as a component of the parent module. If you want the nested component to be treated as a component of the parent component, you should us `<SubComponent>`.
+SubComponents differ from Components in the way they are treated. Normally when you nest a Component inside another Component, it will still be treated as a Component of the parent Module. If you want the nested Component to be treated as a Component of the parent Component, you should us `<SubComponent>`.
 
-This is typically not recommended; if you find yourself using `<SubComponent>` often, consider whether your modules are granular enough. This is really only needed if you re-use component names within a module (wich should be avoided where possible).
+This is typically not recommended; if you find yourself using `<SubComponent>` often, consider whether your Modules are granular enough. This is really only needed if you re-use Component names within a Module (wich should be avoided where possible).
 
 It should be noted that:
 
@@ -26,7 +26,7 @@ Is equivalent to:
 
 ## Passing Styles To Sub-Components
 
-Passing sub-component styles is similar to passing component styles - they should be contained within an object whose key is named after the sub-component's [`name` prop](https://github.com/One-Nexus/Lucid/wiki/Component#props), and the object should exist within the main component's object.
+Passing sub-component styles is similar to passing Component styles - they should be contained within an object whose key is named after the sub-component's [`name` prop](https://github.com/One-Nexus/Lucid/wiki/Component#props), and the object should exist within the main Component's object.
 
 > The `name` prop for the main `<Module>` element is optional ([learn more](https://github.com/One-Nexus/Lucid/wiki/Module#props))
 

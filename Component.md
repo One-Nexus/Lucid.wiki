@@ -2,7 +2,7 @@
 
 > Components are an extension of [Modules](https://github.com/One-Nexus/Lucid/wiki/Module)
 
-A component forms up with other components (typically) to form a [Module](https://github.com/One-Nexus/Lucid/wiki/Module).
+A Component forms up with other Components (typically) to form a [Module](https://github.com/One-Nexus/Lucid/wiki/Module).
 
 ###### Quick Look
 
@@ -40,12 +40,12 @@ export default (props) => (
     <tr>
       <td><code>name</code></td>
       <td><code>String</code></td>
-      <td>The name of the component - this is required to map styles from the context</td>
+      <td>The name of the Component - this is required to map styles from the context</td>
     </tr>
     <tr>
       <td><code><a href="#propsmodule">[module]</code></a></td>
       <td><code>String</code></td>
-      <td>The name of the module to use when rendering the component</td>
+      <td>The name of the Module to use when rendering the Component</td>
     </tr>
     <tr>
       <td><code><a href="#propssubcomponent">[subComponent]</code></a></td>
@@ -57,10 +57,10 @@ export default (props) => (
 
 ### `Props.module`
 
-If this value is not passed, the module name will be retrieved from the parent `<Module>`'s context (if it exists). This allows you to either overwrite the context's module name, or use the `<Component>` component without a parent `<Module>`.
+If this value is not passed, the Module name will be retrieved from the parent `<Module>`'s context (if it exists). This allows you to either overwrite the context's Module name, or use the `<Component>` Component without a parent `<Module>`.
 
 ```jsx
-// this won't work as there is no known module name
+// this won't work as there is no known Module name
 <Component name='foo'>Foo</Component>
 ```
 

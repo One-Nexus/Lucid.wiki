@@ -2,12 +2,12 @@
 
 The `styled` helper function can be used to improve the readability of your JSX, and offers a syntax that is somewhat similar to Styled-Components.
 
-* Define your components upfront as functions that accept a `props` argument
+* Define your Components upfront as functions that accept a `props` argument
 * Return a `styled` call
-  * passing the name of your component (the same name used in your styles)
+  * passing the name of your Component (the same name used in your styles)
   * as well as the props argument
   * and an optional HTML tag to render (defaults to `div`)
-* Use your new components in your JSX
+* Use your new Components in your JSX
 * [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) is required as normal to act as the provider
 
 ```jsx

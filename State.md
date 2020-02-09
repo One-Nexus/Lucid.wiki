@@ -1,4 +1,4 @@
-The `state` parameter is used to provide both the `state` and `props` of the desired element. To access an component's state, you should pass the state as a prop to the component.
+The `state` parameter is used to provide both the `state` and `props` of the desired element. To access an Component's state, you should pass the state as a prop to the Component.
 
 ```jsx
 const styles = {
@@ -99,7 +99,7 @@ This is useful for [configuration](https://github.com/One-Nexus/Lucid/wiki/Confi
 
 #### Accessing Parent's State
 
-You can access the state/props of the parent element from a component by using `$-is-`:
+You can access the state/props of the parent element from a Component by using `$-is-`:
 
 ```jsx
 const styles = {
