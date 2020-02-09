@@ -29,6 +29,18 @@ const MyModule = () => (
 );
 ```
 
+### Exposing the Theme to Module's Config
+
+If your project uses [themes](https://github.com/One-Nexus/Lucid/wiki/Themes), you can expose the theme to your Module's configuration by exporting a function that accepts a `theme` parameter:
+
+###### config.js
+
+```js
+export default (theme) => ({
+  someProperty: theme.someThemeProperty
+});
+```
+
 ### Accessing Evaluated Config Within a Module's JSX
 
 When using [`themes`](https://github.com/One-Nexus/Lucid/wiki/Themes), you can provide additional (or custom) configuration to your Modules at run-time. Your Module's configuration can also exist as a function instead of an object. This means that the final evaluated config for a given Module (the config exposed to your styles) is likely to be different from the config reference you import and pass to the `config` prop (but doesn't have to be).
