@@ -1,4 +1,4 @@
-Lucid provides an API for easily providing configuration to your module's styles (which is useful if your styles and config exist in separate files, or if you use [themes](https://github.com/One-Nexus/Lucid/wiki/Themes)):
+Lucid provides an API for easily providing configuration to your Module's styles (which is useful if your styles and config exist in separate files, or if you use [themes](https://github.com/One-Nexus/Lucid/wiki/Themes)):
 
 ###### config.js
 
@@ -31,40 +31,72 @@ const MyModule = () => (
 
 ### Accessing Evaluated Config Within a Module's JSX
 
-When using [`themes`](https://github.com/One-Nexus/Lucid/wiki/Themes), you can provide additional (or custom) configuration to your modules at run-time. Your module's configuration can also exist as a function instead of an object. This means that the final evaluated config for a given module (the config exposed to your styles) is likely to be different from the config reference you import and pass to the `config` prop (but doesn't have to be).
+When using [`themes`](https://github.com/One-Nexus/Lucid/wiki/Themes), you can provide additional (or custom) configuration to your Modules at run-time. Your Module's configuration can also exist as a function instead of an object. This means that the final evaluated config for a given Module (the config exposed to your styles) is likely to be different from the config reference you import and pass to the `config` prop (but doesn't have to be).
 
-In some cases, you may wish to access your module's final evaluated configuration within the module's JSX in addition to accessing it within the module's styles. This is possible using a [render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function) when using [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module):
+In some cases, you may wish to access your Module's final evaluated configuration within the Module's JSX in addition to accessing it within the Module's styles.
 
-###### Normal (No Config Access)
+#### Normal (No Config Access)
 
 ```jsx
+import { Module } from '@onenexus/lucid';
+
+import styles from './styles';
+import config from './config';
+
 const myModule = (props) => (
   <Module styles={styles} config={config} {...props}>
-    {myContent}
+    {props.children}
   </Module>
 );
 ```
 
-###### Render Function (Config Access)
+#### Using Render Function (Config Access)
 
 ```jsx
+import { Module } from '@onenexus/lucid';
+
+import styles from './styles';
+import config from './config';
+
 const myModule = (props) => (
   <Module styles={styles} config={config} {...props}>
     {({ config }) => {
 
       // some logic using `config`...
 
-      return myContent;
+      return props.childre;
     }}
   </Module>
 );
 ```
 
-> Note that using a [render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function) with `<Module>` also exposes the module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`theme` object](https://github.com/One-Nexus/Lucid/wiki/Themes#accessing-theme-from-within-jsx)
+> Note that using a [render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function) with `<Module>` also exposes the Module's  [`context` object](https://github.com/One-Nexus/Lucid/wiki/Context#accessing-context-object-within-a-modules-jsx) and [`theme` object](https://github.com/One-Nexus/Lucid/wiki/Themes#accessing-theme-from-within-jsx)
+
+#### Using Hooks (Config Access)
+
+```jsx
+import { Module, useConfig, useTheme } from '@onenexus/lucid';
+
+import styles from './styles';
+import config from './config';
+
+const myModule = (props) => {
+  const theme = useTheme();
+  const evaluatedConfig = useConfig(config, theme);
+
+  // some logic using `evaluatedConfig`...
+
+  return (
+    <Module styles={styles} config={config} {...props}>
+      {props.childre}
+    </Module>
+  );
+}
+```
 
 ### Retreiving Cosmetic Styles From Config
 
-As configuration can often map directly to CSS properties (e.g `color`, `fontSize`, `fontFamily` etc...), it's possible for you to pass your module's configuration object (if it has one) to a [styles array](https://github.com/One-Nexus/Lucid/wiki/Styles#pass-array-of-styles):
+As configuration can often map directly to CSS properties (e.g `color`, `fontSize`, `fontFamily` etc...), it's possible for you to pass your Module's configuration object (if it has one) to a [styles array](https://github.com/One-Nexus/Lucid/wiki/Styles#pass-array-of-styles):
 
 > [Learn more about this convention](https://levelup.gitconnected.com/css-at-scale-cosmetic-vs-layout-properties-a1c8acc875d7)
 

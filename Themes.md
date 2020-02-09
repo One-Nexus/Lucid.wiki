@@ -76,7 +76,7 @@ Now any Modules within the Provider will have the `theme` exposed to their style
 When using the `Provider` Component to provide a theme, you can access the theme using the `useTheme()` Hook:
 
 ```jsx
-import { useTheme } from '@onenexus/lucid';
+import { Module, useTheme } from '@onenexus/lucid';
 
 const MyModule = (props) => {
   const theme = useTheme();
@@ -93,16 +93,16 @@ const MyModule = (props) => {
 
 ###### Evaluating Module Config
 
-In cases where your module has configuration that exists as a function, you can now evaluate the configuration:
+You can now evaluate the [Module's configuration](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx) using the [`useConfig` Hook](#todo) so you can also access the Module's configuration from within the Module's JSX:
 
 ```jsx
-import { useTheme } from '@onenexus/lucid';
+import { Module, useTheme, useConfig } from '@onenexus/lucid';
 
 import config from './config';
 
 const MyModule = (props) => {
   const theme = useTheme();
-  const evaluatedConfig = config(theme);
+  const evaluatedConfig = useConfig(config, theme);
 
   // some logic with `evaluatedConfig`
 

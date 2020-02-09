@@ -1,3 +1,33 @@
+## Overview
+
+A Module is a [React Function Component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) that returns a `<Module>` instance.
+
+###### Quick Look
+
+```jsx
+import React from 'react';
+import { Module } from '@onenexus/lucid';
+
+const Button = (props) => <Module name='button' {...props}>{props.children}</Module>
+
+export default Button;
+```
+
+```jsx
+import React from 'react';
+import { Module } from '@onenexus/lucid';
+import { Logo, Navigation } from 'modules';
+
+const Header = (props) => (
+  <Module name='header' {...props}>
+    <Logo />
+    <Navigation />
+  </Module>
+);
+
+export default Header;
+```
+
 ## Props
 
 <table class="table">
@@ -28,6 +58,11 @@
       <td><a href="https://github.com/One-Nexus/Lucid/wiki/Themes"><code>[theme]</code></a></td>
       <td><code>(Object|Function)</code></td>
       <td>Your project's/UI's theme</td>
+    </tr>
+    <tr>
+      <td><a href="#using-content-prop"><code>[content]</code></a></td>
+      <td><code><a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a></code></td>
+      <td>The content to render within the Module (instead of passing a child/children elements)</td>
     </tr>
     <tr>
       <td><a href="https://github.com/One-Nexus/Lucid/wiki/DOM-Rendering#changing-rendered-html-tag"><code>[tag='div']</code></a></td>
@@ -91,6 +126,19 @@
     </tr>
   </tbody>
 </table>
+
+### Using `content` Prop
+
+> You can use the `content` prop instead of passing a child/children elements
+
+```jsx
+import React from 'react';
+import { Module } from '@onenexus/lucid';
+
+const Button = (props) => <Module name='button' content={props.children} {...props} />
+
+export default Button;
+```
 
 ## Render Function
 

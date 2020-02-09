@@ -1,8 +1,28 @@
+## Overview
+
 > Components are an extension of [Modules](https://github.com/One-Nexus/Lucid/wiki/Module)
 
 A component forms up with other components (typically) to form a [Module](https://github.com/One-Nexus/Lucid/wiki/Module).
 
-* [Props](#props)
+###### Quick Look
+
+```jsx
+import React from 'react';
+import { Module, Component  } from '@onenexus/lucid';
+
+export default (props) => (
+  <Module name='deck' {...props}>
+    <Component name='card'>
+      <Component name='heading'>Heading 1</Component>
+      <Component name='content'>Content 1</Component>
+    </Component>
+    <Component name='card'>
+      <Component name='heading'>Heading 2</Component>
+      <Component name='content'>Content 2</Component>
+    </Component>
+  </Module>
+);
+```
 
 ## Props
 
