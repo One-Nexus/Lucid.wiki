@@ -124,8 +124,8 @@ const config = {
 }
 
 const styles = ({ config }) => {
+  // some non-cosmetic/configurable style properties
   const layout = {
-    // some non-cosmetic style properties
     position: 'relative',
 
     myComponent: {
@@ -133,7 +133,8 @@ const styles = ({ config }) => {
     }
   }
   
-  // return an array passing the config as one of the values
+  // return an array passing the config as one of the values,
+  // so that styles can be retreived and parsed from it
   return [config, layout];
 }
 
@@ -148,3 +149,5 @@ const MyModule = () => (
   </Module>
 );
 ```
+
+> All Objects returned by `styles` (i.e `[config, layout]`) will be parsed as [Cell Query](#TODO), allowing you to style the Module and its Components as plain Objects

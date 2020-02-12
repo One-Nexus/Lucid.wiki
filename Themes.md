@@ -1,9 +1,8 @@
-A theme is a JavaScript object that should contain things like:
+A theme is a JavaScript/JSON object that should contain things like:
 
 * Reusable colors
 * Reusable font-sizes, font-styles etc.
 * Style patterns (vertical-rhythm, positioning etc.)
-* Stylistic utility functions
 
 ##### Basic Example
 
