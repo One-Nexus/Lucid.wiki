@@ -150,4 +150,4 @@ const MyModule = () => (
 );
 ```
 
-> All Objects returned by `styles` (i.e `[config, layout]`) will be parsed as [Cell Query](#TODO), allowing you to style the Module and its Components as plain Objects
+> All Objects returned by `styles` (i.e `[config, layout]`) will be parsed as [Cell Query](https://github.com/One-Nexus/Lucid/wiki/Cell-Query), allowing you to style the Module and its Components as plain Objects (including JSON)

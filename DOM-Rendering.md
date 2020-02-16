@@ -69,27 +69,57 @@ This is useful for wrapping UI Modules you may take from third parties (e.g. [re
 
 ## DOM Output
 
-In order to keep bundle size down, the Lucid Components accept the following DOM-affecting props:
+* [Class Name](#class-name)
+* [HTML Attributes](#html-attributes)
+* [Generate Data-Attributes](#generate-data-attributes)
 
-* Any valid event handler ([camel-cased to support React](https://reactjs.org/docs/handling-events.html)) e.g `onClick`
-* Any `data-` attribute
-* `className`
-* `href`
-* `id`
+### Class Name
 
-If you need to pass any other props/attributes to the rendered DOM node, you should pass them to the `attributes` prop:
+* [Overviews](#overview)
+* [Generate CSS Classes](#generate-css-classes)
+* [Modifiers](#cmodifiers)
+* [Customize Naming Convention](#customize-naming-convention)
+
+#### Overview
+
+One of the [goals of Lucid](https://github.com/One-Nexus/Lucid/wiki#features) is to ensure the rendered DOM is still clean, predictable and readable. Lucid achives this by outputing classes that adhere to the [BEM Naming Convention](http://getbem.com/) ([and can be loosley configured](#customize-naming-convention)).
+
+Consider the following example:
 
 ```jsx
-<Module styles={styles} tag='form' attributes={{ method: 'post'}}>
-  ...
-</Module>
+export default () => (
+  <Module name='card'>
+    <Component name='title' large primary>Card Title</Component>
+    <Component name='content'>Card Content</Component>
+  </Module>
+);
 ```
 
-Whilst this isn't the best DX (you'd ideally be able to pass attribute directly), it keeps the bundle size down as it avoids having to keep a list of valid HTML attributes in the source.
+This would output HTML with the shown classes (the actual rendered HTML may have additional attributes):
 
-### Generate CSS Classes
+```html
+<div class="card">
+  <div class="card__title card__title--large card__title--primary">Card Title</div>
+  <div class="card__content">Card Content</div>
+</div>
+```
 
-By default, when Lucid is told to generate class names (enabled by default) it will use the BEM naming convention; the convention used can be loosley configured.
+By setting the [singleClass](#single-class) option to `true` you can change the above output to:
+
+```html
+<div class="card">
+  <div class="card__title--large--primary">Card Title</div>
+  <div class="card__content">Card Content</div>
+</div>
+```
+
+> [Learn more about Sub-Components and DOM classes](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#sub-components)
+
+This means that there is benefit in using Lucid merely to create clean DOMs (i.e, without using the *Styling* aspect).
+
+#### Generate CSS Classes
+
+You can enable/disble the generation of classes when using Lucid.
 
 > Pass the `generateClasses` property to your [module's configuration](#config)
 
@@ -166,6 +196,8 @@ const config = {
 
 > This option can be set globally by adding it to your [theme](https://github.com/One-Nexus/Lucid/wiki/Themes)
 
+
+
 #### Customize Naming Convention
 
 You can customize both the Component glue (default: `__`) and modifer glue (default: `--`):
@@ -195,6 +227,26 @@ const MyModule = () => (
 ```
 
 > These options can be set globally by adding them to your [theme](https://github.com/One-Nexus/Lucid/wiki/Themes)
+
+### HTML Attributes
+
+In order to keep bundle size down, the Lucid Components accept the following DOM-affecting props:
+
+* Any valid event handler ([camel-cased to support React](https://reactjs.org/docs/handling-events.html)) e.g `onClick`
+* Any `data-` attribute
+* `className`
+* `href`
+* `id`
+
+If you need to pass any other props/attributes to the rendered DOM node, you should pass them to the `attributes` prop:
+
+```jsx
+<Module styles={styles} tag='form' attributes={{ method: 'post'}}>
+  ...
+</Module>
+```
+
+Whilst this isn't the best DX (you'd ideally be able to pass attribute directly), it keeps the bundle size down as it avoids having to keep a list of valid HTML attributes in the source.
 
 ### Generate Data-Attributes
 
