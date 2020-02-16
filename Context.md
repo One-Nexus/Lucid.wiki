@@ -163,7 +163,7 @@ const MyModule = (props) => (
 
 > Note that using a [render function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function) with `<Module>` also exposes the Module's  [`config` object](https://github.com/One-Nexus/Lucid/wiki/Config#accessing-evaluated-config-within-a-modules-jsx) and [`theme` object](https://github.com/One-Nexus/Lucid/wiki/Themes#accessing-theme-from-within-jsx)
 
-### Using [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions)
+### Using [Cell Query Expressions](https://github.com/One-Nexus/Lucid/wiki/Cell-Query)
 
 You can avoid using functions to access context by using keywords in your styles object that correspond to [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions). The above initial example can be re-written as:
 

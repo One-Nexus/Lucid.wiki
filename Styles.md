@@ -448,7 +448,7 @@ const styles = {
 }
 ```
 
-##### Using [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions)
+##### Using [Cell Query Expressions](https://github.com/One-Nexus/Lucid/wiki/Cell-Query)
 
 ```js
 const styles = {

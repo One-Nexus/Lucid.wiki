@@ -76,7 +76,7 @@ This concept is very similar to using the ampersand (&) in Sass, the difference 
 </div>
 ```
 
-### Using [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions)
+### Using [Cell Query Expressions](https://github.com/One-Nexus/Lucid/wiki/Cell-Query)
 
 You can avoid using functions to access state by using keywords in your styles object that correspond to [Cell Query Expressions](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Cell-Query#cq-expressions). The above initial example can be re-written as:
 
