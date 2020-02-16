@@ -17,6 +17,8 @@ Lucid is a collection of React Components that should be used to create your [Pr
 
 Checkout this example to see how Lucid can be used to create a simple UI accordion:
 
+> [View a live demo of this example on CodeSandbox](https://codesandbox.io/s/fervent-pine-3lgoo)
+
 ```jsx
 import React, { useState } from 'react';
 import { Module, Component } from '@onenexus/lucid';
@@ -63,8 +65,6 @@ const Accordion = ({ panels, ...props }) => {
 
 export default Accordion;
 ```
-
-> [View this example on CodeSandbox](https://codesandbox.io/s/fervent-pine-3lgoo)
 
 ### Features
 
