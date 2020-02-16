@@ -15,7 +15,7 @@ const styles = {
 
 Using CQ, this could be re-written as JSON:
 
-```json
+```js
 {
   "myComponent": {
     ...
