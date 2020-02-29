@@ -1,8 +1,8 @@
 > SubComponents are an extension of [Components](https://github.com/One-Nexus/Lucid/wiki/Component)
 
-SubComponents differ from Components in the way they are treated. Normally when you nest a Component inside another Component, it will still be treated as a Component of the parent Module. If you want the nested Component to be treated as a Component of the parent Component, you should us `<SubComponent>`.
+SubComponents differ from Components in the way they are treated. Normally when you nest a Component inside another Component, it will still be treated as a Component of the parent Module. If you want the nested Component to be treated as a Component of the parent Component, you should use `<SubComponent>`.
 
-This is typically not recommended; if you find yourself using `<SubComponent>` often, consider whether your Modules are granular enough. This is really only needed if you re-use Component names within a Module (wich should be avoided where possible).
+This is typically not recommended; if you find yourself using `<SubComponent>` often, consider whether your Modules are granular enough.
 
 It should be noted that:
 

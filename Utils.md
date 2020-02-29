@@ -1,4 +1,4 @@
-Utils are essentially utility functions, and the `utils` object is a way to store them. Lucid provides an implicit way to handle passing/exposing utility functions to your Modules.
+Utils are essentially custom utility functions, and the `utils` object is a way for you to store them. Lucid provides an implicit way to handle passing/exposing custom utility functions to your Modules.
 
 Pass using [Provider Component](https://github.com/One-Nexus/Lucid/wiki/Provider):
 
