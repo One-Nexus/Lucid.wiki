@@ -1,4 +1,4 @@
-Lucid provides an API for easily providing configuration to your Module's styles (which is useful if your styles and config exist in separate files, or if you use [themes](https://github.com/One-Nexus/Lucid/wiki/Themes)):
+Lucid provides an API for easily providing a Module's configuration to the corresponding Module's styles (which is useful if the Module's styles and config exist in separate files, or if you use [themes](https://github.com/One-Nexus/Lucid/wiki/Themes)):
 
 ###### config.js
 
