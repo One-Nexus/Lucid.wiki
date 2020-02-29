@@ -98,7 +98,7 @@ Whilst Lucid _is_ a JavaScript tool for authoring styles, we don't consider it t
 npm install --save @onenexus/lucid
 ```
 
-###### Basic
+### Basic
 
 ```js
 import { Module, Component } from '@onenexus/lucid';
@@ -107,7 +107,7 @@ import { Module, Component } from '@onenexus/lucid';
 * [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module)
 * [`<Component>`](https://github.com/One-Nexus/Lucid/wiki/Component)
 
-###### All Lucid Components
+### All Lucid Components
 
 ```js
 import { 
@@ -128,7 +128,7 @@ import {
 * [`<Provider>`](https://github.com/One-Nexus/Lucid/wiki/Provider)
 * [`styled`](https://github.com/One-Nexus/Lucid/wiki/styled)
 
-###### Lucid Hooks
+### Lucid Hooks
 
 ```js
 import { useConfig, useTheme, useUtils } from '@onenexus/lucid';
