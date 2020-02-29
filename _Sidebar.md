@@ -16,3 +16,4 @@
 </a>
 <a href="https://www.instagram.com/edmund_reed/">
   <img src="http://edmundreed.com/assets/images/insta.png" width="250px" />
+</a>
